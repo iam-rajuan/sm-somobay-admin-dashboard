@@ -30,11 +30,10 @@ export const Topbar: React.FC<TopbarProps> = ({
   onBranchChange,
 }) => {
   const branches = [
-    'HO-001 (Main Head Office)',
-    'BR-002 (Mirpur Branch)',
-    'BR-003 (Uttara Branch)',
-    'BR-004 (Motijheel Branch)',
-    'BR-005 (Chittagong Sadar Branch)',
+    'প্রধান কার্যালয় (এলেঙ্গা, কালিহাতী, টাঙ্গাইল)',
+    'কালিহাতী বাজার শাখা',
+    'ঘাটাইল শাখা',
+    'টাঙ্গাইল সদর শাখা',
   ];
 
   return (

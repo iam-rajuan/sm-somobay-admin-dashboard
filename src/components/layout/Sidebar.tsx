@@ -71,15 +71,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ language, isOpen, onClose }) =
       >
         {/* Brand Header */}
         <div className="h-16 flex items-center px-5 border-b border-slate-800 gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-md">
-            <Shield className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-md font-bold text-xs tracking-tight">
+            এস,এম
           </div>
           <div className="flex-1 min-w-0">
-            <h1 className="font-bold text-white text-base tracking-tight truncate">
-              {language === 'bn' ? 'সমিতি ম্যানেজমেন্ট সিস্টেম' : 'Somity Management System'}
+            <h1 className="font-bold text-white text-sm tracking-tight truncate">
+              {language === 'bn' ? 'এস, এম সমবায় সমিতি' : 'S.M. Somobay Somity'}
             </h1>
-            <span className="text-[10px] text-emerald-400 font-semibold tracking-wider uppercase block">
-              Enterprise v1.0
+            <span className="text-[10px] text-emerald-400 font-semibold tracking-wider block">
+              রেজিঃ ট-ক ২৮৪০/২১
             </span>
           </div>
         </div>
@@ -133,9 +133,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ language, isOpen, onClose }) =
           <div className="flex items-center gap-2.5 px-2 py-1.5">
             <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <div className="text-[11px] text-slate-400 truncate">
-              <span className="text-slate-300 font-medium">Head Office Branch</span>
+              <span className="text-slate-200 font-medium">প্রধান কার্যালয়: এলেঙ্গা</span>
               <br />
-              <span className="text-[10px] text-slate-500">Connected to :5000 REST API</span>
+              <span className="text-[10px] text-slate-500">কালিহাতী, টাঙ্গাইল</span>
             </div>
           </div>
         </div>

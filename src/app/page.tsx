@@ -136,13 +136,13 @@ export default function DashboardPage() {
       <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white rounded-2xl p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <Badge variant="default" className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 mb-2">
-            Branch Operations Live
+            রেজিঃ ট-ক ২৮৪০/২১ • প্রধান কার্যালয় (এলেঙ্গা, কালিহাতী)
           </Badge>
-          <h2 className="text-2xl font-bold tracking-tight">
-            Executive ERP Overview & Daily Control
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+            এস, এম ক্ষুদ্র সঞ্চয় ও ঋণদান সমবায় সমিতি লিঃ
           </h2>
-          <p className="text-xs text-slate-400 mt-1 max-w-xl">
-            Real-time branch financial standing, 2-step gatekeeper verification, and instant batch collections.
+          <p className="text-xs text-slate-300 mt-1 max-w-xl">
+            সঞ্চয় ও ঋণের পাশ বই হিসাব, কেন্দ্রভিত্তিক সাপ্তাহিক কিস্তি আদায়, এবং আর্থিক স্থিতি ব্যবস্থাপনা।
           </p>
         </div>
 

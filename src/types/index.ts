@@ -11,9 +11,12 @@ export interface User {
 
 export interface GatekeeperMemberLookupResult {
   memberId: string;
-  accountNo: string;
-  nameBangla: string;
+  accountNo: string; // সঞ্চয়ী হিসাব নং
+  centerNo: string;  // কেন্দ্র নং
+  nameBangla: string; // সদস্য/সদস্যার নাম
   nameEnglish: string;
+  fatherOrHusbandName?: string; // পিতা/স্বামীর নাম
+  address?: string; // ঠিকানা
   mobile: string;
   photoUrl?: string;
   groupName: string;

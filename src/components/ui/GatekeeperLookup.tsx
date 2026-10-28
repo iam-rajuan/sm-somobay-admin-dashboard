@@ -45,10 +45,13 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
       const mockResult: GatekeeperMemberLookupResult = {
         memberId: 'mem_65b32f109',
         accountNo: accountNo.toUpperCase(),
+        centerNo: 'কেন্দ্র নং: ০৪ (এলেঙ্গা দক্ষিণ)',
         nameBangla: 'মোঃ রফিকুল ইসলাম',
         nameEnglish: 'Md. Rafiqul Islam',
+        fatherOrHusbandName: 'পিতা: মৃত আব্দুল জলিল',
+        address: 'গ্রাম: এলেঙ্গা, ডাকঘর: এলেঙ্গা, কালিহাতী, টাঙ্গাইল',
         mobile: '+880 1712-345678',
-        groupName: 'গোলাপ সমিতি (Golap Group - 04)',
+        groupName: 'এলেঙ্গা কেন্দ্র-০৪',
         status: 'ACTIVE',
         balances: {
           generalSavings: 24500,
@@ -112,8 +115,13 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
                   </Badge>
                 </div>
                 <div className="text-xs text-slate-500 font-medium">
-                  {member.nameEnglish} • <span className="font-mono text-emerald-700 font-semibold">{member.accountNo}</span>
+                  {member.nameEnglish} • <span className="font-mono text-emerald-700 font-semibold">{member.accountNo}</span> • <span className="text-slate-600">{member.centerNo}</span>
                 </div>
+                {member.address && (
+                  <div className="text-[11px] text-slate-400 mt-0.5">
+                    {member.fatherOrHusbandName} • {member.address}
+                  </div>
+                )}
               </div>
             </div>
 

@@ -17,7 +17,7 @@ export default function RootLayout({
   const [language, setLanguage] = useState<Language>('en');
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [selectedBranch, setSelectedBranch] = useState('HO-001 (Main Head Office)');
+  const [selectedBranch, setSelectedBranch] = useState('প্রধান কার্যালয় (এলেঙ্গা, কালিহাতী, টাঙ্গাইল)');
 
   const toggleLanguage = () => {
     setLanguage((prev) => (prev === 'en' ? 'bn' : 'en'));
@@ -26,10 +26,10 @@ export default function RootLayout({
   return (
     <html lang={language}>
       <head>
-        <title>Somity Management System ERP — Admin Dashboard</title>
+        <title>এস, এম সমবায় সমিতি — Admin ERP Dashboard</title>
         <meta
           name="description"
-          content="Cooperative Microfinance & Samity Management Enterprise ERP System"
+          content="এস, এম ক্ষুদ্র সঞ্চয় ও ঋণদান সমবায় সমিতি লিঃ (রেজিঃ ট-ক ২৮৪০/২১) • এলেঙ্গা, কালিহাতী, টাঙ্গাইল"
         />
       </head>
       <body className="antialiased min-h-screen flex bg-slate-50">

@@ -1,8 +1,8 @@
 {
-  "name": "somity-admin-dashboard",
+  "name": "sm-somobay-admin-dashboard",
   "version": "1.0.0",
   "private": true,
-  "description": "Somity Management System - 11-Module, 88-Route ERP Admin & Branch Portal (Next.js App Router)",
+  "description": "S.M. Khudra Sanchay O Rindan Samabay Samity Limited - Administrative ERP & Branch Dashboard",
   "scripts": {
     "dev": "next dev -p 3001",
     "build": "next build",
