@@ -46,13 +46,16 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
     showToast('SMS dispatched via gateway!', 'success');
   };
 
+  const activeSmsTab = smsTabs.find((st) => st.route === activeRoute);
+  const currentSmsLabel = language === 'bn' ? (activeSmsTab?.bn || 'এসএমএস সেবা') : (activeSmsTab?.label || 'SMS Service');
+
   return (
-    <div className="bg-white dark:bg-[#0f172a] rounded-2xl shadow-xs border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 space-y-4 text-xs">
+    <div className="bg-white dark:bg-[#0f172a] rounded-xl shadow-2xs border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 space-y-4 text-xs">
       {/* Header matching prototype line 2499 */}
       <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 flex-wrap gap-2">
         <div>
           <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-            {language === 'bn' ? 'মোবাইল এসএমএস সম্প্রচার ও গেটওয়ে লগ' : 'Mobile SMS Dispatch & Gateway Log'} ({activeRoute})
+            {language === 'bn' ? 'মোবাইল এসএমএস সম্প্রচার ও গেটওয়ে লগ' : 'Mobile SMS Dispatch & Gateway Log'} — {currentSmsLabel}
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             {ORGANIZATION_PROFILE.nameBn} • টেলিকম বাল্ক এসএমএস সার্ভিস

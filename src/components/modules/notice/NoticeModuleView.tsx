@@ -90,7 +90,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div>
           <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <Megaphone className="w-4 h-4" />
@@ -129,11 +129,11 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
 
       {/* Inline Form matching prototype lines 2540-2544 */}
       {activeTab === 'add' && (
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-2xs space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
               <Bell className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              <span>নতুন নোটিশ প্রকাশ ফরম (/notice/add_notice)</span>
+              <span>নতুন নোটিশ প্রকাশ ফরম</span>
             </h3>
             <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500">STATUS: DRAFT</span>
           </div>
@@ -198,7 +198,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
           {notices.map((n) => (
             <div
               key={n.id}
-              className="p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0f172a] shadow-2xs hover:shadow-xs transition space-y-2"
+              className="p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0f172a] shadow-2xs hover:shadow-xs transition space-y-2"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -232,7 +232,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
 
       {/* DataGrid View for complete audit list */}
       <DataGrid
-        title="অফিসিয়াল নোটিশ রেকর্ড তালিকা (/notice/notice_list)"
+        title="অফিসিয়াল নোটিশ রেকর্ড তালিকা"
         data={notices}
         columns={columns}
         searchPlaceholder="শিরোনাম বা বিবরণ দিয়ে খুঁজুন..."

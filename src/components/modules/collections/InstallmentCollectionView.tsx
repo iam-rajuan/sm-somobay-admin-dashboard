@@ -69,15 +69,15 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
-      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           <Receipt className="w-4 h-4" />
           <span>
             {isFromSavings
-              ? 'সাধারণ সঞ্চয় হতে কিস্তি সমন্বয় (/credits/installment_collection_from_general)'
+              ? 'সাধারণ সঞ্চয় হতে কিস্তি সমন্বয়'
               : isCcLoan
-              ? 'সিসি ঋণ কিস্তি আদায় (/credits/cc_loan_collection)'
-              : 'একক কিস্তি আদায় (/credits/installment_collection)'}
+              ? 'সিসি ঋণ কিস্তি আদায়'
+              : 'একক কিস্তি আদায়'}
           </span>
         </div>
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
@@ -96,7 +96,7 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
       </div>
 
       {memberLoan ? (
-        <form onSubmit={handleCollect} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
+        <form onSubmit={handleCollect} className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
           <div className="border-b border-slate-100 dark:border-slate-800/80 pb-3 flex items-center justify-between">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm">ধাপ ২: কিস্তির টাকা ও বিভাজন বিবরণ</h3>
             <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">

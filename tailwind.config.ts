@@ -35,16 +35,20 @@ const config: Config = {
       fontFamily: {
         sans: [
           'Inter',
-          'Hind Siliguri',
+          'SolaimanLipi',
           '-apple-system',
           'BlinkMacSystemFont',
           'Segoe UI',
           'Roboto',
-          'Noto Sans Bengali',
+          'sans-serif',
+        ],
+        bengali: [
+          'SolaimanLipi',
           'sans-serif',
         ],
         mono: [
           'JetBrains Mono',
+          'Inter',
           'ui-monospace',
           'SFMono-Regular',
           'Menlo',

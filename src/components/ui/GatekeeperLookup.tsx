@@ -61,7 +61,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({ onMemberSele
   };
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-card p-4 sm:p-5 space-y-4 transition-colors duration-200">
+    <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-card p-4 sm:p-5 space-y-4 transition-colors duration-200">
       {/* Search Header */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <form onSubmit={handleSearch} className="flex-1 flex items-center gap-2">

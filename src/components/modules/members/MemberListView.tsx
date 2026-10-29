@@ -513,7 +513,7 @@ export const MemberListView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Title & Add Button */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div>
           <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />
@@ -538,7 +538,7 @@ export const MemberListView: React.FC = () => {
       </div>
 
       {/* Prototype 6-Filter Bar */}
-      <div className="bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+      <div className="bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
         <div className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 uppercase tracking-wide">
           <Filter className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           <span>ফিল্টার ও দ্রুত অনুসন্ধান (Member Search & Filters)</span>

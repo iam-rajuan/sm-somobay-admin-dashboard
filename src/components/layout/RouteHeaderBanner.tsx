@@ -3,7 +3,35 @@
 import React from 'react';
 import { useErp } from '@/context/ErpContext';
 import { NAVIGATION_MODULES } from '@/types/navigation';
-import { Sparkles, LayoutDashboard } from 'lucide-react';
+import {
+  Sparkles,
+  LayoutDashboard,
+  Users,
+  Wallet,
+  Banknote,
+  Receipt,
+  BarChart3,
+  Building2,
+  Settings,
+  Printer,
+  MessageSquare,
+  Bell,
+  ShieldCheck,
+} from 'lucide-react';
+
+const MODULE_ICONS: Record<string, React.ReactNode> = {
+  'mod-1': <LayoutDashboard className="w-3.5 h-3.5" />,
+  'mod-2': <Users className="w-3.5 h-3.5" />,
+  'mod-3': <Wallet className="w-3.5 h-3.5" />,
+  'mod-4': <Banknote className="w-3.5 h-3.5" />,
+  'mod-5': <Receipt className="w-3.5 h-3.5" />,
+  'mod-6': <BarChart3 className="w-3.5 h-3.5" />,
+  'mod-7': <Building2 className="w-3.5 h-3.5" />,
+  'mod-8': <Settings className="w-3.5 h-3.5" />,
+  'mod-9': <Printer className="w-3.5 h-3.5" />,
+  'mod-10': <MessageSquare className="w-3.5 h-3.5" />,
+  'mod-11': <Bell className="w-3.5 h-3.5" />,
+};
 
 export const RouteHeaderBanner: React.FC = () => {
   const { currentRoute, navigateTo, language } = useErp();
@@ -39,8 +67,8 @@ export const RouteHeaderBanner: React.FC = () => {
       <div className="flex items-center gap-2.5 min-w-0 flex-1">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-200/80 dark:border-emerald-800 text-[11px]">
-              <span>{activeModule.icon}</span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-200/80 dark:border-emerald-800 text-[11px]">
+              <span>{MODULE_ICONS[activeModule.id] || <ShieldCheck className="w-3.5 h-3.5" />}</span>
               <span>{moduleName}</span>
             </span>
             <span className="text-slate-300 dark:text-slate-600">/</span>

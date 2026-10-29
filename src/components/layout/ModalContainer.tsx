@@ -50,7 +50,7 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-200">
       <div
         className={cn(
-          'w-full bg-white dark:bg-[#0f172a] rounded-2xl shadow-dropdown border border-slate-200/90 dark:border-slate-800 overflow-hidden transform transition-all animate-in zoom-in-95 duration-200 my-6',
+          'w-full bg-white dark:bg-[#0f172a] rounded-xl shadow-dropdown border border-slate-200/90 dark:border-slate-800 overflow-hidden transform transition-all animate-in zoom-in-95 duration-200 my-6',
           maxWidthClasses[maxWidth]
         )}
       >

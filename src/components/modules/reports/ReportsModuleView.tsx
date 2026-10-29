@@ -61,6 +61,8 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
     selectedReport === '/reports/cash_book' ||
     selectedReport === '/reports/general_ledger';
 
+  const currentReportTitle = reportPills.find((rp) => rp.route === selectedReport)?.label || 'আর্থিক খতিয়ান ও অডিট প্রতিবেদন';
+
   // Filter loans for due reports
   const activeLoans =
     selectedSomity === 'ALL' ? loans : loans.filter((l) => l.somity === selectedSomity);
@@ -120,14 +122,14 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs no-print">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs no-print">
         <div>
           <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <FileSpreadsheet className="w-4 h-4" />
             <span>{ORGANIZATION_PROFILE.nameBn}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-            আর্থিক খতিয়ান ও অডিট প্রতিবেদন ({selectedReport})
+            {currentReportTitle}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             শাখা: MB (এলেঙ্গা প্রধান কার্যালয়) • সময়সীমা: {fromDate} হতে {toDate} পর্যন্ত।
@@ -148,7 +150,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white dark:bg-[#0f172a] p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3 no-print">
+      <div className="bg-white dark:bg-[#0f172a] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-3 no-print">
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-1.5 text-xs">
             <span className="text-slate-500 dark:text-slate-400 font-semibold">হতে:</span>
@@ -191,7 +193,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
       </div>
 
       {/* Report Switcher Pills */}
-      <div className="bg-white dark:bg-[#0f172a] p-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-wrap gap-2 no-print">
+      <div className="bg-white dark:bg-[#0f172a] p-3 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap gap-2 no-print">
         {reportPills.map((rp) => (
           <button
             key={rp.route}

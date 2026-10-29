@@ -113,7 +113,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+      <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           <ShieldCheck className="w-4 h-4" />
           <span>{ORGANIZATION_PROFILE.nameBn}</span>
@@ -136,7 +136,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
 
       {/* Step 2: Loan Disbursement Configuration Form */}
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
+        <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
           <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between flex-wrap gap-2">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -407,7 +407,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
         </div>
 
         {/* Guarantor Details */}
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 space-y-4">
+        <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 space-y-4">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm">জামিনদার বা জামানতকারীর তথ্য (Guarantor Info)</h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

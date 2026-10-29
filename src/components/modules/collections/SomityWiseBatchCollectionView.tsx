@@ -106,7 +106,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div>
           <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />
@@ -114,10 +114,10 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
             {isGeneralSavingsMode
-              ? 'সমিতি ভিত্তিক সাধারণ সঞ্চয় আদায় শীট (/credits/somity_wise_general_savings)'
+              ? 'সমিতি ভিত্তিক সাধারণ সঞ্চয় আদায় শীট'
               : isDpsMode
-              ? 'সমিতি ভিত্তিক ডিপিএস কিস্তি আদায় শীট (/credits/somity_wise_dps_collection)'
-              : 'সমিতি ভিত্তিক কিস্তি ও সঞ্চয় আদায় শীট (/credits/somity_wise_installment_collection)'}
+              ? 'সমিতি ভিত্তিক ডিপিএস কিস্তি আদায় শীট'
+              : 'সমিতি ভিত্তিক কিস্তি ও সঞ্চয় আদায় শীট'}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             মাঠ কর্মকর্তাদের সাপ্তাহিক মিটিংয়ের সকল সদস্যের কিস্তি ও সঞ্চয় স্প্রেডশীট আকারে দ্রুত এন্ট্রি।
@@ -138,7 +138,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+      <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
         <div className="flex-1">
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">সমিতি / কেন্দ্র নির্বাচন করুন</label>
           <select
@@ -167,7 +167,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
 
       {/* Batch Collection Spreadsheet Table */}
       <form onSubmit={handleBatchSubmit} className="space-y-4">
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+        <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-900 dark:bg-slate-800 text-white font-semibold">
@@ -271,7 +271,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
         </div>
 
         {/* Submit Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-between bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs gap-3">
+        <div className="flex flex-col sm:flex-row items-center justify-between bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs gap-3">
           <div className="text-xs text-slate-600 dark:text-slate-400">
             মোট সদস্য: <span className="font-bold text-slate-900 dark:text-white">{batchRows.length} জন</span> • সর্বমোট আদায়:{' '}
             <span className="font-bold text-emerald-700 dark:text-emerald-400 font-mono text-sm">{formatBDT(grandTotal)}</span>

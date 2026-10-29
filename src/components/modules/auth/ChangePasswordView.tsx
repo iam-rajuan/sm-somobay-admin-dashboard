@@ -49,7 +49,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
 
   return (
     <div className="space-y-6 max-w-xl mx-auto">
-      <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+      <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           {isDelete ? <Trash2 className="w-4 h-4 text-rose-600 dark:text-rose-400" /> : <KeyRound className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
           <span>{isDelete ? 'হিসাব বন্ধ ও মুছে ফেলা' : 'নিরাপত্তা সেটিংস'}</span>
@@ -65,7 +65,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
       </div>
 
       {isDelete ? (
-        <form onSubmit={handleDeleteAccount} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-6 space-y-4">
+        <form onSubmit={handleDeleteAccount} className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-6 space-y-4">
           <div>
             <h3 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
               ধাপ ১: বন্ধের জন্য সদস্য নির্বাচন করুন
@@ -100,7 +100,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
           </div>
         </form>
       ) : (
-        <form onSubmit={handleChangePassword} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-6 space-y-4">
+        <form onSubmit={handleChangePassword} className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-6 space-y-4">
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">পুরাতন পাসওয়ার্ড</label>
             <input

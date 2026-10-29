@@ -47,7 +47,7 @@ export const AddFdrForm: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
-      <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+      <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           <ShieldCheck className="w-4 h-4" />
           <span>{ORGANIZATION_PROFILE.nameBn}</span>
@@ -67,7 +67,7 @@ export const AddFdrForm: React.FC = () => {
         <GatekeeperLookup />
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
         <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
           <Landmark className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <span>ধাপ ২: এফডিআর মেয়াদ ও টাকার অংক</span>

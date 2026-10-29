@@ -7,13 +7,36 @@ import {
   ChevronRight,
   X,
   ShieldCheck,
-  ChevronsUpDown,
-  RotateCcw,
+  LayoutDashboard,
+  Users,
+  Wallet,
+  Banknote,
+  Receipt,
+  BarChart3,
+  Building2,
+  Settings,
+  Printer,
+  MessageSquare,
+  Bell,
 } from 'lucide-react';
 import { NAVIGATION_MODULES } from '@/types/navigation';
 import { useErp } from '@/context/ErpContext';
 import { ORGANIZATION_PROFILE } from '@/data/constants';
 import { cn } from '@/lib/utils';
+
+const MODULE_ICONS: Record<string, React.ReactNode> = {
+  'mod-1': <LayoutDashboard className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+  'mod-2': <Users className="w-4 h-4 text-teal-600 dark:text-teal-400" />,
+  'mod-3': <Wallet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
+  'mod-4': <Banknote className="w-4 h-4 text-sky-600 dark:text-sky-400" />,
+  'mod-5': <Receipt className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />,
+  'mod-6': <BarChart3 className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
+  'mod-7': <Building2 className="w-4 h-4 text-purple-600 dark:text-purple-400" />,
+  'mod-8': <Settings className="w-4 h-4 text-amber-600 dark:text-amber-400" />,
+  'mod-9': <Printer className="w-4 h-4 text-slate-600 dark:text-slate-400" />,
+  'mod-10': <MessageSquare className="w-4 h-4 text-teal-600 dark:text-teal-400" />,
+  'mod-11': <Bell className="w-4 h-4 text-rose-600 dark:text-rose-400" />,
+};
 
 export const Sidebar: React.FC = () => {
   const { language, currentRoute, navigateTo, isSidebarOpen, closeSidebar } = useErp();
@@ -184,8 +207,8 @@ export const Sidebar: React.FC = () => {
                   className="w-full flex items-center justify-between px-3.5 py-2.5 text-left font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-emerald-700 dark:hover:text-white transition cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
-                    <span className="text-base shrink-0 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800/90 shadow-2xs">
-                      {mod.icon}
+                    <span className="shrink-0 p-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-2xs flex items-center justify-center">
+                      {MODULE_ICONS[mod.id] || <LayoutDashboard className="w-4 h-4 text-emerald-600" />}
                     </span>
                     <span className="truncate text-xs sm:text-[13px] font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                       {language === 'bn' ? mod.bn : mod.module}

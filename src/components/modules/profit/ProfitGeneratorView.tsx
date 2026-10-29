@@ -138,15 +138,15 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Header */}
-      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           <TrendingUp className="w-4 h-4" />
           <span>{ORGANIZATION_PROFILE.nameBn}</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
           {isHistoryRoute
-            ? 'সঞ্চয় মুনাফা বিতরণ ইতিহাস খতিয়ান (/voucher/profit_distribution_history)'
-            : 'মাসিক সঞ্চয় মুনাফা বণ্টন ইঞ্জিন (/voucher/profit_generate_monthly)'}
+            ? 'সঞ্চয় মুনাফা বিতরণ ইতিহাস খতিয়ান'
+            : 'মাসিক সঞ্চয় মুনাফা বণ্টন ইঞ্জিন'}
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
           বাৎসরিক নির্ধারিত মুনাফা হার অনুসারে সঞ্চয় স্থিতি হিসাব করে স্বয়ংক্রিয়ভাবে প্রত্যেক সক্রিয় সদস্য হিসাবে ক্রেডিট করা হয়।
@@ -155,7 +155,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
 
       {/* Generator Form Box - Only if not history-only route */}
       {!isHistoryRoute && (
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-5">
+        <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
           <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 border-b border-slate-100 dark:border-slate-800 pb-2.5">
             মুনাফা প্রসেসিং প্যারামিটার (Profit Generation Parameters)
           </h3>
@@ -281,7 +281,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
       )}
 
       {/* Distribution Summary / Logs matching prototype line 2320 */}
-      <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 space-y-4">
+      <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
             <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">

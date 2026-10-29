@@ -252,7 +252,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div>
           <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <PiggyBank className="w-4 h-4" />
@@ -260,8 +260,8 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
             {isSpecial
-              ? 'বিশেষ সঞ্চয় হিসাব তালিকা (/accounts/special_savings_list)'
-              : 'সাধারণ সঞ্চয় হিসাব তালিকা (/accounts/general_savings_list)'}
+              ? 'বিশেষ সঞ্চয় হিসাব তালিকা'
+              : 'সাধারণ সঞ্চয় হিসাব তালিকা'}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             মোট হিসাব: {filtered.length} টি • সর্বমোট জমা স্থিতি: {formatBDT(totalBalance)}

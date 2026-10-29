@@ -258,7 +258,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Header */}
-      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-card transition-colors duration-200">
+      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs transition-colors duration-200">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           <Banknote className="w-4 h-4" />
           <span>{ORGANIZATION_PROFILE.nameBn}</span>
@@ -280,7 +280,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
       </div>
 
       {/* Step 2: Collection Slip Form */}
-      <form onSubmit={handlePostCollection} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-card p-5 sm:p-7 space-y-6 transition-colors duration-200">
+      <form onSubmit={handlePostCollection} className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-7 space-y-6 transition-colors duration-200">
         <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
           <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
             ধাপ ২: আদায়কৃত অর্থের পরিমাণ নির্ধারণ

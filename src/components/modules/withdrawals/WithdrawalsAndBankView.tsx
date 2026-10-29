@@ -196,7 +196,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* View Header */}
-      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           {isBankDeposit || isBankWithdraw ? <Landmark className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4 text-rose-600 dark:text-rose-400" />}
           <span>{ORGANIZATION_PROFILE.nameBn}</span>
@@ -213,7 +213,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
 
       {/* BANK TRANSACTION FORM */}
       {(isBankDeposit || isBankWithdraw) && (
-        <form onSubmit={handleBankSubmit} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
+        <form onSubmit={handleBankSubmit} className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800/80 pb-3 flex items-center justify-between">
             <span>ব্যাংক হিসাব ও নগদ লেনদেন তথ্য</span>
             <span className="text-xs bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/80 px-2.5 py-0.5 rounded-full text-emerald-800 dark:text-emerald-300 font-bold">ব্যাংক সমন্বয়</span>
@@ -303,7 +303,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
             <GatekeeperLookup />
           </div>
 
-          <form onSubmit={handleMemberWithdrawSubmit} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-5">
+          <form onSubmit={handleMemberWithdrawSubmit} className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3">
               <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                 ধাপ ২: {accountLabel} হতে উত্তোলনের বিবরণ

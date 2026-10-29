@@ -81,7 +81,7 @@ export function DataGrid<T extends { id?: string | number }>({
   };
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-card overflow-hidden transition-colors">
+    <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-card overflow-hidden transition-colors">
       {/* Table Header Controls */}
       <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50/70 via-white to-slate-50/40 dark:from-slate-900/90 dark:via-slate-900 dark:to-slate-900/90">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">

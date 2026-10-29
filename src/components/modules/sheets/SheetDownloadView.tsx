@@ -37,13 +37,16 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
       ? members
       : members.filter((m) => m.somity === selectedSomity);
 
+  const activeTabObj = sheetTabs.find((st) => st.route === activeRoute);
+  const currentSheetLabel = language === 'bn' ? (activeTabObj?.bn || 'কালেকশন শীট') : (activeTabObj?.label || 'Collection Sheet');
+
   return (
-    <div className="bg-white dark:bg-[#0f172a] rounded-2xl shadow-xs border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 space-y-4 text-xs">
+    <div className="bg-white dark:bg-[#0f172a] rounded-xl shadow-2xs border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 space-y-4 text-xs">
       {/* Header matching prototype line 2480 */}
       <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 no-print">
         <div>
           <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-            {language === 'bn' ? 'মাঠ পর্যায়ের কালেকশন শীট' : 'Printable Field Collection Sheet'} ({activeRoute})
+            {language === 'bn' ? 'মাঠ পর্যায়ের কালেকশন শীট' : 'Printable Field Collection Sheet'} — {currentSheetLabel}
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             {ORGANIZATION_PROFILE.nameBn} • প্রধান কার্যালয়: {ORGANIZATION_PROFILE.headOffice}
