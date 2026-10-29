@@ -20,34 +20,37 @@ import {
   CreditCard,
   Search,
   RotateCcw,
+  Download,
 } from 'lucide-react';
 
 export const MemberListView: React.FC = () => {
   const { language, members, updateMember, navigateTo, openModal, closeModal, showToast } = useErp();
 
-  // Prototype 6-filter states
+  // Filter states
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [typeFilter, setTypeFilter] = useState<string>('ALL');
   const [somityFilter, setSomityFilter] = useState<string>('ALL');
-  const [accSearch, setAccSearch] = useState<string>('');
-  const [nameSearch, setNameSearch] = useState<string>('');
+  const [searchTerm, setSearchTerm] = useState<string>('');
 
   // Filtered members list
   const filteredMembers = members.filter((m) => {
     const matchStatus = statusFilter === 'ALL' || m.status === statusFilter;
     const matchType = typeFilter === 'ALL' || m.type === typeFilter;
     const matchSomity = somityFilter === 'ALL' || m.somity === somityFilter;
-    const matchAcc = !accSearch || m.accountNo.toLowerCase().includes(accSearch.toLowerCase().trim());
-    const matchName = !nameSearch || m.name.toLowerCase().includes(nameSearch.toLowerCase().trim());
-    return matchStatus && matchType && matchSomity && matchAcc && matchName;
+    const q = searchTerm.toLowerCase().trim();
+    const matchSearch =
+      !q ||
+      m.accountNo.toLowerCase().includes(q) ||
+      m.name.toLowerCase().includes(q) ||
+      m.mobile.includes(q);
+    return matchStatus && matchType && matchSomity && matchSearch;
   });
 
   const handleResetFilters = () => {
     setStatusFilter('ALL');
     setTypeFilter('ALL');
     setSomityFilter('ALL');
-    setAccSearch('');
-    setNameSearch('');
+    setSearchTerm('');
   };
 
   // 1. Edit Member KYC Modal
@@ -62,9 +65,9 @@ export const MemberListView: React.FC = () => {
     openModal(
       `সদস্য তথ্য হালনাগাদ (Edit KYC) — ${member.accountNo}`,
       <div className="space-y-4 text-xs">
-        <div className="bg-slate-50 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+        <div className="bg-slate-50 dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
           <div className="font-semibold text-slate-800 dark:text-slate-100">
-            হিসাব নম্বর: <span className="font-mono text-emerald-700 dark:text-emerald-400">{member.accountNo}</span>
+            হিসাব নম্বর: <span className="font-mono text-emerald-800 dark:text-emerald-400 font-bold">{member.accountNo}</span>
           </div>
           <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
             ভর্তির তারিখ: {formatDate(member.joiningDate)} • জাতীয় পরিচয়পত্র: {member.nid || '—'}
@@ -83,7 +86,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editName = e.target.value;
               }}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-medium bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-medium bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
@@ -98,7 +101,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editMobile = e.target.value;
               }}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
@@ -111,7 +114,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editFather = e.target.value;
               }}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
@@ -123,7 +126,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editSomity = e.target.value;
               }}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             >
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>
@@ -134,14 +137,14 @@ export const MemberListView: React.FC = () => {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">সদস্যের ধরণ (Customer Type)</label>
+            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">সদস্যের ধরণ (কিস্তি)</label>
             <select
               defaultValue={editType}
               id="editMemType"
               onChange={(e) => {
-                editType = e.target.value as any;
+                editType = e.target.value as Member['type'];
               }}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             >
               {CUSTOMER_TYPES.map((t) => (
                 <option key={t} value={t}>
@@ -157,12 +160,12 @@ export const MemberListView: React.FC = () => {
               defaultValue={editStatus}
               id="editMemStatus"
               onChange={(e) => {
-                editStatus = e.target.value as any;
+                editStatus = e.target.value as 'Active' | 'Inactive';
               }}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             >
-              <option value="Active">সক্রিয় (Active)</option>
-              <option value="Inactive">নিষ্ক্রিয় (Inactive)</option>
+              <option value="Active">Active (সক্রিয়)</option>
+              <option value="Inactive">Inactive (স্থগিত)</option>
             </select>
           </div>
         </div>
@@ -173,22 +176,18 @@ export const MemberListView: React.FC = () => {
           </Button>
           <Button
             size="sm"
-            className="bg-emerald-700 hover:bg-emerald-800 text-white"
+            className="bg-emerald-800 hover:bg-emerald-900 text-white"
             onClick={() => {
-              if (!editName.trim()) {
-                alert('সদস্যের নাম আবশ্যক');
-                return;
-              }
               updateMember(member.accountNo, {
-                name: editName.trim(),
-                mobile: editMobile.trim(),
-                fatherName: editFather.trim(),
+                name: editName,
+                mobile: editMobile,
+                fatherName: editFather,
                 somity: editSomity,
-                type: editType,
-                status: editStatus,
+                type: editType as Member['type'],
+                status: editStatus as 'Active' | 'Inactive',
               });
+              showToast(`সদস্য ${member.accountNo} এর কেওয়াইসি তথ্য সফলভাবে আপডেট হয়েছে`, 'success');
               closeModal();
-              showToast(`সদস্য ${member.accountNo} এর তথ্য সফলভাবে সংরক্ষণ করা হয়েছে!`);
             }}
           >
             সংরক্ষণ করুন
@@ -199,194 +198,69 @@ export const MemberListView: React.FC = () => {
   };
 
   // 2. Member ID Card Modal
-  const handleOpenIdCard = (member: Member) => {
+  const handlePrintIdCard = (member: Member) => {
     openModal(
-      `সদস্য পরিচয়পত্র (Identity Card) — ${member.name}`,
-      <div className="space-y-4 text-xs">
-        {/* Printable Card Frame */}
-        <div className="border-2 border-emerald-800 dark:border-emerald-700 rounded-2xl p-4 sm:p-5 w-full max-w-sm mx-auto bg-gradient-to-b from-emerald-50/50 via-white to-slate-50 dark:from-[#0f172a] dark:via-[#131c31] dark:to-[#0f172a] shadow-md space-y-3 text-center">
-          {/* Header */}
-          <div className="bg-emerald-900 text-white py-2.5 px-3 rounded-xl shadow-xs">
-            <div className="text-[9px] uppercase tracking-wider text-emerald-300 font-bold">
-              {ORGANIZATION_PROFILE.regGovt}
+      `সদস্য পরিচয়পত্র (ID Card) — ${member.accountNo}`,
+      <div className="space-y-4 text-xs font-sans">
+        <div className="w-full max-w-sm mx-auto bg-white dark:bg-slate-900 border-2 border-emerald-800 dark:border-emerald-700 rounded-lg p-4 shadow-sm text-center space-y-3">
+          <div className="border-b border-emerald-800/40 pb-2">
+            <h3 className="text-sm font-black text-emerald-900 dark:text-emerald-400">{ORGANIZATION_PROFILE.nameBn}</h3>
+            <p className="text-[9px] text-slate-500 font-mono">রেজিস্ট্রেশন নম্বর: {ORGANIZATION_PROFILE.regNumber}</p>
+          </div>
+
+          <div className="flex items-center justify-center gap-3">
+            <div className="w-14 h-14 rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-emerald-700 flex items-center justify-center font-bold text-lg text-emerald-800 dark:text-emerald-300">
+              {member.name.slice(0, 1)}
             </div>
-            <div className="text-[10px] text-emerald-200">রেজিস্ট্রেশন নং: {ORGANIZATION_PROFILE.regNumber}</div>
-            <h3 className="text-sm font-bold mt-0.5">{ORGANIZATION_PROFILE.nameBn}</h3>
-            <div className="text-[9px] text-emerald-200 mt-0.5">{ORGANIZATION_PROFILE.headOffice}</div>
-          </div>
-
-          <div className="inline-block px-3 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 text-[10px] font-bold tracking-wide border border-emerald-200 dark:border-emerald-800/60">
-            সদস্য পরিচয়পত্র • MEMBER ID CARD
-          </div>
-
-          {/* Photo Circle */}
-          <div className="relative w-20 h-20 rounded-full bg-emerald-800 text-white mx-auto flex items-center justify-center font-bold text-xl shadow-inner border-4 border-white dark:border-slate-800">
-            {member.name.slice(0, 2).toUpperCase()}
-          </div>
-
-          {/* Name & Details */}
-          <div>
-            <h4 className="font-extrabold text-base text-slate-900 dark:text-white">{member.name}</h4>
-            <div className="text-xs font-mono font-bold text-emerald-800 dark:text-emerald-400 mt-0.5">
-              হিসাব নং: {member.accountNo}
+            <div className="text-left">
+              <h4 className="font-bold text-slate-900 dark:text-white text-sm">{member.name}</h4>
+              <p className="text-emerald-700 dark:text-emerald-400 font-mono font-bold text-xs">{member.accountNo}</p>
+              <Badge variant="success">{member.type} সদস্য</Badge>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200 dark:border-slate-800 text-left space-y-1 text-[11px]">
+          <div className="text-left bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded text-[11px] space-y-1">
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">পিতা/স্বামী:</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200">{member.fatherName || '—'}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">কেন্দ্র/সমিতি:</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200">{member.somity}</span>
+              <span className="text-slate-500">পিতা/স্বামী:</span>
+              <span className="font-semibold">{member.fatherName || '—'}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">সদস্যের শ্রেণী:</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200">{member.type} কিস্তি</span>
+              <span className="text-slate-500">কেন্দ্র:</span>
+              <span className="font-semibold">{member.somity}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">মোবাইল নম্বর:</span>
-              <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">{member.mobile}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-500 dark:text-slate-400">ভর্তির তারিখ:</span>
-              <span className="font-mono text-slate-800 dark:text-slate-200">{formatDate(member.joiningDate)}</span>
-            </div>
-          </div>
-
-          {/* Signatures */}
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-4 text-[9px] text-slate-500 dark:text-slate-400 text-center">
-            <div>
-              <div className="h-6 border-b border-dashed border-slate-400 dark:border-slate-600 mb-1" />
-              <span>সদস্যের স্বাক্ষর</span>
-            </div>
-            <div>
-              <div className="h-6 border-b border-dashed border-slate-400 dark:border-slate-600 mb-1" />
-              <span>ব্যবস্থাপক / অনুমোদিত সিল</span>
+              <span className="text-slate-500">মোবাইল:</span>
+              <span className="font-mono font-semibold">{member.mobile}</span>
             </div>
           </div>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex justify-between items-center pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
           <Button variant="outline" size="sm" onClick={closeModal}>
             বন্ধ করুন
           </Button>
           <Button
             size="sm"
-            className="bg-emerald-800 hover:bg-emerald-900 gap-1.5 text-white"
+            className="bg-emerald-800 hover:bg-emerald-900 text-white gap-1.5"
             onClick={() => window.print()}
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>আইডি কার্ড প্রিন্ট করুন</span>
+            <span>প্রিন্ট করুন</span>
           </Button>
         </div>
       </div>
     );
   };
 
-  // 3. Passbook Statement Modal
-  const handleOpenPassbook = (member: Member) => {
-    openModal(
-      `সঞ্চয় ও ঋণের পাশ বই — ${member.accountNo}`,
-      <div className="space-y-4 text-xs">
-        {/* Passbook Header */}
-        <div className="bg-emerald-900 text-white rounded-xl p-4 text-center">
-          <div className="text-[10px] uppercase font-bold tracking-wider text-emerald-300">
-            {ORGANIZATION_PROFILE.regGovt} (রেজিঃ {ORGANIZATION_PROFILE.regNumber})
-          </div>
-          <h2 className="text-base sm:text-lg font-bold mt-0.5">{ORGANIZATION_PROFILE.nameBn}</h2>
-          <div className="text-[11px] text-emerald-200 mt-1">
-            {ORGANIZATION_PROFILE.passbookTitle} (Member Savings & Loan Ledger)
-          </div>
-          <div className="text-[10px] text-slate-300 mt-0.5">
-            প্রধান কার্যালয়: {ORGANIZATION_PROFILE.headOffice}
-          </div>
-        </div>
-
-        {/* Member Profile Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
-          <div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[10px]">সদস্যের নাম:</span>
-            <span className="font-bold text-slate-900 dark:text-white text-xs">{member.name}</span>
-          </div>
-
-          <div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[10px]">সঞ্চয়ী হিসাব নং:</span>
-            <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 text-xs">{member.accountNo}</span>
-          </div>
-
-          <div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[10px]">পিতা / স্বামীর নাম:</span>
-            <span className="font-semibold text-slate-800 dark:text-slate-200">{member.fatherName || '—'}</span>
-          </div>
-
-          <div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[10px]">কেন্দ্র ও সমিতি:</span>
-            <span className="font-semibold text-slate-800 dark:text-slate-200">{member.somity}</span>
-          </div>
-
-          <div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[10px]">মোবাইল নম্বর:</span>
-            <span className="font-mono text-slate-800 dark:text-slate-200">{member.mobile}</span>
-          </div>
-
-          <div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[10px]">ভর্তির তারিখ:</span>
-            <span className="font-mono text-slate-800 dark:text-slate-200">{formatDate(member.joiningDate)}</span>
-          </div>
-        </div>
-
-        {/* Financial Ledgers Breakdown */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div className="bg-emerald-50 dark:bg-emerald-950/40 rounded-xl p-3 border border-emerald-100 dark:border-emerald-900/60 text-center">
-            <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold uppercase">সাধারণ সঞ্চয় স্থিতি</span>
-            <div className="text-sm font-bold text-emerald-800 dark:text-emerald-300 mt-0.5">{formatBDT(member.generalBalance)}</div>
-            <span className="text-[9px] text-slate-500 dark:text-slate-400 block mt-0.5">মোট জমা: {formatBDT(member.generalDeposit)}</span>
-          </div>
-
-          <div className="bg-sky-50 dark:bg-sky-950/40 rounded-xl p-3 border border-sky-100 dark:border-sky-900/60 text-center">
-            <span className="text-[10px] text-sky-700 dark:text-sky-400 font-semibold uppercase">বিশেষ সঞ্চয় স্থিতি</span>
-            <div className="text-sm font-bold text-sky-800 dark:text-sky-300 mt-0.5">{formatBDT(member.specialBalance)}</div>
-            <span className="text-[9px] text-slate-500 dark:text-slate-400 block mt-0.5">মোট জমা: {formatBDT(member.specialDeposit)}</span>
-          </div>
-
-          <div className="bg-amber-50 dark:bg-amber-950/40 rounded-xl p-3 border border-amber-100 dark:border-amber-900/60 text-center">
-            <span className="text-[10px] text-amber-700 dark:text-amber-400 font-semibold uppercase">সঞ্চয় লক্ষ্যমাত্রা</span>
-            <div className="text-sm font-bold text-amber-800 dark:text-amber-300 mt-0.5">{formatBDT(member.generalTarget)}</div>
-            <span className="text-[9px] text-slate-500 dark:text-slate-400 block mt-0.5">{member.type} কিস্তি</span>
-          </div>
-        </div>
-
-        {/* Nominee Box */}
-        <div className="bg-slate-50 dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-          <div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400">মনোনীত ব্যক্তি (নমিনী): </span>
-            <span className="font-bold text-slate-900 dark:text-white">{member.nomineeName || '—'}</span>
-            <span className="text-slate-500 dark:text-slate-400 ml-1">({member.nomineeRelation || 'নমিনী'})</span>
-          </div>
-          <button
-            onClick={() => window.print()}
-            className="px-2.5 py-1 rounded bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 text-white text-[11px] font-medium flex items-center gap-1 cursor-pointer transition"
-          >
-            <Printer className="w-3 h-3" />
-            <span>প্রিন্ট পাশ বই</span>
-          </button>
-        </div>
-      </div>
-    );
-  };
-
+  // Columns definition
   const columns: Column<Member>[] = [
     {
       key: 'accountNo',
       header: 'হিসাব নম্বর',
       render: (m) => (
-        <div>
-          <div className="font-mono font-bold text-emerald-800 dark:text-emerald-400 text-xs">{m.accountNo}</div>
-          <div className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">ID: {m.id}</div>
-        </div>
+        <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
+          {m.accountNo}
+        </span>
       ),
     },
     {
@@ -397,44 +271,17 @@ export const MemberListView: React.FC = () => {
         <div className="flex items-center justify-center gap-1">
           <button
             onClick={() => handleEditMemberModal(m)}
-            className="p-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900 text-sky-800 dark:text-sky-300 font-semibold border border-sky-200 dark:border-sky-800/60 transition cursor-pointer"
-            title="সদস্য তথ্য সংশোধন (Edit KYC)"
+            className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-emerald-800 transition"
+            title="তথ্য এডিট করুন"
           >
             <Edit3 className="w-3.5 h-3.5" />
           </button>
-
           <button
-            onClick={() => handleOpenPassbook(m)}
-            className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-800 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800/60 transition cursor-pointer"
-            title="সঞ্চয় ও ঋণের পাশ বই দেখুন"
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-          </button>
-
-          <button
-            onClick={() => handleOpenIdCard(m)}
-            className="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900 text-amber-800 dark:text-amber-300 font-semibold border border-amber-200 dark:border-amber-800/60 transition cursor-pointer"
-            title="সদস্য আইডি কার্ড প্রিন্ট"
+            onClick={() => handlePrintIdCard(m)}
+            className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-emerald-800 transition"
+            title="আইডি কার্ড"
           >
             <CreditCard className="w-3.5 h-3.5" />
-          </button>
-
-          <button
-            onClick={() => {
-              const newLocked = !m.generalLocked;
-              updateMember(m.accountNo, { generalLocked: newLocked });
-              showToast(
-                `হিসাব ${m.accountNo} উত্তোলন ${newLocked ? 'লক (Off)' : 'আনলক (On)'} করা হয়েছে`
-              );
-            }}
-            className={`p-1.5 rounded-lg transition cursor-pointer border ${
-              m.generalLocked
-                ? 'bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-900/60'
-                : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-            }`}
-            title={m.generalLocked ? 'উত্তোলন আনলক করুন' : 'ঋণ জামানতে লক করুন'}
-          >
-            {m.generalLocked ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
           </button>
         </div>
       ),
@@ -444,8 +291,8 @@ export const MemberListView: React.FC = () => {
       header: 'সদস্যের নাম',
       render: (m) => (
         <div>
-          <div className="font-bold text-slate-900 dark:text-white text-xs">{m.name}</div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="font-bold text-slate-900 dark:text-slate-100 text-xs">{m.name}</div>
+          <div className="text-[10px] text-slate-400">
             {m.fatherName ? `পিতা/স্বামী: ${m.fatherName}` : m.profession}
           </div>
         </div>
@@ -462,7 +309,7 @@ export const MemberListView: React.FC = () => {
       render: (m) => (
         <div>
           <div className="font-medium text-slate-800 dark:text-slate-200 text-xs">{m.somity}</div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400">{m.type} কিস্তি</div>
+          <div className="text-[10px] text-slate-400">{m.type} কিস্তি</div>
         </div>
       ),
     },
@@ -470,7 +317,7 @@ export const MemberListView: React.FC = () => {
       key: 'joiningDate',
       header: 'ভর্তির তারিখ',
       align: 'center',
-      render: (m) => <span className="text-slate-600 dark:text-slate-400 font-mono text-xs">{formatDate(m.joiningDate)}</span>,
+      render: (m) => <span className="text-slate-500 font-mono text-xs">{formatDate(m.joiningDate)}</span>,
     },
     {
       key: 'generalBalance',
@@ -478,8 +325,8 @@ export const MemberListView: React.FC = () => {
       align: 'right',
       render: (m) => (
         <div className="text-right">
-          <div className="font-bold font-mono text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(m.generalBalance)}</div>
-          <div className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">লক্ষ্য: ৳{m.generalTarget}</div>
+          <div className="font-bold font-mono text-emerald-800 dark:text-emerald-400 text-xs">{formatBDT(m.generalBalance)}</div>
+          <div className="text-[10px] text-slate-400 font-mono">টার্গেট: ৳{m.generalTarget}</div>
         </div>
       ),
     },
@@ -497,160 +344,142 @@ export const MemberListView: React.FC = () => {
         <div className="flex items-center justify-center gap-1">
           <Badge variant={m.status === 'Active' ? 'success' : 'neutral'}>{m.status}</Badge>
           {m.generalLocked && (
-            <span title="Locked for Loan Security" className="p-1 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60">
+            <span title="Locked for Loan Security" className="p-0.5 rounded text-amber-700 dark:text-amber-400">
               <Lock className="w-3 h-3" />
             </span>
           )}
         </div>
       ),
     },
-    {
-      key: 'photo' as any,
-      header: 'ছবি',
-      align: 'center',
-      render: (m) => (
-        <span className="inline-flex w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 items-center justify-center font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">
-          {m.name.slice(0, 2).toUpperCase()}
-        </span>
-      ),
-    },
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Title & Add Button */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4" />
-            <span>{ORGANIZATION_PROFILE.nameBn}</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {language === 'bn' ? 'সদস্য তালিকা ও ডিজিটাল পাসবই রেজিস্টার' : 'Member Directory & Passbook Ledger'}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            মোট সদস্য: {members.length} জন • সক্রিয়: {members.filter((m) => m.status === 'Active').length} জন
-          </p>
-        </div>
-
-        <Button
-          size="sm"
-          onClick={() => navigateTo('/accounts/add_member')}
-          className="gap-1.5 bg-emerald-700 hover:bg-emerald-800 shadow-xs text-white"
-        >
-          <UserPlus className="w-3.5 h-3.5" />
-          <span>{language === 'bn' ? 'নতুন সদস্য ভর্তি' : 'Add New Member'}</span>
-        </Button>
-      </div>
-
-      {/* Prototype 6-Filter Bar */}
-      <div className="bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
-        <div className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 uppercase tracking-wide">
-          <Filter className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-          <span>ফিল্টার ও দ্রুত অনুসন্ধান (Member Search & Filters)</span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 items-end text-xs">
-          {/* 1. Status Filter */}
-          <div>
-            <label className="block font-semibold text-slate-600 dark:text-slate-400 mb-1">Status</label>
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            >
-              <option value="ALL">All Status</option>
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
-            </select>
+    <div className="space-y-3">
+      {/* Integrated Banking Ledger Toolbar */}
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3 shadow-2xs space-y-2">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+          {/* Quick Search */}
+          <div className="relative flex-1 max-w-sm">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
+            <input
+              type="text"
+              placeholder="হিসাব নং, নাম বা মোবাইল দিয়ে খুঁজুন..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded pl-8 pr-3 py-1 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            />
           </div>
 
-          {/* 2. Customer Type */}
-          <div>
-            <label className="block font-semibold text-slate-600 dark:text-slate-400 mb-1">Customer Type</label>
-            <select
-              value={typeFilter}
-              onChange={(e) => setTypeFilter(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            >
-              <option value="ALL">All Types</option>
-              {CUSTOMER_TYPES.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* 3. Somity / Group */}
-          <div>
-            <label className="block font-semibold text-slate-600 dark:text-slate-400 mb-1">Somity/Group</label>
+          {/* Filters & Actions */}
+          <div className="flex items-center gap-2 flex-wrap">
+            {/* Somity Dropdown */}
             <select
               value={somityFilter}
               onChange={(e) => setSomityFilter(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 truncate focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2 py-1 font-medium text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer max-w-[150px] truncate"
             >
-              <option value="ALL">All Somity/Group</option>
+              <option value="ALL">সকল কেন্দ্র (All)</option>
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>
                   {s}
                 </option>
               ))}
             </select>
-          </div>
 
-          {/* 4. Account No */}
-          <div>
-            <label className="block font-semibold text-slate-600 dark:text-slate-400 mb-1">Account No.</label>
-            <input
-              type="text"
-              placeholder="e.g. 1001"
-              value={accSearch}
-              onChange={(e) => setAccSearch(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            />
-          </div>
-
-          {/* 5. Customer Name */}
-          <div>
-            <label className="block font-semibold text-slate-600 dark:text-slate-400 mb-1">Customer Name</label>
-            <input
-              type="text"
-              placeholder="সদস্যের নাম..."
-              value={nameSearch}
-              onChange={(e) => setNameSearch(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            />
-          </div>
-
-          {/* 6. Action buttons */}
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="flex-1 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold flex items-center justify-center gap-1 cursor-pointer transition"
-              title="ফিল্টার রিসেট করুন"
+            {/* Type Dropdown */}
+            <select
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value)}
+              className="text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2 py-1 font-medium text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>রিসেট</span>
-            </button>
-            <button
-              type="button"
-              className="flex-1 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold flex items-center justify-center gap-1 shadow-xs cursor-pointer transition"
+              <option value="ALL">সকল কিস্তি</option>
+              {CUSTOMER_TYPES.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+
+            {/* Status Dropdown */}
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2 py-1 font-medium text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer"
             >
-              <Search className="w-3.5 h-3.5" />
-              <span>সার্চ</span>
-            </button>
+              <option value="ALL">সকল অবস্থা</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+
+            {/* Reset Button */}
+            {(somityFilter !== 'ALL' || typeFilter !== 'ALL' || statusFilter !== 'ALL' || searchTerm) && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                title="ফিল্টার রিসেট"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            )}
+
+            {/* Export CSV Action */}
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                const headers = ['হিসাব নম্বর', 'সদস্যের নাম', 'মোবাইল', 'সমিতি', 'কিস্তির ধরণ', 'ভর্তির তারিখ', 'সাধারণ সঞ্চয়', 'বিশেষ সঞ্চয়', 'অবস্থা'];
+                const rows = filteredMembers.map(m => [
+                  `"${m.accountNo}"`,
+                  `"${m.name}"`,
+                  `"${m.mobile}"`,
+                  `"${m.somity}"`,
+                  `"${m.type}"`,
+                  `"${m.joiningDate}"`,
+                  `"${m.generalBalance}"`,
+                  `"${m.specialBalance}"`,
+                  `"${m.status}"`
+                ].join(','));
+                const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows].join('\n');
+                const link = document.createElement('a');
+                link.setAttribute('href', encodeURI(csvContent));
+                link.setAttribute('download', `members_${new Date().toISOString().split('T')[0]}.csv`);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              }}
+              className="gap-1 text-slate-700 dark:text-slate-300 text-xs h-7.5 px-2.5"
+              title="Download CSV"
+            >
+              <Download className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+              <span>Export</span>
+            </Button>
+
+            {/* Add Member Primary Action */}
+            <Button
+              size="sm"
+              onClick={() => navigateTo('/accounts/add_member')}
+              className="gap-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-1 text-xs shadow-xs"
+            >
+              <UserPlus className="w-3.5 h-3.5" />
+              <span>+ নতুন সদস্য</span>
+            </Button>
           </div>
+        </div>
+
+        {/* Status Strip */}
+        <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
+          <span>মোট সদস্য: <strong className="text-slate-800 dark:text-slate-200">{filteredMembers.length} জন</strong> (ফিল্টারকৃত)</span>
+          <span className="font-mono">সক্রিয়: {filteredMembers.filter(m => m.status === 'Active').length} জন</span>
         </div>
       </div>
 
       {/* Members DataGrid */}
       <DataGrid
-        title={`সদস্যদের পূর্ণাঙ্গ তালিকা (${filteredMembers.length} জন)`}
         data={filteredMembers}
         columns={columns}
-        searchPlaceholder="হিসাব নং, সদস্যের নাম অথবা মোবাইল নম্বর দিয়ে খুঁজুন..."
+        hideHeader={true}
       />
     </div>
   );

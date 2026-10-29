@@ -87,26 +87,19 @@ export const StaffSalaryView: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+    <div className="space-y-3">
+      {/* Integrated Toolbar */}
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3 shadow-2xs flex items-center justify-between gap-2.5 text-xs">
         <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <Building className="w-4 h-4" />
-            <span>এইচআর ও পেরোল ব্যবস্থাপনা</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {language === 'bn' ? 'কর্মকর্তা বেতন বিতরণ বিবরণী (Staff Salary Sheet)' : 'Staff Payroll Ledger'}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            মোট প্রদেয় বেতন তহবিল: {formatBDT(totalPayable)}
-          </p>
+          <span className="text-slate-500 text-[10px] uppercase font-semibold block">মোট প্রদেয় বেতন তহবিল:</span>
+          <span className="text-sm font-mono font-bold text-slate-900 dark:text-white">{formatBDT(totalPayable)}</span>
         </div>
 
         <Button
           variant="outline"
           size="sm"
           onClick={() => window.print()}
-          className="gap-1.5"
+          className="gap-1 text-xs h-7.5 px-2.5"
         >
           <Printer className="w-3.5 h-3.5" />
           <span>প্রিন্ট পেরোল শীট</span>

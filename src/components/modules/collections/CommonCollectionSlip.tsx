@@ -11,10 +11,8 @@ import {
   Printer,
   ShieldCheck,
   CheckCircle2,
-  PiggyBank,
-  BadgePercent,
-  PieChart,
   Save,
+  ArrowRight,
 } from 'lucide-react';
 import { ORGANIZATION_PROFILE } from '@/data/constants';
 
@@ -74,16 +72,8 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
     if (gatekeeperMember) {
       setGenSavingsAmt(gatekeeperMember.generalTarget || 200);
       setSpecSavingsAmt(0);
-      if (memberLoan) {
-        setLoanInstAmt(memberLoan.installmentAmount || 1000);
-      } else {
-        setLoanInstAmt(0);
-      }
-      if (memberDps) {
-        setDpsAmt(memberDps.perInstallment || 500);
-      } else {
-        setDpsAmt(0);
-      }
+      setLoanInstAmt(memberLoan ? (memberLoan.installmentAmount || 1000) : 0);
+      setDpsAmt(memberDps ? (memberDps.perInstallment || 500) : 0);
     }
   }, [gatekeeperMember?.accountNo, memberLoan?.id, memberDps?.id]);
 
@@ -112,7 +102,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
           <div className="text-[10px] text-slate-500 dark:text-slate-400">
             রেজিঃ {ORGANIZATION_PROFILE.regNumber} • {ORGANIZATION_PROFILE.headOffice}
           </div>
-          <div className="font-bold text-xs mt-1 underline text-emerald-700 dark:text-emerald-400">
+          <div className="font-bold text-xs mt-1 underline text-emerald-800 dark:text-emerald-400">
             {isGeneralOnly
               ? 'সাধারণ সঞ্চয় জমা মানি রিসিট'
               : isSpecialOnly
@@ -128,10 +118,10 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
         </div>
 
         <div className="grid grid-cols-2 gap-2 text-[11px]">
-          <div>সদস্য: {gatekeeperMember?.name}</div>
-          <div>হিসাব নং: {gatekeeperMember?.accountNo}</div>
-          <div>কেন্দ্র: {gatekeeperMember?.somity}</div>
-          <div>তারিখ: {new Date().toLocaleDateString('en-GB')}</div>
+          <div>সদস্য: <strong>{gatekeeperMember?.name}</strong></div>
+          <div>হিসাব নং: <strong>{gatekeeperMember?.accountNo}</strong></div>
+          <div>কেন্দ্র: <strong>{gatekeeperMember?.somity}</strong></div>
+          <div>তারিখ: <strong>{new Date().toLocaleDateString('en-GB')}</strong></div>
         </div>
 
         <div className="border-t border-b border-slate-200 dark:border-slate-700 py-2 space-y-1">
@@ -174,12 +164,12 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
         </div>
 
         <div className="flex justify-between font-bold text-sm text-emerald-800 dark:text-emerald-400 pt-1">
-          <span>সর্বমোট জমা রিসিট:</span>
+          <span>সর্বমোট আদায়কৃত রশিদ:</span>
           <span>{formatBDT(totalSlip)}</span>
         </div>
 
         <div className="text-[10px] text-slate-400 text-center pt-2">
-          সফটওয়্যার স্বয়ংক্রিয় জেনারেটেড ডিজিটাল ভাউচার
+          সফটওয়্যার স্বয়ংক্রিয় জেনারেটেড ডিজিটাল ব্যাংকিং ভাউচার
         </div>
       </div>
     );
@@ -197,17 +187,14 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
       return;
     }
 
-    // General Savings
     if (!isSpecialOnly && !isDpsOnly && !isShareOnly && !isFdrOnly && genSavingsAmt > 0) {
       collectSavings(gatekeeperMember.accountNo, genSavingsAmt, false);
     }
 
-    // Special Savings
     if (!isGeneralOnly && !isDpsOnly && !isShareOnly && !isFdrOnly && specSavingsAmt > 0) {
       collectSavings(gatekeeperMember.accountNo, specSavingsAmt, true);
     }
 
-    // Loan Installment
     if (!isGeneralOnly && !isSpecialOnly && !isDpsOnly && !isShareOnly && !isFdrOnly && loanInstAmt > 0) {
       collectInstallment({
         accountNo: gatekeeperMember.accountNo,
@@ -215,12 +202,10 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
       });
     }
 
-    // DPS Installment
     if (!isGeneralOnly && !isSpecialOnly && !isShareOnly && !isFdrOnly && dpsAmt > 0) {
       collectDps(gatekeeperMember.accountNo, dpsAmt);
     }
 
-    // Share Collection
     if (isShareOnly && shareAmt > 0) {
       addShare({
         accountNo: gatekeeperMember.accountNo,
@@ -231,7 +216,6 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
       });
     }
 
-    // FDR Collection
     if (isFdrOnly && fdrAmt > 0) {
       showToast(`এফডিআর নতুন আমানত ৳${fdrAmt.toLocaleString()} জমা গ্রহণ করা হয়েছে!`, 'success');
     }
@@ -241,95 +225,52 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
       'success'
     );
 
-    // After posting, open receipt modal
     handlePrintSlip();
   };
 
-  // Title formatting
-  const getPageTitle = () => {
-    if (isGeneralOnly) return 'সাধারণ সঞ্চয় জমা গ্রহণ (General Savings Collection)';
-    if (isSpecialOnly) return 'বিশেষ সঞ্চয় জমা গ্রহণ (Special Savings Collection)';
-    if (isDpsOnly) return 'ডিপিএস কিস্তি জমা গ্রহণ (DPS Collection)';
-    if (isShareOnly) return 'শেয়ার মূলধন জমা গ্রহণ (Share Collection)';
-    if (isFdrOnly) return 'এফডিআর আমানত জমা গ্রহণ (FDR Collection)';
-    return 'কমন আদায় রশিদ (Common Collection Slip)';
-  };
-
   return (
-    <div className="w-full max-w-6xl mx-auto space-y-4">
-      {/* Header */}
-      <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs transition-colors duration-200">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-              <Banknote className="w-4 h-4" />
-              <span>{ORGANIZATION_PROFILE.nameBn}</span>
-            </div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-0.5">
-              {getPageTitle()}
+    <div className="space-y-3.5">
+      {/* 1. Gatekeeper Member Lookup Ribbon */}
+      <GatekeeperLookup />
+
+      {/* 2. Structured Financial Collection Ledger Form */}
+      <form onSubmit={handlePostCollection} className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden transition-colors">
+        {/* Table Header Bar */}
+        <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+          <div className="flex items-center gap-2">
+            <Receipt className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+            <h2 className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">
+              কালেকশন ও কিস্তি আদায় ভাউচার এন্ট্রি
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              সদস্যের সকল নিয়মিত সঞ্চয় ও ঋণ কিস্তি একই সাথে এক ক্লিকে আদায় এবং মানি রিসিট প্রস্তুতকরণ।
-            </p>
           </div>
-          <div className="flex items-center gap-2 self-start sm:self-auto">
-            <span className="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">
-              লাইভ পোস্টিং প্রস্তুত
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Step 1: Gatekeeper Member Search */}
-      <div>
-        <div className="flex items-center justify-between mb-1.5 px-0.5">
-          <h3 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-            ধাপ ১: সদস্য যাচাই ও বর্তমান লেজার স্থিতি
-          </h3>
-        </div>
-        <GatekeeperLookup />
-      </div>
-
-      {/* Step 2: Collection Slip Form */}
-      <form onSubmit={handlePostCollection} className="bg-white dark:bg-[#0b1324] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 sm:p-5 space-y-4 transition-colors duration-200">
-        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-          <div>
-            <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
-              ধাপ ২: আদায়কৃত অর্থের পরিমাণ নির্ধারণ
-            </h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              সদস্যের প্রয়োজনীয় কালেকশন হেডে অর্থের পরিমাণ এন্ট্রি দিন
-            </p>
-          </div>
-          <div className="text-right">
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 block">বর্তমান সদস্য</span>
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-              {gatekeeperMember ? `${gatekeeperMember.name} (${gatekeeperMember.accountNo})` : 'কোনো সদস্য নির্বাচিত নেই'}
-            </span>
-          </div>
+          <span className="text-[11px] text-slate-500 font-mono">
+            {gatekeeperMember?.accountNo} • {gatekeeperMember?.name}
+          </span>
         </div>
 
         {/* Structured Collection Rows */}
-        <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
-          <div className="bg-slate-50 dark:bg-slate-800/80 px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-400 grid grid-cols-12 gap-2 items-center">
-            <div className="col-span-5 sm:col-span-4">কালেকশন বিবরণ (Head)</div>
-            <div className="col-span-3 sm:col-span-3 text-right">টার্গেট / কিস্তি</div>
-            <div className="hidden sm:block sm:col-span-2 text-right">বর্তমান স্থিতি</div>
+        <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          {/* Table Column Headers */}
+          <div className="bg-slate-50/50 dark:bg-slate-800/40 px-4 py-2 font-bold text-slate-600 dark:text-slate-400 grid grid-cols-12 gap-2 items-center text-[11px] uppercase tracking-wider">
+            <div className="col-span-4 sm:col-span-3">কালেকশন খাত (Head)</div>
+            <div className="col-span-2 text-right">বর্তমান স্থিতি</div>
+            <div className="col-span-2 text-right">টার্গেট / কিস্তি</div>
             <div className="col-span-4 sm:col-span-3 text-right">আদায়কৃত পরিমাণ (৳)</div>
+            <div className="hidden sm:block sm:col-span-2 text-right">পরবর্তী স্থিতি</div>
           </div>
 
-          {/* General Savings */}
+          {/* 1. General Savings */}
           {(!isSpecialOnly && !isDpsOnly && !isShareOnly && !isFdrOnly) && (
-            <div className="px-4 py-3 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-              <div className="col-span-5 sm:col-span-4">
-                <div className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">সাধারণ সঞ্চয়</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 sm:hidden">স্থিতি: {formatBDT(gatekeeperMember?.generalBalance || 0)}</div>
+            <div className="px-4 py-2.5 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+              <div className="col-span-4 sm:col-span-3">
+                <span className="font-bold text-slate-900 dark:text-slate-100 block text-xs">সাধারণ সঞ্চয়</span>
+                <span className="text-[10px] text-slate-400 font-mono">দৈনিক ও সাপ্তাহিক সঞ্চয় কিস্তি</span>
               </div>
-              <div className="col-span-3 sm:col-span-3 text-right font-mono text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                {formatBDT(gatekeeperMember?.generalTarget || 20)}
-              </div>
-              <div className="hidden sm:block sm:col-span-2 text-right font-mono text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+              <div className="col-span-2 text-right font-mono font-medium text-slate-700 dark:text-slate-300">
                 {formatBDT(gatekeeperMember?.generalBalance || 0)}
+              </div>
+              <div className="col-span-2 text-right font-mono text-slate-500">
+                {formatBDT(gatekeeperMember?.generalTarget || 200)}
               </div>
               <div className="col-span-4 sm:col-span-3 text-right">
                 <input
@@ -338,24 +279,27 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
                   onChange={(e) => setGenSavingsAmt(Number(e.target.value))}
                   min="0"
                   step="5"
-                  className="w-full text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full text-right rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
+              </div>
+              <div className="hidden sm:block sm:col-span-2 text-right font-mono font-bold text-emerald-800 dark:text-emerald-400">
+                {formatBDT((gatekeeperMember?.generalBalance || 0) + (genSavingsAmt || 0))}
               </div>
             </div>
           )}
 
-          {/* Special Savings */}
+          {/* 2. Special Savings */}
           {(!isGeneralOnly && !isDpsOnly && !isShareOnly && !isFdrOnly) && (
-            <div className="px-4 py-3 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-              <div className="col-span-5 sm:col-span-4">
-                <div className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">বিশেষ সঞ্চয়</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 sm:hidden">স্থিতি: {formatBDT(gatekeeperMember?.specialBalance || 0)}</div>
+            <div className="px-4 py-2.5 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+              <div className="col-span-4 sm:col-span-3">
+                <span className="font-bold text-slate-900 dark:text-slate-100 block text-xs">বিশেষ সঞ্চয়</span>
+                <span className="text-[10px] text-slate-400 font-mono">মেয়াদী ও ঐচ্ছিক আমানত</span>
               </div>
-              <div className="col-span-3 sm:col-span-3 text-right font-mono text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                {formatBDT(gatekeeperMember?.specialTarget || 0)}
-              </div>
-              <div className="hidden sm:block sm:col-span-2 text-right font-mono text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+              <div className="col-span-2 text-right font-mono font-medium text-slate-700 dark:text-slate-300">
                 {formatBDT(gatekeeperMember?.specialBalance || 0)}
+              </div>
+              <div className="col-span-2 text-right font-mono text-slate-500">
+                {formatBDT(gatekeeperMember?.specialTarget || 0)}
               </div>
               <div className="col-span-4 sm:col-span-3 text-right">
                 <input
@@ -364,26 +308,29 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
                   onChange={(e) => setSpecSavingsAmt(Number(e.target.value))}
                   min="0"
                   step="5"
-                  className="w-full text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full text-right rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
+              </div>
+              <div className="hidden sm:block sm:col-span-2 text-right font-mono font-bold text-slate-800 dark:text-slate-200">
+                {formatBDT((gatekeeperMember?.specialBalance || 0) + (specSavingsAmt || 0))}
               </div>
             </div>
           )}
 
-          {/* Loan Installment */}
+          {/* 3. Loan Installment */}
           {(!isGeneralOnly && !isSpecialOnly && !isDpsOnly && !isShareOnly && !isFdrOnly) && (
-            <div className="px-4 py-3 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-              <div className="col-span-5 sm:col-span-4">
-                <div className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">ঋণ কিস্তি আদায়</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                  {memberLoan ? `বকেয়া: ${formatBDT(memberLoan.due)}` : 'কোনো ঋণ হিসাব নেই'}
-                </div>
+            <div className="px-4 py-2.5 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+              <div className="col-span-4 sm:col-span-3">
+                <span className="font-bold text-slate-900 dark:text-slate-100 block text-xs">ঋণ কিস্তি আদায়</span>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  {memberLoan ? `আইডি: ${memberLoan.id}` : 'সক্রিয় ঋণ নেই'}
+                </span>
               </div>
-              <div className="col-span-3 sm:col-span-3 text-right font-mono text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                {formatBDT(memberLoan?.installmentAmount || 0)}
-              </div>
-              <div className="hidden sm:block sm:col-span-2 text-right font-mono text-xs sm:text-sm font-semibold text-rose-600 dark:text-rose-400">
+              <div className="col-span-2 text-right font-mono font-medium text-rose-700 dark:text-rose-400">
                 {memberLoan ? formatBDT(memberLoan.due) : '৳ ০.০০'}
+              </div>
+              <div className="col-span-2 text-right font-mono text-slate-500">
+                {formatBDT(memberLoan?.installmentAmount || 0)}
               </div>
               <div className="col-span-4 sm:col-span-3 text-right">
                 <input
@@ -393,26 +340,29 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
                   min="0"
                   step="10"
                   disabled={!memberLoan}
-                  className="w-full text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full text-right rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
+              </div>
+              <div className="hidden sm:block sm:col-span-2 text-right font-mono font-bold text-rose-600 dark:text-rose-400">
+                {memberLoan ? formatBDT(Math.max(0, memberLoan.due - (loanInstAmt || 0))) : '৳ ০.০০'}
               </div>
             </div>
           )}
 
-          {/* DPS Installment */}
+          {/* 4. DPS Installment */}
           {(!isGeneralOnly && !isSpecialOnly && !isShareOnly && !isFdrOnly) && (
-            <div className="px-4 py-3 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-              <div className="col-span-5 sm:col-span-4">
-                <div className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">ডিপিএস কিস্তি</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                  {memberDps ? `জমা: ${formatBDT(memberDps.balance)}` : 'কোনো ডিপিএস নেই'}
-                </div>
+            <div className="px-4 py-2.5 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+              <div className="col-span-4 sm:col-span-3">
+                <span className="font-bold text-slate-900 dark:text-slate-100 block text-xs">ডিপিএস কিস্তি</span>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  {memberDps ? `আইডি: ${memberDps.id}` : 'ডিপিএস নেই'}
+                </span>
               </div>
-              <div className="col-span-3 sm:col-span-3 text-right font-mono text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              <div className="col-span-2 text-right font-mono font-medium text-slate-700 dark:text-slate-300">
+                {formatBDT(memberDps?.balance || 0)}
+              </div>
+              <div className="col-span-2 text-right font-mono text-slate-500">
                 {formatBDT(memberDps?.perInstallment || 0)}
-              </div>
-              <div className="hidden sm:block sm:col-span-2 text-right font-mono text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
-                {memberDps ? formatBDT(memberDps.balance) : '৳ ০.০০'}
               </div>
               <div className="col-span-4 sm:col-span-3 text-right">
                 <input
@@ -420,110 +370,114 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
                   value={dpsAmt}
                   onChange={(e) => setDpsAmt(Number(e.target.value))}
                   min="0"
-                  step="50"
+                  step="10"
                   disabled={!memberDps}
-                  className="w-full text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full text-right rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
+              </div>
+              <div className="hidden sm:block sm:col-span-2 text-right font-mono font-bold text-slate-800 dark:text-slate-200">
+                {formatBDT((memberDps?.balance || 0) + (dpsAmt || 0))}
               </div>
             </div>
           )}
 
-          {/* Share Collection */}
+          {/* 5. Share Capital (When in share mode) */}
           {isShareOnly && (
-            <div className="px-4 py-3 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-              <div className="col-span-5 sm:col-span-4">
-                <div className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">শেয়ার মূলধন জমা</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">প্রতি শেয়ার মান: ৳১০০</div>
+            <div className="px-4 py-2.5 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+              <div className="col-span-4 sm:col-span-3">
+                <span className="font-bold text-slate-900 dark:text-slate-100 block text-xs">শেয়ার মূলধন</span>
+                <span className="text-[10px] text-slate-400 font-mono">সমিতি মালিকানা শেয়ার</span>
               </div>
-              <div className="col-span-3 sm:col-span-3 text-right font-mono text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                ৳ ১০০.০০
+              <div className="col-span-2 text-right font-mono font-medium text-slate-700 dark:text-slate-300">
+                {formatBDT(memberShare?.balance || 500)}
               </div>
-              <div className="hidden sm:block sm:col-span-2 text-right font-mono text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
-                {formatBDT(memberShare?.balance || 0)}
-              </div>
+              <div className="col-span-2 text-right font-mono text-slate-500">৳ ১০০</div>
               <div className="col-span-4 sm:col-span-3 text-right">
                 <input
                   type="number"
                   value={shareAmt}
                   onChange={(e) => setShareAmt(Number(e.target.value))}
-                  min="100"
+                  min="0"
                   step="100"
-                  className="w-full text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full text-right rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
+              </div>
+              <div className="hidden sm:block sm:col-span-2 text-right font-mono font-bold text-slate-800 dark:text-slate-200">
+                {formatBDT((memberShare?.balance || 500) + (shareAmt || 0))}
               </div>
             </div>
           )}
 
-          {/* FDR Collection */}
+          {/* 6. FDR Deposit (When in FDR mode) */}
           {isFdrOnly && (
-            <div className="px-4 py-3 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
-              <div className="col-span-5 sm:col-span-4">
-                <div className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">এফডিআর নতুন আমানত</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">মেয়াদী স্থায়ী আমানত</div>
+            <div className="px-4 py-2.5 grid grid-cols-12 gap-2 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+              <div className="col-span-4 sm:col-span-3">
+                <span className="font-bold text-slate-900 dark:text-slate-100 block text-xs">স্থায়ী আমানত (FDR)</span>
+                <span className="text-[10px] text-slate-400 font-mono">মেয়াদী ফিক্সড ডিপোজিট</span>
               </div>
-              <div className="col-span-3 sm:col-span-3 text-right font-mono text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                -
-              </div>
-              <div className="hidden sm:block sm:col-span-2 text-right font-mono text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+              <div className="col-span-2 text-right font-mono font-medium text-slate-700 dark:text-slate-300">
                 {formatBDT(memberFdr?.balance || 0)}
               </div>
+              <div className="col-span-2 text-right font-mono text-slate-500">৳ ৫০,০০০</div>
               <div className="col-span-4 sm:col-span-3 text-right">
                 <input
                   type="number"
                   value={fdrAmt}
                   onChange={(e) => setFdrAmt(Number(e.target.value))}
-                  min="1000"
-                  step="1000"
-                  className="w-full text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
+                  min="0"
+                  step="5000"
+                  className="w-full text-right rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1 font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                 />
+              </div>
+              <div className="hidden sm:block sm:col-span-2 text-right font-mono font-bold text-slate-800 dark:text-slate-200">
+                {formatBDT((memberFdr?.balance || 0) + (fdrAmt || 0))}
               </div>
             </div>
           )}
         </div>
 
-        {/* Note / Narration */}
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            মন্তব্য / ট্রানজেকশন বিবরণ (Narration)
-          </label>
-          <input
-            type="text"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-slate-50/50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20"
-          />
-        </div>
-
-        {/* Banking Total Settlement Bar */}
-        <div className="p-3.5 sm:p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-bold text-sm shrink-0">
-              ৳
-            </div>
-            <div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">রশিদে সর্বমোট আদায়কৃত টাকা:</div>
-              <div className="text-xl sm:text-2xl font-black font-mono text-emerald-800 dark:text-emerald-400">{formatBDT(totalSlip)}</div>
-            </div>
+        {/* 3. Grand Total & Action Footer Bar */}
+        <div className="bg-slate-50 dark:bg-slate-900 p-3 sm:p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 text-xs">
+          {/* Notes Input */}
+          <div className="flex-1 max-w-md">
+            <input
+              type="text"
+              placeholder="আদায়ের মন্তব্য / ভাউচার রেফারেন্স..."
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              className="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-emerald-600"
+            />
           </div>
 
-          <div className="flex items-center gap-2 self-end sm:self-auto">
-            <button
-              type="button"
-              onClick={handlePrintSlip}
-              className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-white dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-2xs"
-            >
-              <Printer className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-              <span>রশিদ প্রিভিউ</span>
-            </button>
+          {/* Grand Total & Submit Actions */}
+          <div className="flex items-center justify-between md:justify-end gap-3 shrink-0">
+            <div className="text-right">
+              <span className="text-[11px] text-slate-500 block">সর্বমোট আদায় রশিদ</span>
+              <span className="text-base sm:text-lg font-mono font-black text-emerald-800 dark:text-emerald-400">
+                {formatBDT(totalSlip)}
+              </span>
+            </div>
 
-            <Button
-              type="submit"
-              size="md"
-              className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold gap-2 shadow-2xs cursor-pointer px-5"
-            >
-              <Save className="w-4 h-4" />
-              <span>আদায় সম্পন্ন করুন</span>
-            </Button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePrintSlip}
+                className="px-3 py-1.5 rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold flex items-center gap-1.5 text-xs transition cursor-pointer"
+                title="রিসিট প্রিন্ট করুন"
+              >
+                <Printer className="w-3.5 h-3.5 text-slate-500" />
+                <span>প্রিন্ট রিসিট</span>
+              </button>
+
+              <Button
+                type="submit"
+                size="sm"
+                className="gap-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-4 py-1.5 text-xs shadow-xs"
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>জমা নিশ্চিত করুন</span>
+              </Button>
+            </div>
           </div>
         </div>
       </form>

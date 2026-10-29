@@ -125,66 +125,38 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs no-print">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <FileSpreadsheet className="w-4 h-4" />
-            <span>{ORGANIZATION_PROFILE.nameBn}</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-            {currentReportTitle}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            শাখা: MB (এলেঙ্গা প্রধান কার্যালয়) • সময়সীমা: {fromDate} হতে {toDate} পর্যন্ত।
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => window.print()}
-            className="gap-1.5"
-          >
-            <Printer className="w-3.5 h-3.5" />
-            <span>প্রিন্ট স্টেটমেন্ট (Print)</span>
-          </Button>
-        </div>
-      </div>
-
+    <div className="space-y-3">
       {/* Filter Bar */}
-      <div className="bg-white dark:bg-[#0f172a] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-3 no-print">
-        <div className="flex items-center gap-3 flex-wrap">
+      <div className="bg-white dark:bg-[#0b1324] p-2.5 sm:p-3 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-2.5 no-print">
+        <div className="flex items-center gap-2.5 flex-wrap">
           <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-slate-500 dark:text-slate-400 font-semibold">হতে:</span>
+            <span className="text-slate-500 font-semibold">হতে:</span>
             <input
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-mono text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="rounded border border-slate-300 dark:border-slate-700 px-2 py-1 font-mono text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
           <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-slate-500 dark:text-slate-400 font-semibold">পর্যন্ত:</span>
+            <span className="text-slate-500 font-semibold">পর্যন্ত:</span>
             <input
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-mono text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="rounded border border-slate-300 dark:border-slate-700 px-2 py-1 font-mono text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
           <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-slate-500 dark:text-slate-400 font-semibold">সমিতি / কেন্দ্র:</span>
+            <span className="text-slate-500 font-semibold">সমিতি / কেন্দ্র:</span>
             <select
               value={selectedSomity}
               onChange={(e) => setSelectedSomity(e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="rounded border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none cursor-pointer"
             >
-              <option value="ALL">সকল কেন্দ্র (All Somities)</option>
+              <option value="ALL">সকল কেন্দ্র (All)</option>
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
@@ -192,21 +164,29 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
           </div>
         </div>
 
-        <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-          মোট রেকর্ড: <strong className="text-slate-900 dark:text-white">{activeLoans.length}</strong> টি
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => window.print()}
+            className="gap-1 text-xs h-7.5 px-2.5"
+          >
+            <Printer className="w-3.5 h-3.5" />
+            <span>প্রিন্ট স্টেটমেন্ট</span>
+          </Button>
         </div>
       </div>
 
       {/* Report Switcher Pills */}
-      <div className="bg-white dark:bg-[#0f172a] p-3 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap gap-2 no-print">
+      <div className="bg-white dark:bg-[#0b1324] p-2 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-wrap gap-1.5 no-print">
         {reportPills.map((rp) => (
           <button
             key={rp.route}
             onClick={() => setSelectedReport(rp.route)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+            className={`px-2.5 py-1 rounded text-xs font-semibold transition cursor-pointer ${
               selectedReport === rp.route
-                ? 'bg-emerald-700 text-white shadow-xs'
-                : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
+                ? 'bg-emerald-800 text-white shadow-2xs'
+                : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
             }`}
           >
             {rp.label}

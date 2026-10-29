@@ -115,22 +115,8 @@ export const AddMemberForm: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4 w-full max-w-6xl mx-auto">
-      {/* Header */}
-      <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-          <ShieldCheck className="w-4 h-4" />
-          <span>{ORGANIZATION_PROFILE.nameBn}</span>
-        </div>
-        <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
-          {language === 'bn' ? 'সদস্য ভর্তি ফরম (Add New Member)' : 'Add New Member Admission Form'}
-        </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          সঞ্চয় ও ঋণের পাশ বই বিধি মোতাবেক ৭-সেকশনের ১০০% পরিপূর্ণ সদস্য নিবন্ধন।
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-5 text-xs">
+    <div className="space-y-3.5">
+      <form onSubmit={handleSubmit} className="space-y-4 text-xs">
         {/* Section 1: Membership Information */}
         <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 space-y-4">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2 flex items-center gap-2">

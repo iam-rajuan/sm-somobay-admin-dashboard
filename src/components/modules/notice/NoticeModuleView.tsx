@@ -92,28 +92,19 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
   ];
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto">
-      {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <Megaphone className="w-4 h-4" />
-            <span>অফিসিয়াল বিজ্ঞপ্তি ও নোটিশ বোর্ড (Notice Module)</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {language === 'bn' ? 'সমিতির নোটিশ বোর্ড (Notice Board)' : 'Official Notice Board'}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            কর্মকর্তা ও সাধারণ সদস্যদের জন্য ঘোষিত বিজ্ঞপ্তি, জরুরি ঘোষণা ও সমবায় সভা সংক্রান্ত বার্তা।
-          </p>
-        </div>
+    <div className="space-y-3">
+      {/* Integrated Toolbar */}
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3 shadow-2xs flex items-center justify-between gap-2.5">
+        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+          মোট নোটিশ: {notices.length} টি
+        </span>
 
         <div className="flex items-center gap-2">
           <Button
             size="sm"
             variant={activeTab === 'list' ? 'primary' : 'outline'}
             onClick={() => setActiveTab('list')}
-            className={activeTab === 'list' ? 'bg-slate-900 dark:bg-slate-800 text-white' : ''}
+            className={`text-xs h-7.5 px-3 ${activeTab === 'list' ? 'bg-slate-900 text-white' : ''}`}
           >
             নোটিশ তালিকা ({notices.length})
           </Button>
@@ -121,12 +112,12 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
             size="sm"
             variant={activeTab === 'add' ? 'primary' : 'outline'}
             onClick={() => setActiveTab('add')}
-            className={`gap-1.5 ${
-              activeTab === 'add' ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : ''
+            className={`gap-1 text-xs h-7.5 px-3 font-bold ${
+              activeTab === 'add' ? 'bg-emerald-800 hover:bg-emerald-900 text-white' : ''
             }`}
           >
             <PlusCircle className="w-3.5 h-3.5" />
-            <span>+ নতুন নোটিশ প্রকাশ</span>
+            <span>+ নতুন নোটিশ</span>
           </Button>
         </div>
       </div>

@@ -7,7 +7,7 @@ import { SOMITY_LIST, ORGANIZATION_PROFILE } from '@/data/constants';
 import { DataGrid, Column } from '@/components/ui/DataGrid';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { formatBDT } from '@/lib/utils';
+import { formatBDT, formatDate } from '@/lib/utils';
 import {
   TrendingUp,
   PlusCircle,
@@ -17,6 +17,7 @@ import {
   Printer,
   ShieldCheck,
   ArrowRight,
+  Search,
 } from 'lucide-react';
 
 interface LoanListViewProps {
@@ -26,11 +27,18 @@ interface LoanListViewProps {
 export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
   const { language, loans, members, setGatekeeperAccount, navigateTo, openModal } = useErp();
   const [selectedSomity, setSelectedSomity] = useState<string>('ALL');
+  const [searchTerm, setSearchTerm] = useState<string>('');
 
-  const filteredLoans =
-    selectedSomity === 'ALL'
-      ? loans
-      : loans.filter((l) => l.somity === selectedSomity);
+  const filteredLoans = loans.filter((l) => {
+    const matchSomity = selectedSomity === 'ALL' || l.somity === selectedSomity;
+    const q = searchTerm.toLowerCase().trim();
+    const matchSearch =
+      !q ||
+      l.id.toLowerCase().includes(q) ||
+      l.accountNo.toLowerCase().includes(q) ||
+      l.customerName.toLowerCase().includes(q);
+    return matchSomity && matchSearch;
+  });
 
   // Portfolio aggregates
   const sumP = filteredLoans.reduce((acc, l) => acc + l.principal, 0);
@@ -48,12 +56,12 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
 
     openModal(
       `ঋণ পরিশোধ বিবরণী ও কিস্তি শিডিউল — ${loan.id}`,
-      <div className="space-y-4 text-xs">
-        <div className="bg-slate-900 dark:bg-slate-950 text-white rounded-xl p-4 border border-slate-800">
+      <div className="space-y-4 text-xs font-sans">
+        <div className="bg-slate-900 text-white rounded-lg p-3.5 border border-slate-800">
           <div className="text-[10px] text-emerald-400 uppercase font-semibold">
             {ORGANIZATION_PROFILE.nameBn}
           </div>
-          <h3 className="text-base font-bold text-white mt-0.5">
+          <h3 className="text-sm font-bold text-white mt-0.5">
             {loan.customerName} (হিসাব নং: {loan.accountNo})
           </h3>
           <p className="text-[11px] text-slate-300">
@@ -61,166 +69,57 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
-          <div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[10px]">আসল ঋণ (P):</span>
-            <span className="font-bold text-slate-900 dark:text-white text-xs">{formatBDT(loan.principal)}</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+          <div className="bg-slate-50 dark:bg-slate-900 p-2.5 rounded border border-slate-200 dark:border-slate-800">
+            <span className="text-[10px] text-slate-500 block">আসল ঋণ</span>
+            <span className="font-mono font-bold text-slate-900 dark:text-slate-100">{formatBDT(loan.principal)}</span>
           </div>
-
-          <div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[10px]">মুনাফা ({loan.profitPercent}%):</span>
-            <span className="font-bold text-amber-700 dark:text-amber-400 text-xs">{formatBDT(loan.profit)}</span>
+          <div className="bg-slate-50 dark:bg-slate-900 p-2.5 rounded border border-slate-200 dark:border-slate-800">
+            <span className="text-[10px] text-slate-500 block">মুনাফা ({loan.profitPercent}%)</span>
+            <span className="font-mono font-bold text-amber-800 dark:text-amber-400">{formatBDT(loan.profit)}</span>
           </div>
-
-          <div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[10px]">মোট ঋণ (P+I):</span>
-            <span className="font-bold text-slate-900 dark:text-white text-xs">{formatBDT(loan.totalLoan)}</span>
+          <div className="bg-slate-50 dark:bg-slate-900 p-2.5 rounded border border-slate-200 dark:border-slate-800">
+            <span className="text-[10px] text-slate-500 block">পরিশোধিত</span>
+            <span className="font-mono font-bold text-emerald-800 dark:text-emerald-400">{formatBDT(loan.totalPaid)}</span>
           </div>
-
-          <div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[10px]">অবশিষ্ট বকেয়া:</span>
-            <span className="font-bold text-rose-700 dark:text-rose-400 text-xs">{formatBDT(loan.due)}</span>
+          <div className="bg-slate-50 dark:bg-slate-900 p-2.5 rounded border border-slate-200 dark:border-slate-800">
+            <span className="text-[10px] text-slate-500 block">বকেয়া স্থিতি</span>
+            <span className="font-mono font-bold text-rose-700 dark:text-rose-400">{formatBDT(loan.due)}</span>
           </div>
         </div>
 
-        <div className="bg-slate-50 dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
-          <div className="text-slate-700 dark:text-slate-300 font-semibold mb-1">স্বয়ংক্রিয় কিস্তি বিভাজন সূত্র:</div>
-          <p className="font-mono text-slate-600 dark:text-slate-400 text-[11px]">
-            প্রতি কিস্তি {formatBDT(loan.installmentAmount)} বিভক্ত হয়: <strong>৳{pPerInst} আসল</strong> + <strong>৳{iPerInst} লাভ</strong> হিসাবে। (মোট {loan.installmentCount}টি কিস্তি)।
-          </p>
-        </div>
-
-        <div className="bg-emerald-50 dark:bg-emerald-950/40 rounded-xl p-3 border border-emerald-200 dark:border-emerald-900/60">
-          <div className="flex items-center justify-between text-xs font-semibold text-emerald-900 dark:text-emerald-200 mb-1">
-            <span>পরিশোধের অগ্রগতি (Paid Progress)</span>
-            <span>{Math.round((loan.totalPaid / loan.totalLoan) * 100)}%</span>
+        <div className="border border-slate-200 dark:border-slate-800 rounded overflow-hidden">
+          <div className="bg-slate-100 dark:bg-slate-800 px-3 py-2 font-bold text-xs flex justify-between">
+            <span>কিস্তি শিডিউল বিশ্লেষণ ({loan.installmentCount} টি কিস্তি)</span>
+            <span className="font-mono text-emerald-800 dark:text-emerald-400">প্রতি কিস্তি: {formatBDT(loan.installmentAmount)}</span>
           </div>
-          <div className="w-full bg-emerald-200 dark:bg-emerald-900/60 rounded-full h-2.5 overflow-hidden">
-            <div
-              className="bg-emerald-600 h-2.5 rounded-full"
-              style={{ width: `${Math.min(100, (loan.totalPaid / loan.totalLoan) * 100)}%` }}
-            />
+          <div className="p-3 text-xs space-y-1.5 bg-white dark:bg-slate-900 font-mono">
+            <div className="flex justify-between">
+              <span>মূল ঋণ অনুপাত (Principal Split):</span>
+              <span>৳ {pPerInst}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>মুনাফা অনুপাত (Profit Split):</span>
+              <span>৳ {iPerInst}</span>
+            </div>
+            <div className="flex justify-between border-t border-slate-100 dark:border-slate-800 pt-1 font-bold text-slate-900 dark:text-white">
+              <span>মোট কিস্তি পরিমাণ:</span>
+              <span>৳ {loan.installmentAmount}</span>
+            </div>
           </div>
-          <div className="flex justify-between text-[10px] text-slate-600 dark:text-slate-400 mt-1.5">
-            <span>পরিশোধিত আসল: {formatBDT(loan.paidPrincipal)}</span>
-            <span>পরিশোধিত মুনাফা: {formatBDT(loan.paidProfit)}</span>
-          </div>
-        </div>
-
-        <div className="flex justify-between items-center pt-2 border-t border-slate-100 dark:border-slate-800">
-          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-            প্রতি কিস্তি: {formatBDT(loan.installmentAmount)} × {loan.installmentCount} টি
-          </span>
-          <button
-            onClick={() => window.print()}
-            className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
-          >
-            <Printer className="w-3.5 h-3.5" />
-            <span>প্রিন্ট শিডিউল</span>
-          </button>
         </div>
       </div>
     );
   };
 
-  const handleStartCollection = (loan: LoanAccount) => {
-    setGatekeeperAccount(loan.accountNo);
-    navigateTo('/credits/installment_collection');
-  };
-
   const columns: Column<LoanAccount>[] = [
     {
       key: 'id',
-      header: 'ঋণ আইডি / হিসাব নং',
+      header: 'ঋণ আইডি',
       render: (l) => (
-        <div>
-          <div className="font-mono font-bold text-slate-900 dark:text-white text-xs">{l.id}</div>
-          <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-mono font-semibold">{l.accountNo}</div>
-        </div>
-      ),
-    },
-    {
-      key: 'customerName',
-      header: 'সদস্য ও কেন্দ্র',
-      render: (l) => (
-        <div>
-          <div className="font-bold text-slate-900 dark:text-white text-xs">{l.customerName}</div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">{l.somity}</div>
-        </div>
-      ),
-    },
-    {
-      key: 'scheme',
-      header: 'স্কিম ও খাত',
-      render: (l) => (
-        <div>
-          <div className="font-semibold text-slate-800 dark:text-slate-200 text-xs">{l.scheme}</div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400">{l.category}</div>
-        </div>
-      ),
-    },
-    {
-      key: 'installmentAmount',
-      header: 'কিস্তি ও সংখ্যা',
-      align: 'right',
-      render: (l) => (
-        <div className="text-right">
-          <div className="font-bold font-mono text-slate-800 dark:text-slate-200 text-xs">{formatBDT(l.installmentAmount)}</div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">(@ {l.installmentCount}টি)</div>
-        </div>
-      ),
-    },
-    {
-      key: 'principal',
-      header: 'আসল টাকা (P)',
-      align: 'right',
-      render: (l) => <span className="font-bold font-mono text-slate-900 dark:text-white text-xs">{formatBDT(l.principal)}</span>,
-    },
-    {
-      key: 'profit',
-      header: 'মুনাফা (I)',
-      align: 'right',
-      render: (l) => (
-        <span className="font-semibold font-mono text-slate-700 dark:text-slate-300 text-xs">
-          {formatBDT(l.profit)} ({l.profitPercent}%)
+        <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
+          {l.id}
         </span>
-      ),
-    },
-    {
-      key: 'totalLoan',
-      header: 'মোট ঋণ (P+I)',
-      align: 'right',
-      render: (l) => <span className="font-bold font-mono text-slate-900 dark:text-white text-xs">{formatBDT(l.totalLoan)}</span>,
-    },
-    {
-      key: 'totalPaid',
-      header: 'পরিশোধিত',
-      align: 'right',
-      render: (l) => (
-        <div className="text-right">
-          <div className="font-bold font-mono text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(l.totalPaid)}</div>
-          <div className="text-[9px] text-slate-400 dark:text-slate-500 font-mono">
-            আসল: ৳{l.paidPrincipal} | লাভ: ৳{l.paidProfit}
-          </div>
-        </div>
-      ),
-    },
-    {
-      key: 'due',
-      header: 'অবশিষ্ট বকেয়া (Due)',
-      align: 'right',
-      render: (l) => <span className="font-bold font-mono text-rose-600 dark:text-rose-400 text-xs">{formatBDT(l.due)}</span>,
-    },
-    {
-      key: 'status',
-      header: 'অবস্থা',
-      align: 'center',
-      render: (l) => (
-        <div className="flex justify-center">
-          <Badge variant={l.status === 'Active' ? 'success' : l.status === 'Paid' ? 'neutral' : 'danger'}>
-            {l.status}
-          </Badge>
-        </div>
       ),
     },
     {
@@ -228,126 +127,196 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
       header: 'অ্যাকশন',
       align: 'center',
       render: (l) => (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-center gap-1">
           <button
             onClick={() => handleOpenSchedule(l)}
-            className="px-2 py-1 rounded-md bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900 text-sky-800 dark:text-sky-300 text-xs font-semibold flex items-center gap-1 transition border border-sky-200 dark:border-sky-800/60 cursor-pointer"
-            title="কিস্তির শিডিউল দেখুন"
+            className="p-1 rounded text-slate-600 dark:text-slate-400 hover:text-emerald-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            title="কিস্তি শিডিউল"
           >
-            <FileText className="w-3.5 h-3.5" />
-            <span>শিডিউল</span>
+            <CalendarCheck className="w-3.5 h-3.5" />
           </button>
-
-          {l.status === 'Active' && (
-            <button
-              onClick={() => handleStartCollection(l)}
-              className="px-2 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1 transition border border-emerald-200 dark:border-emerald-800/60 cursor-pointer"
-              title="কিস্তি জমা গ্রহণ করুন"
-            >
-              <CalendarCheck className="w-3.5 h-3.5" />
-              <span>আদায়</span>
-            </button>
-          )}
+          <button
+            onClick={() => {
+              setGatekeeperAccount(l.accountNo);
+              navigateTo('/credits/installment_collection');
+            }}
+            className="p-1 rounded text-emerald-800 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition"
+            title="কিস্তি আদায়"
+          >
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
+      ),
+    },
+    {
+      key: 'customerName',
+      header: 'সদস্যের নাম',
+      render: (l) => (
+        <div>
+          <span className="font-bold text-slate-900 dark:text-slate-100 text-xs block">{l.customerName}</span>
+          <span className="text-[10px] text-slate-400 font-mono">হিসাব: {l.accountNo}</span>
+        </div>
+      ),
+    },
+    {
+      key: 'somity',
+      header: 'সমিতি / কেন্দ্র',
+      render: (l) => (
+        <div>
+          <span className="font-medium text-slate-800 dark:text-slate-200 text-xs block">{l.somity}</span>
+          <span className="text-[10px] text-slate-400">{l.scheme} স্কিম</span>
+        </div>
+      ),
+    },
+    {
+      key: 'installmentAmount',
+      header: 'কিস্তি পরিমাণ',
+      align: 'right',
+      render: (l) => (
+        <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-xs">
+          {formatBDT(l.installmentAmount)}
+        </span>
+      ),
+    },
+    {
+      key: 'principal',
+      header: 'আসল ঋণ',
+      align: 'right',
+      render: (l) => (
+        <span className="font-mono text-slate-700 dark:text-slate-300 text-xs">
+          {formatBDT(l.principal)}
+        </span>
+      ),
+    },
+    {
+      key: 'profit',
+      header: 'মুনাফা',
+      align: 'right',
+      render: (l) => (
+        <span className="font-mono text-amber-800 dark:text-amber-400 text-xs">
+          {formatBDT(l.profit)}
+        </span>
+      ),
+    },
+    {
+      key: 'totalPaid',
+      header: 'মোট আদায়কৃত',
+      align: 'right',
+      render: (l) => (
+        <span className="font-mono font-bold text-emerald-800 dark:text-emerald-400 text-xs">
+          {formatBDT(l.totalPaid)}
+        </span>
+      ),
+    },
+    {
+      key: 'due',
+      header: 'বকেয়া স্থিতি',
+      align: 'right',
+      render: (l) => (
+        <span className="font-mono font-extrabold text-rose-700 dark:text-rose-400 text-xs">
+          {formatBDT(l.due)}
+        </span>
+      ),
+    },
+    {
+      key: 'status',
+      header: 'অবস্থা',
+      align: 'center',
+      render: (l) => (
+        <Badge variant={l.status === 'Active' ? 'success' : 'neutral'}>
+          {l.status}
+        </Badge>
       ),
     },
   ];
 
-  // Table summary tfoot matching prototype
   const tableFooter = (
-    <tr className="bg-slate-100 dark:bg-slate-800 border-t-2 border-slate-300 dark:border-slate-700 font-bold text-slate-900 dark:text-white text-xs">
-      <td colSpan={4} className="px-4 py-3 text-right uppercase tracking-wider text-slate-600 dark:text-slate-400">
-        মোট পোর্টফোলিও যোগফল (Portfolio Aggregate Totals):
+    <tr className="bg-slate-100 dark:bg-slate-800/80 border-t-2 border-slate-300 dark:border-slate-700 font-bold text-slate-900 dark:text-white text-xs">
+      <td colSpan={5} className="px-3.5 py-2 text-right uppercase tracking-wider text-slate-600 dark:text-slate-400">
+        মোট পোর্টফোলিও যোগফল:
       </td>
-      <td className="px-4 py-3 font-mono">{formatBDT(sumP)}</td>
-      <td className="px-4 py-3 text-amber-700 dark:text-amber-400 font-mono">{formatBDT(sumI)}</td>
-      <td className="px-4 py-3 text-slate-900 dark:text-white font-mono">{formatBDT(sumT)}</td>
-      <td className="px-4 py-3 text-emerald-700 dark:text-emerald-400 font-mono">{formatBDT(sumPaid)}</td>
-      <td className="px-4 py-3 text-rose-700 dark:text-rose-400 font-mono">{formatBDT(sumDue)}</td>
-      <td colSpan={2}></td>
+      <td className="px-3.5 py-2 text-right font-mono">{formatBDT(sumP)}</td>
+      <td className="px-3.5 py-2 text-right text-amber-800 dark:text-amber-400 font-mono">{formatBDT(sumI)}</td>
+      <td className="px-3.5 py-2 text-right text-emerald-800 dark:text-emerald-400 font-mono">{formatBDT(sumPaid)}</td>
+      <td className="px-3.5 py-2 text-right text-rose-700 dark:text-rose-400 font-mono font-extrabold">{formatBDT(sumDue)}</td>
+      <td></td>
     </tr>
   );
 
   return (
-    <div className="space-y-6">
-      {/* Title & Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4" />
-            <span>{ORGANIZATION_PROFILE.nameBn}</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {language === 'bn' ? 'সক্রিয় ঋণ পোর্টফোলিও রেজিস্টার' : 'Active Loan Portfolio Register'}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            মোট সক্রিয় ঋণ: {loans.filter((l) => l.status === 'Active').length} টি • মোট বকেয়া স্থিতি:{' '}
-            {formatBDT(sumDue)}
-          </p>
+    <div className="space-y-3">
+      {/* 5 Compact Financial Summary Tiles */}
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+        <div className="bg-white dark:bg-[#0b1324] p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+          <span className="text-slate-500 text-[10px] block uppercase font-semibold">আসল ঋণ (Principal)</span>
+          <span className="text-sm font-mono font-bold text-slate-900 dark:text-white mt-0.5 block">{formatBDT(sumP)}</span>
+        </div>
+
+        <div className="bg-white dark:bg-[#0b1324] p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+          <span className="text-slate-500 text-[10px] block uppercase font-semibold">অর্জিত মুনাফা (Profit)</span>
+          <span className="text-sm font-mono font-bold text-amber-800 dark:text-amber-400 mt-0.5 block">{formatBDT(sumI)}</span>
+        </div>
+
+        <div className="bg-white dark:bg-[#0b1324] p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+          <span className="text-slate-500 text-[10px] block uppercase font-semibold">মোট ঋণ স্থিতি</span>
+          <span className="text-sm font-mono font-bold text-slate-900 dark:text-white mt-0.5 block">{formatBDT(sumT)}</span>
+        </div>
+
+        <div className="bg-white dark:bg-[#0b1324] p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+          <span className="text-slate-500 text-[10px] block uppercase font-semibold">আদায়কৃত (Recovered)</span>
+          <span className="text-sm font-mono font-bold text-emerald-800 dark:text-emerald-400 mt-0.5 block">{formatBDT(sumPaid)}</span>
+        </div>
+
+        <div className="bg-white dark:bg-[#0b1324] p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs col-span-2 sm:col-span-1">
+          <span className="text-slate-500 text-[10px] block uppercase font-semibold">বকেয়া (Due Balance)</span>
+          <span className="text-sm font-mono font-bold text-rose-700 dark:text-rose-400 mt-0.5 block">{formatBDT(sumDue)}</span>
+        </div>
+      </div>
+
+      {/* Integrated Toolbar */}
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <div className="relative flex-1 max-w-sm">
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
+          <input
+            type="text"
+            placeholder="ঋণ আইডি, হিসাব নং বা নাম দিয়ে খুঁজুন..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded pl-8 pr-3 py-1 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          />
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5">
-            <Filter className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-            <select
-              value={selectedSomity}
-              onChange={(e) => setSelectedSomity(e.target.value)}
-              className="bg-transparent text-xs font-medium text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer"
-            >
-              <option value="ALL">সকল কেন্দ্র (All Centers)</option>
-              {SOMITY_LIST.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-          </div>
+          <select
+            value={selectedSomity}
+            onChange={(e) => setSelectedSomity(e.target.value)}
+            className="text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2 py-1 font-medium text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer max-w-[170px] truncate"
+          >
+            <option value="ALL">সকল কেন্দ্র (All)</option>
+            {SOMITY_LIST.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
 
           <Button
             size="sm"
             onClick={() => navigateTo('/accounts/add_loan_ac')}
-            className="gap-1.5 bg-emerald-700 hover:bg-emerald-800 shadow-xs text-white"
+            className="gap-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-1 text-xs shadow-xs"
           >
             <PlusCircle className="w-3.5 h-3.5" />
-            <span>{language === 'bn' ? 'নতুন ঋণ বিতরণ' : '+ Add New Loan Account'}</span>
+            <span>+ নতুন ঋণ বিতরণ</span>
           </Button>
         </div>
       </div>
 
-      {/* Aggregate KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
-        <div className="bg-white dark:bg-[#0f172a] p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <span className="text-slate-500 dark:text-slate-400 text-[11px] block">মোট আসল ঋণ (Principal)</span>
-          <span className="text-base font-extrabold text-slate-900 dark:text-white mt-0.5 block">{formatBDT(sumP)}</span>
-        </div>
-
-        <div className="bg-white dark:bg-[#0f172a] p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <span className="text-slate-500 dark:text-slate-400 text-[11px] block">মোট অর্জিত মুনাফা (Profit)</span>
-          <span className="text-base font-extrabold text-amber-700 dark:text-amber-400 mt-0.5 block">{formatBDT(sumI)}</span>
-        </div>
-
-        <div className="bg-white dark:bg-[#0f172a] p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <span className="text-slate-500 dark:text-slate-400 text-[11px] block">মোট ঋণ স্থিতি (Total Loan)</span>
-          <span className="text-base font-extrabold text-slate-900 dark:text-white mt-0.5 block">{formatBDT(sumT)}</span>
-        </div>
-
-        <div className="bg-white dark:bg-[#0f172a] p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-          <span className="text-slate-500 dark:text-slate-400 text-[11px] block">মোট আদায়কৃত (Recovered)</span>
-          <span className="text-base font-extrabold text-emerald-700 dark:text-emerald-400 mt-0.5 block">{formatBDT(sumPaid)}</span>
-        </div>
-
-        <div className="bg-white dark:bg-[#0f172a] p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs col-span-2 sm:col-span-1">
-          <span className="text-slate-500 dark:text-slate-400 text-[11px] block">মোট বকেয়া (Due Balance)</span>
-          <span className="text-base font-extrabold text-rose-700 dark:text-rose-400 mt-0.5 block">{formatBDT(sumDue)}</span>
-        </div>
-      </div>
-
+      {/* Loan Accounts DataGrid */}
       <DataGrid
-        title={`অনুমোদিত ঋণ অ্যাকাউন্ট তালিকা (${filteredLoans.length} টি)`}
         data={filteredLoans}
         columns={columns}
         footer={tableFooter}
-        searchPlaceholder="ঋণ আইডি, হিসাব নং বা সদস্যের নাম দিয়ে খুঁজুন..."
+        hideHeader={true}
       />
     </div>
   );

@@ -165,37 +165,65 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
   ];
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <Building className="w-4 h-4" />
-            <span>{ORGANIZATION_PROFILE.nameBn}</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-            স্থায়ী সম্পদ ও অফিস সরঞ্জামাদি রেজিস্টার (Fixed Assets)
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            সমিতির অফিস ফার্নিচার, মোটরসাইকেল, কম্পিউটার ও স্থায়ী সম্পত্তির তালিকা এবং অবচয় হিসাব।
-          </p>
+    <div className="space-y-3">
+      {/* Valuation Metrics Bar */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <div className="p-2.5 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+          <div className="text-[10px] uppercase font-semibold text-slate-500">মোট ক্রয়মূল্য</div>
+          <div className="text-sm font-mono font-bold text-slate-900 dark:text-white mt-0.5">{formatBDT(totalPurchase)}</div>
+        </div>
+        <div className="p-2.5 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+          <div className="text-[10px] uppercase font-semibold text-emerald-700 dark:text-emerald-400">বিক্রয় আদায়</div>
+          <div className="text-sm font-mono font-bold text-emerald-800 dark:text-emerald-300 mt-0.5">{formatBDT(totalSale)}</div>
+        </div>
+        <div className="p-2.5 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+          <div className="text-[10px] uppercase font-semibold text-rose-700 dark:text-rose-400">অবচয় ও ক্ষতি</div>
+          <div className="text-sm font-mono font-bold text-rose-800 dark:text-rose-300 mt-0.5">{formatBDT(totalDamage)}</div>
+        </div>
+        <div className="p-2.5 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+          <div className="text-[10px] uppercase font-semibold text-teal-800 dark:text-teal-300 font-bold">নিট সম্পদ মূল্যায়ন</div>
+          <div className="text-sm font-mono font-bold text-teal-800 dark:text-teal-200 mt-0.5">{formatBDT(totalValuation)}</div>
+        </div>
+      </div>
+
+      {/* Action Shortcut Pills & Add Button */}
+      <div className="bg-white dark:bg-[#0b1324] p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs flex items-center justify-between gap-2 overflow-x-auto text-xs">
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <button
+            onClick={() => handleOpenAssetModal('purchase')}
+            className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-medium transition cursor-pointer"
+          >
+            + ক্রয় এন্ট্রি
+          </button>
+          <button
+            onClick={() => handleOpenAssetModal('sale')}
+            className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-medium transition cursor-pointer"
+          >
+            + বিক্রয় এন্ট্রি
+          </button>
+          <button
+            onClick={() => handleOpenAssetModal('damage')}
+            className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-medium transition cursor-pointer"
+          >
+            + অবচয় এন্ট্রি
+          </button>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2">
           <Button
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="gap-1.5"
+            className="gap-1 text-xs h-7.5 px-2.5"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>প্রিন্ট রেজিস্টার</span>
+            <span>প্রিন্ট</span>
           </Button>
 
           <Button
             size="sm"
             onClick={() => handleOpenAssetModal('add')}
-            className="gap-1.5 bg-emerald-700 hover:bg-emerald-800"
+            className="gap-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs h-7.5 px-3 shadow-xs"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>+ নতুন সম্পদ যোগ</span>

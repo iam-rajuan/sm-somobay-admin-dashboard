@@ -104,64 +104,45 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4" />
-            <span>{ORGANIZATION_PROFILE.nameBn}</span>
+    <div className="space-y-3">
+      {/* Integrated Somity & Date Selector Toolbar */}
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs p-2.5 sm:p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2.5 flex-1 flex-wrap">
+          <div className="flex-1 min-w-[200px]">
+            <label className="block text-[10px] uppercase font-semibold text-slate-500 mb-0.5">সমিতি / কেন্দ্র</label>
+            <select
+              value={selectedSomity}
+              onChange={(e) => setSelectedSomity(e.target.value)}
+              className="w-full rounded border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-emerald-600"
+            >
+              {SOMITY_LIST.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-            {isGeneralSavingsMode
-              ? 'সমিতি ভিত্তিক সাধারণ সঞ্চয় আদায় শীট'
-              : isDpsMode
-              ? 'সমিতি ভিত্তিক ডিপিএস কিস্তি আদায় শীট'
-              : 'সমিতি ভিত্তিক কিস্তি ও সঞ্চয় আদায় শীট'}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            মাঠ কর্মকর্তাদের সাপ্তাহিক মিটিংয়ের সকল সদস্যের কিস্তি ও সঞ্চয় স্প্রেডশীট আকারে দ্রুত এন্ট্রি।
-          </p>
+
+          <div className="w-full sm:w-40">
+            <label className="block text-[10px] uppercase font-semibold text-slate-500 mb-0.5">আদায়ের তারিখ</label>
+            <input
+              type="date"
+              value={collectionDate}
+              onChange={(e) => setCollectionDate(e.target.value)}
+              className="w-full rounded border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+            />
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 self-end sm:self-auto pt-2 sm:pt-0">
           <Button
+            type="button"
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="gap-1.5"
+            className="gap-1 text-xs h-7.5 px-2.5"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>প্রিন্ট শীট</span>
           </Button>
-        </div>
-      </div>
-
-      {/* Filter Bar */}
-      <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-        <div className="flex-1">
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">সমিতি / কেন্দ্র নির্বাচন করুন</label>
-          <select
-            value={selectedSomity}
-            onChange={(e) => setSelectedSomity(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-bold text-slate-900 dark:text-slate-100 bg-emerald-50/40 dark:bg-emerald-950/30 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          >
-            {SOMITY_LIST.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="w-full sm:w-48">
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">আদায়ের তারিখ</label>
-          <input
-            type="date"
-            value={collectionDate}
-            onChange={(e) => setCollectionDate(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          />
         </div>
       </div>
 

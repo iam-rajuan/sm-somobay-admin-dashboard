@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from 'react';
 import { useErp } from '@/context/ErpContext';
-import { ORGANIZATION_PROFILE } from '@/data/constants';
 import {
   Wallet,
   Receipt,
@@ -33,9 +32,7 @@ import {
   BadgePercent,
   Search,
   ArrowUpRight,
-  Sparkles,
-  Layers,
-  X,
+  ShieldCheck,
 } from 'lucide-react';
 
 interface ShortcutDef {
@@ -45,9 +42,6 @@ interface ShortcutDef {
   cat: 'কালেকশন' | 'সদস্য ও ঋণ' | 'ভাউচার' | 'রিপোর্ট ও লেজার' | 'নিরাপত্তা';
   route: string;
   icon: React.ReactNode;
-  gradient: string;
-  darkGradient: string;
-  accentColor: string;
 }
 
 export const ShortcutsView: React.FC = () => {
@@ -55,7 +49,6 @@ export const ShortcutsView: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCat, setSelectedCat] = useState<string>('ALL');
 
-  // Exactly the 27 Shortcuts from prototype HTML with high-density compact design
   const shortcuts: ShortcutDef[] = [
     // 1. Collections (7)
     {
@@ -65,9 +58,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'কালেকশন',
       route: '/credits/common_collection',
       icon: <Wallet className="w-4 h-4" />,
-      gradient: 'from-emerald-500 to-teal-700',
-      darkGradient: 'dark:from-emerald-600 dark:to-teal-800',
-      accentColor: 'text-emerald-600 dark:text-emerald-400',
     },
     {
       label: 'Installment Collection',
@@ -76,9 +66,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'কালেকশন',
       route: '/credits/installment_collection',
       icon: <Receipt className="w-4 h-4" />,
-      gradient: 'from-sky-500 to-blue-700',
-      darkGradient: 'dark:from-sky-600 dark:to-blue-800',
-      accentColor: 'text-sky-600 dark:text-sky-400',
     },
     {
       label: 'Somity Wise Installment',
@@ -87,9 +74,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'কালেকশন',
       route: '/credits/somity_wise_installment_collection',
       icon: <FileSpreadsheet className="w-4 h-4" />,
-      gradient: 'from-indigo-500 to-blue-700',
-      darkGradient: 'dark:from-indigo-600 dark:to-blue-800',
-      accentColor: 'text-indigo-600 dark:text-indigo-400',
     },
     {
       label: 'General Savings Collection',
@@ -98,9 +82,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'কালেকশন',
       route: '/credits/general_savings_collection',
       icon: <PiggyBank className="w-4 h-4" />,
-      gradient: 'from-teal-500 to-emerald-700',
-      darkGradient: 'dark:from-teal-600 dark:to-emerald-800',
-      accentColor: 'text-teal-600 dark:text-teal-400',
     },
     {
       label: 'Somity Wise General Savings',
@@ -109,9 +90,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'কালেকশন',
       route: '/credits/somity_wise_general_savings',
       icon: <FolderKanban className="w-4 h-4" />,
-      gradient: 'from-cyan-500 to-teal-700',
-      darkGradient: 'dark:from-cyan-600 dark:to-teal-800',
-      accentColor: 'text-cyan-600 dark:text-cyan-400',
     },
     {
       label: 'DPS Collection',
@@ -120,33 +98,24 @@ export const ShortcutsView: React.FC = () => {
       cat: 'কালেকশন',
       route: '/credits/dps_collection',
       icon: <BadgePercent className="w-4 h-4" />,
-      gradient: 'from-blue-600 to-indigo-700',
-      darkGradient: 'dark:from-blue-700 dark:to-indigo-800',
-      accentColor: 'text-blue-600 dark:text-blue-400',
     },
     {
       label: 'Share Collection',
-      bn: 'শেয়ার আদায়',
+      bn: 'শেয়ার আদায়',
       desc: 'সদস্য শেয়ার মূলধন',
       cat: 'কালেকশন',
       route: '/credits/share_collection',
       icon: <CreditCard className="w-4 h-4" />,
-      gradient: 'from-purple-500 to-indigo-700',
-      darkGradient: 'dark:from-purple-600 dark:to-indigo-800',
-      accentColor: 'text-purple-600 dark:text-purple-400',
     },
 
-    // 2. Members & Loans (6)
+    // 2. Member & Loans (6)
     {
-      label: 'Add Member',
+      label: 'Add New Member',
       bn: 'নতুন সদস্য ভর্তি',
       desc: 'কেওয়াইসি ও ফরম এন্ট্রি',
       cat: 'সদস্য ও ঋণ',
       route: '/accounts/add_member',
       icon: <UserPlus className="w-4 h-4" />,
-      gradient: 'from-emerald-600 to-green-700',
-      darkGradient: 'dark:from-emerald-700 dark:to-green-800',
-      accentColor: 'text-emerald-600 dark:text-emerald-400',
     },
     {
       label: 'Member List',
@@ -155,9 +124,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'সদস্য ও ঋণ',
       route: '/accounts/members',
       icon: <Users className="w-4 h-4" />,
-      gradient: 'from-teal-600 to-emerald-800',
-      darkGradient: 'dark:from-teal-700 dark:to-emerald-900',
-      accentColor: 'text-teal-600 dark:text-teal-400',
     },
     {
       label: 'Add Loan Account',
@@ -166,9 +132,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'সদস্য ও ঋণ',
       route: '/accounts/add_loan_ac',
       icon: <TrendingUp className="w-4 h-4" />,
-      gradient: 'from-rose-500 to-red-700',
-      darkGradient: 'dark:from-rose-600 dark:to-red-800',
-      accentColor: 'text-rose-600 dark:text-rose-400',
     },
     {
       label: 'Loan Account List',
@@ -176,10 +139,7 @@ export const ShortcutsView: React.FC = () => {
       desc: 'সক্রিয় ঋণ পোর্টফোলিও',
       cat: 'সদস্য ও ঋণ',
       route: '/accounts/loan_ac_list',
-      icon: <BarChart3 className="w-4 h-4" />,
-      gradient: 'from-red-600 to-rose-800',
-      darkGradient: 'dark:from-red-700 dark:to-rose-900',
-      accentColor: 'text-red-600 dark:text-red-400',
+      icon: <Scroll className="w-4 h-4" />,
     },
     {
       label: 'Add DPS Account',
@@ -187,10 +147,7 @@ export const ShortcutsView: React.FC = () => {
       desc: 'মেয়াদী আমানত স্কিম',
       cat: 'সদস্য ও ঋণ',
       route: '/accounts/add_dps_ac',
-      icon: <Scroll className="w-4 h-4" />,
-      gradient: 'from-indigo-600 to-blue-800',
-      darkGradient: 'dark:from-indigo-700 dark:to-blue-900',
-      accentColor: 'text-indigo-600 dark:text-indigo-400',
+      icon: <BadgePercent className="w-4 h-4" />,
     },
     {
       label: 'DPS Account List',
@@ -198,13 +155,10 @@ export const ShortcutsView: React.FC = () => {
       desc: 'ডিপিএস আমানত রেজিস্টার',
       cat: 'সদস্য ও ঋণ',
       route: '/accounts/dps_ac_list',
-      icon: <BadgePercent className="w-4 h-4" />,
-      gradient: 'from-blue-600 to-indigo-800',
-      darkGradient: 'dark:from-blue-700 dark:to-indigo-900',
-      accentColor: 'text-blue-600 dark:text-blue-400',
+      icon: <Lock className="w-4 h-4" />,
     },
 
-    // 3. Vouchers (1)
+    // 3. Vouchers & Cash (1)
     {
       label: 'General Expense',
       bn: 'সাধারণ ব্যয়',
@@ -212,12 +166,9 @@ export const ShortcutsView: React.FC = () => {
       cat: 'ভাউচার',
       route: '/voucher/general_expense',
       icon: <DollarSign className="w-4 h-4" />,
-      gradient: 'from-red-500 to-rose-700',
-      darkGradient: 'dark:from-red-600 dark:to-rose-800',
-      accentColor: 'text-red-600 dark:text-red-400',
     },
 
-    // 4. Reports & Financials (10)
+    // 4. Reports & Ledgers (10)
     {
       label: 'Collection Report',
       bn: 'আদায় রিপোর্ট',
@@ -225,9 +176,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'রিপোর্ট ও লেজার',
       route: '/reports/collection_report',
       icon: <FileText className="w-4 h-4" />,
-      gradient: 'from-emerald-600 to-teal-800',
-      darkGradient: 'dark:from-emerald-700 dark:to-teal-900',
-      accentColor: 'text-emerald-700 dark:text-emerald-400',
     },
     {
       label: 'Daily Due Loan Report',
@@ -236,9 +184,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'রিপোর্ট ও লেজার',
       route: '/reports/daily_due_loan_report',
       icon: <Calendar className="w-4 h-4" />,
-      gradient: 'from-amber-600 to-yellow-700',
-      darkGradient: 'dark:from-amber-700 dark:to-yellow-800',
-      accentColor: 'text-amber-700 dark:text-amber-400',
     },
     {
       label: 'Weekly Due Loan Report',
@@ -247,9 +192,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'রিপোর্ট ও লেজার',
       route: '/reports/weekly_due_loan_report',
       icon: <CalendarDays className="w-4 h-4" />,
-      gradient: 'from-amber-700 to-orange-800',
-      darkGradient: 'dark:from-amber-800 dark:to-orange-900',
-      accentColor: 'text-amber-700 dark:text-amber-400',
     },
     {
       label: 'Monthly Due Loan Report',
@@ -258,9 +200,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'রিপোর্ট ও লেজার',
       route: '/reports/monthly_due_loan_report',
       icon: <CalendarRange className="w-4 h-4" />,
-      gradient: 'from-orange-600 to-red-700',
-      darkGradient: 'dark:from-orange-700 dark:to-red-800',
-      accentColor: 'text-orange-600 dark:text-orange-400',
     },
     {
       label: 'Loan Due Report',
@@ -269,9 +208,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'রিপোর্ট ও লেজার',
       route: '/reports/loan_due_report',
       icon: <AlertTriangle className="w-4 h-4" />,
-      gradient: 'from-rose-600 to-red-800',
-      darkGradient: 'dark:from-rose-700 dark:to-red-900',
-      accentColor: 'text-rose-600 dark:text-rose-400',
     },
     {
       label: 'Member Balance',
@@ -280,9 +216,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'রিপোর্ট ও লেজার',
       route: '/reports/member_balance',
       icon: <Scale className="w-4 h-4" />,
-      gradient: 'from-teal-600 to-emerald-800',
-      darkGradient: 'dark:from-teal-700 dark:to-emerald-900',
-      accentColor: 'text-teal-600 dark:text-teal-400',
     },
     {
       label: 'General Ledger',
@@ -291,9 +224,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'রিপোর্ট ও লেজার',
       route: '/reports/general_ledger',
       icon: <BookOpen className="w-4 h-4" />,
-      gradient: 'from-slate-700 to-slate-900',
-      darkGradient: 'dark:from-slate-800 dark:to-slate-950',
-      accentColor: 'text-slate-700 dark:text-slate-300',
     },
     {
       label: 'Profit & Loss Report',
@@ -302,9 +232,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'রিপোর্ট ও লেজার',
       route: '/reports/profit_loss_report',
       icon: <LineChart className="w-4 h-4" />,
-      gradient: 'from-indigo-600 to-purple-800',
-      darkGradient: 'dark:from-indigo-700 dark:to-purple-900',
-      accentColor: 'text-indigo-600 dark:text-indigo-400',
     },
     {
       label: 'Balance Sheet',
@@ -313,9 +240,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'রিপোর্ট ও লেজার',
       route: '/reports/balance_sheet',
       icon: <Landmark className="w-4 h-4" />,
-      gradient: 'from-sky-700 to-cyan-900',
-      darkGradient: 'dark:from-sky-800 dark:to-cyan-950',
-      accentColor: 'text-sky-700 dark:text-sky-400',
     },
     {
       label: 'Voucher Report',
@@ -324,22 +248,16 @@ export const ShortcutsView: React.FC = () => {
       cat: 'রিপোর্ট ও লেজার',
       route: '/reports/voucher_report',
       icon: <FileCheck className="w-4 h-4" />,
-      gradient: 'from-purple-600 to-violet-800',
-      darkGradient: 'dark:from-purple-700 dark:to-violet-900',
-      accentColor: 'text-purple-600 dark:text-purple-400',
     },
 
-    // 5. Security & System (3)
+    // 5. Security & Admin (3)
     {
       label: 'Delete Account',
-      bn: 'অ্যাকাউন্ট মুছুন',
+      bn: 'অ্যাকাউন্ট মুছন',
       desc: 'হিসাব অবলোপন',
       cat: 'নিরাপত্তা',
       route: '/accounts/delete_ac',
       icon: <Trash2 className="w-4 h-4" />,
-      gradient: 'from-rose-600 to-red-700',
-      darkGradient: 'dark:from-rose-700 dark:to-red-800',
-      accentColor: 'text-rose-600 dark:text-rose-400',
     },
     {
       label: 'Change Password',
@@ -348,9 +266,6 @@ export const ShortcutsView: React.FC = () => {
       cat: 'নিরাপত্তা',
       route: '/user/change-password',
       icon: <KeyRound className="w-4 h-4" />,
-      gradient: 'from-slate-600 to-zinc-800',
-      darkGradient: 'dark:from-slate-700 dark:to-zinc-900',
-      accentColor: 'text-slate-600 dark:text-slate-400',
     },
     {
       label: 'Logout',
@@ -359,136 +274,96 @@ export const ShortcutsView: React.FC = () => {
       cat: 'নিরাপত্তা',
       route: '/login',
       icon: <LogOut className="w-4 h-4" />,
-      gradient: 'from-rose-700 to-red-900',
-      darkGradient: 'dark:from-rose-800 dark:to-red-950',
-      accentColor: 'text-rose-700 dark:text-rose-400',
     },
   ];
 
   const categories = [
-    { id: 'ALL', label: 'সকল (২৭)' },
-    { id: 'কালেকশন', label: 'কালেকশন (৭)' },
-    { id: 'সদস্য ও ঋণ', label: 'সদস্য ও ঋণ (৬)' },
-    { id: 'ভাউচার', label: 'ভাউচার (১)' },
-    { id: 'রিপোর্ট ও লেজার', label: 'রিপোর্ট (১০)' },
-    { id: 'নিরাপত্তা', label: 'নিরাপত্তা (৩)' },
+    { key: 'ALL', labelBn: 'সকল', count: shortcuts.length },
+    { key: 'কালেকশন', labelBn: 'কালেকশন', count: shortcuts.filter((s) => s.cat === 'কালেকশন').length },
+    { key: 'সদস্য ও ঋণ', labelBn: 'সদস্য ও ঋণ', count: shortcuts.filter((s) => s.cat === 'সদস্য ও ঋণ').length },
+    { key: 'ভাউচার', labelBn: 'ভাউচার', count: shortcuts.filter((s) => s.cat === 'ভাউচার').length },
+    { key: 'রিপোর্ট ও লেজার', labelBn: 'রিপোর্ট', count: shortcuts.filter((s) => s.cat === 'রিপোর্ট ও লেজার').length },
+    { key: 'নিরাপত্তা', labelBn: 'নিরাপত্তা', count: shortcuts.filter((s) => s.cat === 'নিরাপত্তা').length },
   ];
 
   const filteredShortcuts = useMemo(() => {
-    return shortcuts.filter((s) => {
-      const matchCat = selectedCat === 'ALL' || s.cat === selectedCat;
-      const q = searchTerm.trim().toLowerCase();
+    return shortcuts.filter((sc) => {
+      const matchCat = selectedCat === 'ALL' || sc.cat === selectedCat;
+      const q = searchTerm.toLowerCase().trim();
       const matchSearch =
         !q ||
-        s.bn.toLowerCase().includes(q) ||
-        s.label.toLowerCase().includes(q) ||
-        s.route.toLowerCase().includes(q) ||
-        s.desc.toLowerCase().includes(q);
+        sc.label.toLowerCase().includes(q) ||
+        sc.bn.toLowerCase().includes(q) ||
+        sc.desc.toLowerCase().includes(q) ||
+        sc.route.toLowerCase().includes(q);
       return matchCat && matchSearch;
     });
-  }, [shortcuts, selectedCat, searchTerm]);
+  }, [selectedCat, searchTerm]);
 
   return (
-    <div className="space-y-3.5 w-full">
-      {/* 1. Compact Control Bar (Filters + Live Search) */}
-      <div className="bg-white dark:bg-[#0f172a] rounded-xl sm:rounded-2xl border border-slate-200/90 dark:border-slate-800 px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 transition-colors duration-200">
-        {/* Left: Title & Category Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none flex-wrap">
-          <div className="flex items-center gap-1.5 pr-2 mr-1 border-r border-slate-200 dark:border-slate-800 shrink-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-black text-slate-900 dark:text-slate-100 uppercase tracking-wide">
-              {language === 'bn' ? 'শর্টকাট অ্যাকশন' : 'Action Hub'}
-            </span>
-            <span className="text-[10px] font-mono font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
-              {filteredShortcuts.length}
-            </span>
-          </div>
-
-          {categories.map((c) => {
-            const isActive = selectedCat === c.id;
-            return (
-              <button
-                key={c.id}
-                onClick={() => setSelectedCat(c.id)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 border ${
-                  isActive
-                    ? 'bg-emerald-700 border-emerald-700 text-white shadow-2xs'
-                    : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
-                }`}
-              >
-                {c.label}
-              </button>
-            );
-          })}
+    <div className="space-y-3">
+      {/* Filter Ribbon: Categories + Search */}
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-2 sm:p-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-2xs">
+        {/* Category Pills */}
+        <div className="flex items-center gap-1 overflow-x-auto w-full sm:w-auto scrollbar-none py-0.5">
+          {categories.map((cat) => (
+            <button
+              key={cat.key}
+              type="button"
+              onClick={() => setSelectedCat(cat.key)}
+              className={`px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
+                selectedCat === cat.key
+                  ? 'bg-emerald-800 text-white shadow-2xs'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+              }`}
+            >
+              <span>{cat.labelBn}</span>
+              <span className={`text-[10px] px-1 rounded-full ${selectedCat === cat.key ? 'bg-emerald-950 text-emerald-200' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400'}`}>
+                {cat.count}
+              </span>
+            </button>
+          ))}
         </div>
 
-        {/* Right: Quick Search Box */}
-        <div className="relative min-w-[200px] md:w-64 shrink-0">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+        {/* Search Input */}
+        <div className="relative w-full sm:w-64 shrink-0">
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
           <input
             type="text"
-            placeholder="অ্যাকশন বা মেন্যু খুঁজুন..."
+            placeholder="অ্যাকশন বা শর্টকাট খুঁজুন..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-8.5 pr-7 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all font-medium"
+            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded pl-8 pr-3 py-1 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
           />
-          {searchTerm && (
-            <button
-              onClick={() => setSearchTerm('')}
-              className="absolute right-2 top-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
-            >
-              <X className="w-3 h-3" />
-            </button>
-          )}
         </div>
       </div>
 
-      {/* 2. Compact 27 Action Tiles Grid — Fits seamlessly within standard window viewport */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2 sm:gap-2.5">
-        {filteredShortcuts.map((s, idx) => (
-          <button
-            key={idx}
-            type="button"
-            onClick={() => navigateTo(s.route)}
-            className="group relative bg-white dark:bg-[#0f172a] hover:bg-emerald-50/40 dark:hover:bg-slate-800/90 rounded-xl border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/80 dark:hover:border-emerald-400/80 shadow-2xs hover:shadow-xs p-2.5 sm:p-3 text-left transition-all duration-150 flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.985] overflow-hidden"
+      {/* 27 Banking Action Cards (5 cols, disciplined, no rainbow noise) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5">
+        {filteredShortcuts.map((sc) => (
+          <div
+            key={sc.route}
+            onClick={() => navigateTo(sc.route)}
+            className="group relative bg-white dark:bg-[#0b1324] hover:bg-slate-50 dark:hover:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 p-2.5 sm:p-3 flex flex-col justify-between transition-colors shadow-2xs cursor-pointer"
           >
-            {/* Left: Icon & Text Info in one compact line */}
-            <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <div
-                className={`w-9 h-9 rounded-xl bg-gradient-to-br ${s.gradient} ${s.darkGradient} text-white flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-150`}
-              >
-                {s.icon}
+            <div className="flex items-start justify-between gap-1.5 mb-1.5">
+              <div className="w-7 h-7 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-emerald-100 group-hover:text-emerald-800 dark:group-hover:bg-emerald-950 dark:group-hover:text-emerald-300 flex items-center justify-center transition-colors shrink-0">
+                {sc.icon}
               </div>
-
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5">
-                  <h4 className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 leading-snug tracking-tight truncate transition-colors">
-                    {language === 'bn' ? s.bn : s.label}
-                  </h4>
-                </div>
-                <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                  <span className="truncate">{s.desc}</span>
-                </div>
-              </div>
+              <ArrowUpRight className="w-3 h-3 text-slate-300 dark:text-slate-600 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors" />
             </div>
 
-            {/* Right: Micro Arrow Indicator */}
-            <div className="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-400 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center transition-all duration-150 shrink-0">
-              <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" />
+            <div className="min-w-0">
+              <h3 className="font-bold text-slate-900 dark:text-slate-100 text-xs truncate leading-tight group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors">
+                {sc.bn}
+              </h3>
+              <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate mt-0.5">
+                {sc.desc}
+              </p>
             </div>
-          </button>
+          </div>
         ))}
       </div>
-
-      {filteredShortcuts.length === 0 && (
-        <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-2">
-          <Layers className="w-8 h-8 text-slate-400 mx-auto" />
-          <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs">কোনো শর্টকাট পাওয়া যায়নি</h4>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            অনুগ্রহ করে অন্য শব্দ দিয়ে খুঁজুন বা ক্যাটাগরি ফিল্টার পরিবর্তন করুন।
-          </p>
-        </div>
-      )}
     </div>
   );
 };

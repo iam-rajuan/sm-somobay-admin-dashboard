@@ -194,23 +194,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto space-y-4">
-      {/* View Header */}
-      <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-          {isBankDeposit || isBankWithdraw ? <Landmark className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4 text-rose-600 dark:text-rose-400" />}
-          <span>{ORGANIZATION_PROFILE.nameBn}</span>
-        </div>
-        <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
-          {getPageTitle()}
-        </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          {isBankDeposit || isBankWithdraw
-            ? 'সমিতির বাণিজ্যিক ব্যাংক অ্যাকাউন্টের সাথে নগদ অর্থ সমন্বয় ও লেনদেন ভাউচার।'
-            : 'সদস্যের হিসাব হতে অর্থ প্রদান ও লেজার ব্যালেন্স সমন্বয়।'}
-        </p>
-      </div>
-
+    <div className="space-y-3.5">
       {/* BANK TRANSACTION FORM */}
       {(isBankDeposit || isBankWithdraw) && (
         <form onSubmit={handleBankSubmit} className="bg-white dark:bg-[#0b1324] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 sm:p-5 space-y-4">

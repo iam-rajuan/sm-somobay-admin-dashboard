@@ -31,6 +31,9 @@ interface DataGridProps<T> {
   actionButton?: React.ReactNode;
   footer?: React.ReactNode;
   exportFilename?: string;
+  showSearch?: boolean;
+  showExport?: boolean;
+  hideHeader?: boolean;
 }
 
 export function DataGrid<T extends { id?: string | number }>({
@@ -41,6 +44,9 @@ export function DataGrid<T extends { id?: string | number }>({
   actionButton,
   footer,
   exportFilename,
+  showSearch = true,
+  showExport = true,
+  hideHeader = false,
 }: DataGridProps<T>) {
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -48,9 +54,11 @@ export function DataGrid<T extends { id?: string | number }>({
 
   // Filter based on search term
   const filteredData = data.filter((item) =>
-    Object.values(item as Record<string, unknown>).some((val) =>
-      String(val).toLowerCase().includes(searchTerm.toLowerCase().trim())
-    )
+    !searchTerm.trim()
+      ? true
+      : Object.values(item as Record<string, unknown>).some((val) =>
+          String(val).toLowerCase().includes(searchTerm.toLowerCase().trim())
+        )
   );
 
   const totalPages = Math.ceil(filteredData.length / pageSize) || 1;
@@ -82,61 +90,69 @@ export function DataGrid<T extends { id?: string | number }>({
     document.body.removeChild(link);
   };
 
-  return (
-    <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-card overflow-hidden transition-colors">
-      {/* Table Header Controls */}
-      <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50/70 via-white to-slate-50/40 dark:from-slate-900/90 dark:via-slate-900 dark:to-slate-900/90">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          {title && (
-            <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-sm tracking-tight flex items-center gap-2">
-              <span className="w-1.5 h-4 bg-emerald-600 rounded-full inline-block" />
-              <span>{title}</span>
-            </h3>
-          )}
+  const shouldRenderHeader = !hideHeader && (title || showSearch || showExport || actionButton);
 
-          <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
-            <input
-              type="text"
-              placeholder={searchPlaceholder}
-              value={searchTerm}
-              onChange={(e) => {
-                setSearchTerm(e.target.value);
-                setCurrentPage(1);
-              }}
-              className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 rounded-lg pl-8.5 pr-8 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 w-full sm:w-64 transition-all"
-            />
-            {searchTerm && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchTerm('');
-                  setCurrentPage(1);
-                }}
-                className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 text-xs"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
+  return (
+    <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden transition-colors">
+      {/* Table Header Controls */}
+      {shouldRenderHeader && (
+        <div className="px-3.5 py-2.5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-slate-50/60 dark:bg-slate-900/40">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+            {title && (
+              <h3 className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm tracking-tight flex items-center gap-2">
+                <span className="w-1.5 h-3.5 bg-emerald-700 dark:bg-emerald-500 rounded-full inline-block" />
+                <span>{title}</span>
+              </h3>
+            )}
+
+            {showSearch && (
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
+                <input
+                  type="text"
+                  placeholder={searchPlaceholder}
+                  value={searchTerm}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
+                    setCurrentPage(1);
+                  }}
+                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded pl-8 pr-7 py-1 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 w-full sm:w-60 transition-all"
+                />
+                {searchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchTerm('');
+                      setCurrentPage(1);
+                    }}
+                    className="absolute right-2 top-1.5 text-slate-400 hover:text-slate-600 text-xs"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             )}
           </div>
-        </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={handleExportCsv}
-            className="gap-1.5 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-400 hover:border-emerald-300 dark:hover:border-emerald-600"
-            title="Download CSV Spreadsheet"
-          >
-            <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>Export CSV</span>
-          </Button>
+          <div className="flex items-center gap-2 flex-wrap">
+            {showExport && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleExportCsv}
+                className="gap-1 text-slate-700 dark:text-slate-300 text-xs h-7.5 px-2.5"
+                title="Download CSV Spreadsheet"
+              >
+                <Download className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
+                <span>Export CSV</span>
+              </Button>
+            )}
 
-          {actionButton}
+            {actionButton}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Table View */}
       <div className="overflow-x-auto">

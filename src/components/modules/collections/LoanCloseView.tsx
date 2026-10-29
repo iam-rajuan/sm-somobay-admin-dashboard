@@ -63,26 +63,8 @@ export const LoanCloseView: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto space-y-4">
-      <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-          <CheckCircle2 className="w-4 h-4" />
-          <span>ঋণ হিসাব পূর্ণ ক্লোজ ও দায়মুক্তি</span>
-        </div>
-        <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
-          {language === 'bn' ? 'ঋণ হিসাব ক্লোজ ও নিষ্পত্তি (Loan Settlement)' : 'Loan Settlement & Closing Form'}
-        </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          ঋণ হিসাবের অবশিষ্ট বকেয়া এককালীন পরিশোধ, মওকুফ (Rebate) প্রদান ও দায়মুক্তি সনদ।
-        </p>
-      </div>
-
-      <div>
-        <h3 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
-          ধাপ ১: ঋণ গ্রহীতা সদস্য নির্বাচন
-        </h3>
-        <GatekeeperLookup />
-      </div>
+    <div className="space-y-3.5">
+      <GatekeeperLookup />
 
       {memberLoan ? (
         <form onSubmit={handleClose} className="bg-white dark:bg-[#0b1324] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 sm:p-5 space-y-4">

@@ -36,6 +36,7 @@ export const Topbar: React.FC = () => {
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [timeStr, setTimeStr] = useState<string>('');
+  const [dateStr, setDateStr] = useState<string>('');
 
   useEffect(() => {
     const updateTime = () => {
@@ -43,31 +44,53 @@ export const Topbar: React.FC = () => {
       setTimeStr(
         now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
       );
+      setDateStr(
+        now.toLocaleDateString(language === 'bn' ? 'bn-BD' : 'en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        })
+      );
     };
     updateTime();
     const timer = setInterval(updateTime, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [language]);
 
   return (
-    <header className="h-16 bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-800/90 sticky top-0 z-30 px-3 sm:px-6 flex items-center justify-between shadow-2xs transition-colors duration-200">
-      {/* Left: Mobile hamburger & Branch Switcher & Quick Links */}
-      <div className="flex items-center gap-2 sm:gap-3">
+    <header className="h-14 bg-white dark:bg-[#0b1324] border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 px-3 sm:px-5 flex items-center justify-between shadow-2xs transition-colors select-none">
+      {/* Left: Mobile Toggle + Brand + Branch Switcher */}
+      <div className="flex items-center gap-2.5 sm:gap-3">
         <button
           onClick={toggleSidebar}
-          className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white lg:hidden cursor-pointer transition-colors"
+          className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden cursor-pointer transition-colors"
           aria-label="Toggle Navigation"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-        {/* Branch Context Switcher */}
-        <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 px-2 sm:px-2.5 py-1.5 rounded-xl transition cursor-pointer shadow-2xs">
-          <Building className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+        {/* Institution Brand Mark */}
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-emerald-800 dark:bg-emerald-700 text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-xs shrink-0">
+            সমিতি
+          </div>
+          <div className="hidden sm:block">
+            <div className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-tight">
+              {ORGANIZATION_PROFILE.nameBn}
+            </div>
+            <div className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">
+              রেজিঃ {ORGANIZATION_PROFILE.regNumber}
+            </div>
+          </div>
+        </div>
+
+        {/* Branch Context Selector */}
+        <div className="flex items-center gap-1.5 bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-2 sm:px-2.5 py-1 rounded-lg text-xs">
+          <Building className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
           <select
             value={branch}
             onChange={(e) => setBranch(e.target.value)}
-            className="bg-transparent text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer max-w-[95px] xs:max-w-[130px] sm:max-w-[200px] md:max-w-[260px] truncate"
+            className="bg-transparent font-semibold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer max-w-[110px] sm:max-w-[180px] truncate text-[11px] sm:text-xs"
           >
             {BRANCHES.map((b) => (
               <option key={b.code} value={b.code} className="dark:bg-slate-900 dark:text-slate-200">
@@ -76,117 +99,102 @@ export const Topbar: React.FC = () => {
             ))}
           </select>
         </div>
-
-        {/* Quick nav icons */}
-        <div className="hidden sm:flex items-center gap-1 border-l border-slate-200/80 dark:border-slate-800 pl-3">
-          <button
-            onClick={() => navigateTo('/home')}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-              currentRoute === '/home'
-                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 font-bold shadow-2xs'
-                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            <LayoutGrid className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{language === 'bn' ? 'শর্টকাট' : 'Shortcuts'}</span>
-          </button>
-
-          <button
-            onClick={() => navigateTo('/home/dashboard')}
-            className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-              currentRoute === '/home/dashboard'
-                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 font-bold shadow-2xs'
-                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            <TrendingUp className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-            <span>{language === 'bn' ? 'ড্যাশবোর্ড' : 'Dashboard'}</span>
-          </button>
-        </div>
       </div>
 
-      {/* Center: Live Clock & Brand Subtitle */}
-      <div className="hidden xl:flex flex-col items-center justify-center text-center">
-        <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-          {ORGANIZATION_PROFILE.nameBn}
-        </span>
-        <div className="flex items-center gap-2 text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-          <span>{ORGANIZATION_PROFILE.headOffice}</span>
-          <span>•</span>
-          <span className="font-mono text-emerald-700 dark:text-emerald-400 font-semibold">{timeStr}</span>
-        </div>
+      {/* Center: Live Date & Session Clock */}
+      <div className="hidden md:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 px-3 py-1 rounded-lg">
+        <Clock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+        <span className="font-sans font-medium text-slate-700 dark:text-slate-300">{dateStr}</span>
+        <span className="text-slate-300 dark:text-slate-600">•</span>
+        <span className="font-bold text-emerald-800 dark:text-emerald-400">{timeStr}</span>
       </div>
 
-      {/* Right: Actions (Theme Toggle, Language, Calculator, Profile) */}
-      <div className="flex items-center gap-1.5 sm:gap-2.5">
-        {/* Dark / Light Mode Switcher */}
+      {/* Right: Shortcuts + Calculator + Theme + Lang + Profile */}
+      <div className="flex items-center gap-1.5 sm:gap-2">
+        {/* Quick Nav: Shortcuts */}
+        <button
+          onClick={() => navigateTo('/home')}
+          className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+            currentRoute === '/home'
+              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold'
+              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200'
+          }`}
+          title="শর্টকাট হোম (Alt+H)"
+        >
+          <LayoutGrid className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+          <span className="hidden lg:inline">{language === 'bn' ? 'শর্টকাট' : 'Shortcuts'}</span>
+        </button>
+
+        {/* Quick Nav: Dashboard */}
+        <button
+          onClick={() => navigateTo('/home/dashboard')}
+          className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+            currentRoute === '/home/dashboard'
+              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold'
+              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200'
+          }`}
+          title="লাইভ ড্যাশবোর্ড"
+        >
+          <TrendingUp className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+          <span className="hidden lg:inline">{language === 'bn' ? 'ড্যাশবোর্ড' : 'Dashboard'}</span>
+        </button>
+
+        {/* Quick Calculator */}
+        <button
+          onClick={toggleCalculator}
+          className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition cursor-pointer flex items-center gap-1"
+          title="Quick Calculator (Alt+C)"
+        >
+          <Calculator className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+          <span className="hidden xl:inline">{language === 'bn' ? 'ক্যালকুলেটর' : 'Calculator'}</span>
+        </button>
+
+        {/* Dark / Light Toggle */}
         <button
           onClick={toggleTheme}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer shadow-2xs group"
-          title={theme === 'dark' ? 'সুইচ করুন: লাইট মোড (Switch to Light Mode)' : 'সুইচ করুন: ডার্ক মোড (Switch to Dark Mode)'}
+          className="p-1.5 sm:px-2 sm:py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          title={theme === 'dark' ? 'সুইচ করুন: লাইট মোড' : 'সুইচ করুন: ডার্ক মোড'}
+          aria-label="Toggle Theme"
         >
           {theme === 'dark' ? (
-            <>
-              <Sun className="w-3.5 h-3.5 text-amber-400 group-hover:rotate-45 transition-transform" />
-              <span className="hidden sm:inline text-amber-300 font-bold text-[11px]">লাইট মোড</span>
-            </>
+            <Sun className="w-3.5 h-3.5 text-amber-400" />
           ) : (
-            <>
-              <Moon className="w-3.5 h-3.5 text-indigo-600 group-hover:-rotate-12 transition-transform" />
-              <span className="hidden sm:inline text-slate-700 font-bold text-[11px]">ডার্ক মোড</span>
-            </>
+            <Moon className="w-3.5 h-3.5 text-indigo-600" />
           )}
         </button>
 
-        {/* Bilingual Switcher */}
+        {/* Language Toggle */}
         <button
           onClick={toggleLanguage}
-          className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer shadow-2xs"
-          title="Switch Language / ভাষা পরিবর্তন"
+          className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          title="Switch Language"
         >
-          <Globe className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-          <span className="font-bold">{language === 'en' ? 'বাংলা' : 'EN'}</span>
+          {language === 'en' ? 'বাংলা' : 'EN'}
         </button>
 
-        {/* Quick Calculator Trigger */}
-        <button
-          onClick={toggleCalculator}
-          className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/60 dark:to-teal-950/60 border border-emerald-200/80 dark:border-emerald-800 hover:from-emerald-100 hover:to-teal-100 text-xs font-bold text-emerald-800 dark:text-emerald-300 transition cursor-pointer shadow-2xs"
-          title="Quick Loan & Expression Calculator (Alt+C)"
-        >
-          <Calculator className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-          <span className="hidden md:inline">
-            {language === 'bn' ? 'ক্যালকুলেটর' : 'Calculator'}
-          </span>
-        </button>
-
-        {/* User Profile Dropdown */}
+        {/* User Profile */}
         <div className="relative">
           <button
             onClick={() => setIsProfileOpen(!isProfileOpen)}
-            className="flex items-center gap-2 pl-2 pr-2.5 py-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 transition border border-transparent hover:border-slate-200/80 dark:hover:border-slate-700 cursor-pointer"
+            className="flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 transition cursor-pointer border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
           >
-            <div className="relative">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-700 to-teal-600 text-white flex items-center justify-center font-black text-xs shadow-xs border border-white dark:border-slate-800">
-                A
-              </div>
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-800" />
+            <div className="w-7 h-7 rounded-md bg-emerald-800 dark:bg-emerald-700 text-white flex items-center justify-center font-bold text-xs">
+              A
             </div>
             <div className="hidden sm:block text-left">
-              <span className="block font-bold text-slate-900 dark:text-slate-100 leading-tight">Admin User</span>
-              <span className="text-[10px] text-slate-400 block font-mono">কালিহাতী প্রধান শাখা</span>
+              <span className="block font-bold text-slate-900 dark:text-slate-100 leading-tight text-xs">Admin</span>
             </div>
           </button>
 
           {isProfileOpen && (
             <div
-              className="absolute right-0 mt-2 w-52 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 rounded-2xl shadow-dropdown py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
+              className="absolute right-0 mt-1.5 w-52 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg py-1.5 z-50 text-xs"
               onClick={() => setIsProfileOpen(false)}
             >
-              <div className="px-4 py-2.5 border-b border-slate-100 dark:border-slate-800">
-                <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">System Administrator</p>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">admin@sm-somobay.com</p>
-                <span className="inline-block mt-1 text-[9px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-200 dark:border-emerald-800">
+              <div className="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800">
+                <p className="font-bold text-slate-900 dark:text-slate-100">System Administrator</p>
+                <p className="text-[10px] text-slate-400 font-mono">admin@sm-somobay.com</p>
+                <span className="inline-block mt-1 text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold">
                   Super Admin
                 </span>
               </div>
@@ -195,7 +203,7 @@ export const Topbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigateTo('/user/change-password')}
-                  className="w-full text-left px-4 py-2 text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2.5 transition cursor-pointer"
+                  className="w-full text-left px-3.5 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 text-slate-700 dark:text-slate-300"
                 >
                   <KeyRound className="w-3.5 h-3.5 text-slate-400" />
                   <span>{language === 'bn' ? 'পাসওয়ার্ড পরিবর্তন' : 'Change Password'}</span>
@@ -204,10 +212,10 @@ export const Topbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigateTo('/login')}
-                  className="w-full text-left px-4 py-2 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-2.5 border-t border-slate-100 dark:border-slate-800 transition cursor-pointer font-semibold"
+                  className="w-full text-left px-3.5 py-1.5 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center gap-2 border-t border-slate-100 dark:border-slate-800 font-medium"
                 >
-                  <LogOut className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
-                  <span>{language === 'bn' ? 'লগআউট (Logout)' : 'Logout'}</span>
+                  <LogOut className="w-3.5 h-3.5 text-rose-500" />
+                  <span>{language === 'bn' ? 'লগআউট' : 'Logout'}</span>
                 </button>
               </div>
             </div>

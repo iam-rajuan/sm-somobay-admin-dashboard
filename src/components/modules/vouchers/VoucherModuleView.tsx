@@ -307,19 +307,21 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <Receipt className="w-4 h-4" />
-            <span>{ORGANIZATION_PROFILE.nameBn}</span>
+    <div className="space-y-3">
+      {/* Integrated Toolbar & Summary */}
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <div className="flex items-center gap-3">
+          <div>
+            <span className="text-[10px] text-slate-500 uppercase font-semibold block">নিবন্ধিত ভাউচার:</span>
+            <span className="text-sm font-bold text-slate-900 dark:text-white font-mono">{filteredVouchers.length} টি</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-            {getPageTitle()}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            সমিতির দৈনন্দিন সকল অভ্যন্তরীণ ও বহিঃস্থ দ্বৈত-দাখিলা নগদ লেনদেন ভাউচার।
-          </p>
+          <span className="text-slate-300 dark:text-slate-700">|</span>
+          <div>
+            <span className="text-[10px] text-slate-500 uppercase font-semibold block">মোট ভাউচার অংক:</span>
+            <span className={`text-sm font-mono font-extrabold ${defaultType === 'INCOME' ? 'text-emerald-800 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
+              {formatBDT(totalAmount)}
+            </span>
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -327,40 +329,20 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="gap-1.5"
+            className="gap-1 text-xs h-7.5 px-2.5"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>ভাউচার প্রিন্ট</span>
+            <span>প্রিন্ট</span>
           </Button>
 
           <Button
             size="sm"
             onClick={handleCreateVoucherModal}
-            className={`gap-1.5 ${defaultType === 'INCOME' ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-rose-700 hover:bg-rose-800'}`}
+            className={`gap-1 font-bold text-xs h-7.5 px-3 text-white shadow-xs ${defaultType === 'INCOME' ? 'bg-emerald-800 hover:bg-emerald-900' : 'bg-rose-700 hover:bg-rose-800'}`}
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>{defaultType === 'INCOME' ? '+ নতুন আয় ভাউচার' : '+ নতুন ব্যয় ভাউচার'}</span>
           </Button>
-        </div>
-      </div>
-
-      {/* Summary KPI Banner */}
-      <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 flex items-center justify-between flex-wrap gap-4">
-        <div className="flex items-center gap-3">
-          <span className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
-            <Receipt className="w-5 h-5" />
-          </span>
-          <div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">নিবন্ধিত ভাউচার সংখ্যা:</div>
-            <div className="text-xl font-bold text-slate-900 dark:text-white">{filteredVouchers.length} টি</div>
-          </div>
-        </div>
-
-        <div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium text-right">মোট ভাউচার অংক:</div>
-          <div className={`text-2xl font-black font-mono ${defaultType === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
-            {formatBDT(totalAmount)}
-          </div>
         </div>
       </div>
 
