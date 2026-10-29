@@ -88,7 +88,7 @@ export const CalculatorBar: React.FC = () => {
 
         {/* Center: Dynamic Mode View */}
         {activeTab === 'quick' ? (
-          <div className="flex items-center gap-2 flex-1 max-w-2xl w-full">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-1 max-w-2xl w-full">
             <span className="font-bold text-amber-400 shrink-0 hidden sm:inline">
               ⚡ এক্সপ্রেশন:
             </span>
@@ -100,7 +100,7 @@ export const CalculatorBar: React.FC = () => {
                 if (e.key === 'Enter') handleEvaluate();
               }}
               placeholder="e.g. 50000 * 1.15 / 45"
-              className="flex-1 min-w-[180px] rounded-lg bg-slate-800 border border-slate-600 px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-amber-400"
+              className="flex-1 min-w-[140px] rounded-lg bg-slate-800 border border-slate-600 px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-amber-400"
             />
             <button
               type="button"
@@ -115,16 +115,16 @@ export const CalculatorBar: React.FC = () => {
             </span>
           </div>
         ) : (
-          <div className="flex items-center gap-3 flex-wrap flex-1 max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 flex-1 max-w-3xl w-full justify-between sm:justify-start">
             {/* Inputs */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <div>
                 <span className="text-[10px] text-slate-400 block font-semibold">আসল (৳)</span>
                 <input
                   type="number"
                   value={principal}
                   onChange={(e) => setPrincipal(Number(e.target.value))}
-                  className="w-24 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs font-mono"
+                  className="w-20 sm:w-24 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs font-mono"
                 />
               </div>
 
@@ -134,7 +134,7 @@ export const CalculatorBar: React.FC = () => {
                   type="number"
                   value={profitRate}
                   onChange={(e) => setProfitRate(Number(e.target.value))}
-                  className="w-16 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs font-mono"
+                  className="w-14 sm:w-16 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs font-mono"
                 />
               </div>
 
@@ -144,13 +144,13 @@ export const CalculatorBar: React.FC = () => {
                   type="number"
                   value={installments}
                   onChange={(e) => setInstallments(Number(e.target.value))}
-                  className="w-16 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs font-mono"
+                  className="w-14 sm:w-16 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs font-mono"
                 />
               </div>
             </div>
 
             {/* Results */}
-            <div className="flex items-center gap-2.5 bg-slate-800 px-3 py-1 rounded-lg border border-slate-700 text-[11px]">
+            <div className="flex items-center gap-2.5 bg-slate-800 px-3 py-1 rounded-lg border border-slate-700 text-[11px] shrink-0">
               <div>
                 <span className="text-[9px] text-slate-400 block">মোট ঋণ</span>
                 <span className="font-bold text-emerald-400">{formatBDT(amortResult.totalAmount)}</span>
@@ -162,7 +162,7 @@ export const CalculatorBar: React.FC = () => {
               </div>
             </div>
 
-            <span className="text-[10px] font-mono text-slate-400 truncate hidden xl:inline">
+            <span className="text-[10px] font-mono text-slate-400 truncate hidden 2xl:inline">
               {amortResult.installmentSequence}
             </span>
           </div>

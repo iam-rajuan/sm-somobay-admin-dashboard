@@ -99,7 +99,7 @@ export default function MasterRouterPage() {
     return <FdrListView />;
   }
   if (r === '/accounts/add_share_ac' || r === '/accounts/share_ac_list' || r === '/shares') {
-    return <ShareModuleView />;
+    return <ShareModuleView route={r} />;
   }
   if (r === '/accounts/delete_ac') {
     return <ChangePasswordView route={r} />;
@@ -109,9 +109,12 @@ export default function MasterRouterPage() {
   if (
     r === '/credits/common_collection' ||
     r === '/credits/general_savings_collection' ||
-    r === '/credits/special_savings_collection'
+    r === '/credits/special_savings_collection' ||
+    r === '/credits/dps_collection' ||
+    r === '/credits/share_collection' ||
+    r === '/credits/fdr_collection'
   ) {
-    return <CommonCollectionSlip />;
+    return <CommonCollectionSlip route={r} />;
   }
   if (
     r === '/credits/installment_collection' ||
@@ -126,7 +129,7 @@ export default function MasterRouterPage() {
     r === '/credits/somity_wise_dps_collection' ||
     r === '/collections'
   ) {
-    return <SomityWiseBatchCollectionView />;
+    return <SomityWiseBatchCollectionView route={r} />;
   }
   if (
     r === '/credits/loan_close' ||
@@ -149,7 +152,7 @@ export default function MasterRouterPage() {
     r === '/voucher/profit_generate_monthly' ||
     r === '/voucher/profit_distribution_history'
   ) {
-    return <ProfitGeneratorView />;
+    return <ProfitGeneratorView route={r} />;
   }
   if (r.startsWith('/voucher/') || r.startsWith('/payroll/')) {
     return <VoucherModuleView route={r} />;
@@ -162,27 +165,27 @@ export default function MasterRouterPage() {
 
   // Module 7: Fixed Assets
   if (r.startsWith('/fixed_assets/') || r === '/assets') {
-    return <FixedAssetsView />;
+    return <FixedAssetsView route={r} />;
   }
 
   // Module 8: Primary Setup
   if (r.startsWith('/primary/') || r === '/settings') {
-    return <PrimarySetupView />;
+    return <PrimarySetupView route={r} />;
   }
 
   // Module 9: Sheets & Downloads
   if (r.startsWith('/sheet/') || r === '/sheets') {
-    return <SheetDownloadView />;
+    return <SheetDownloadView route={r} />;
   }
 
   // Module 10: SMS
   if (r.startsWith('/sms/') || r === '/sms') {
-    return <SmsModuleView />;
+    return <SmsModuleView route={r} />;
   }
 
   // Module 11: Notice
   if (r.startsWith('/notice/') || r === '/notice') {
-    return <NoticeModuleView />;
+    return <NoticeModuleView route={r} />;
   }
 
   // User Settings

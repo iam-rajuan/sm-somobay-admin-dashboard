@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useErp } from '@/context/ErpContext';
 import { formatBDT } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
-import { TrendingUp, RefreshCw, CheckCircle2, ShieldCheck, Printer, Calendar, Percent } from 'lucide-react';
+import { TrendingUp, RefreshCw, CheckCircle2, ShieldCheck, Printer, Calendar, Percent, History } from 'lucide-react';
 import { ORGANIZATION_PROFILE } from '@/data/constants';
 
 const MONTHS = [
@@ -31,8 +31,15 @@ const ACCOUNT_TYPES = [
   'Special Savings',
 ];
 
-export const ProfitGeneratorView: React.FC = () => {
-  const { language, members, updateMember, metrics, showToast } = useErp();
+interface ProfitGeneratorViewProps {
+  route?: string;
+}
+
+export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
+  route = '/voucher/profit_generate_monthly',
+}) => {
+  const { language, members, updateMember, showToast } = useErp();
+  const isHistoryRoute = route === '/voucher/profit_distribution_history';
 
   // Form states matching prototype
   const [date, setDate] = useState<string>(new Date().toISOString().split('T')[0]);
@@ -54,7 +61,35 @@ export const ProfitGeneratorView: React.FC = () => {
       creditedAmount: number;
       balanceAfter: number;
     }>
-  >([]);
+  >([
+    {
+      date: '2026-09-30',
+      accountNo: 'SM-2840-001',
+      customerName: 'মোঃ রফিকুল ইসলাম',
+      somity: 'এলেঙ্গা ১ নং কেন্দ্র (রবিবার)',
+      balanceBefore: 12000,
+      creditedAmount: 60,
+      balanceAfter: 12060,
+    },
+    {
+      date: '2026-09-30',
+      accountNo: 'SM-2840-002',
+      customerName: 'মোছাঃ পারভীন আক্তার',
+      somity: 'পৌজান মহিলা সমিতি (মঙ্গলবার)',
+      balanceBefore: 8500,
+      creditedAmount: 42.5,
+      balanceAfter: 8542.5,
+    },
+    {
+      date: '2026-09-30',
+      accountNo: 'SM-2840-003',
+      customerName: 'মোঃ শফিকুল আলম',
+      somity: 'কালিহাতী বাজার সমিতি (বৃহস্পতিবার)',
+      balanceBefore: 15400,
+      creditedAmount: 77,
+      balanceAfter: 15477,
+    },
+  ]);
 
   const handleGenerateProfit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -109,193 +144,200 @@ export const ProfitGeneratorView: React.FC = () => {
           <span>{ORGANIZATION_PROFILE.nameBn}</span>
         </div>
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-          {language === 'bn'
-            ? 'মাসিক সঞ্চয় মুনাফা বণ্টন ইঞ্জিন (/voucher/profit_generate_monthly)'
-            : 'Monthly Savings Profit Generator Engine'}
+          {isHistoryRoute
+            ? 'সঞ্চয় মুনাফা বিতরণ ইতিহাস খতিয়ান (/voucher/profit_distribution_history)'
+            : 'মাসিক সঞ্চয় মুনাফা বণ্টন ইঞ্জিন (/voucher/profit_generate_monthly)'}
         </h2>
         <p className="text-xs text-slate-500 mt-0.5">
           বাৎসরিক নির্ধারিত মুনাফা হার অনুসারে সঞ্চয় স্থিতি হিসাব করে স্বয়ংক্রিয়ভাবে প্রত্যেক সক্রিয় সদস্য হিসাবে ক্রেডিট করা হয়।
         </p>
       </div>
 
-      {/* Prototype Form Box */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-5">
-        <h3 className="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2.5">
-          মুনাফা প্রসেসিং প্যারামিটার (Profit Generation Parameters)
-        </h3>
+      {/* Generator Form Box - Only if not history-only route */}
+      {!isHistoryRoute && (
+        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-5">
+          <h3 className="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2.5">
+            মুনাফা প্রসেসিং প্যারামিটার (Profit Generation Parameters)
+          </h3>
 
-        <form onSubmit={handleGenerateProfit} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5 text-xs">
-          {/* 1. Date */}
-          <div>
-            <label className="block font-semibold text-slate-700 mb-1">তারিখ (Date)</label>
-            <input
-              type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
-              required
-            />
-          </div>
-
-          {/* 2. Start Month */}
-          <div>
-            <label className="block font-semibold text-slate-700 mb-1">শুরুর মাস (Start Month)</label>
-            <select
-              value={startMonth}
-              onChange={(e) => setStartMonth(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
-            >
-              {MONTHS.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* 3. End Month */}
-          <div>
-            <label className="block font-semibold text-slate-700 mb-1">শেষ মাস (End Month)</label>
-            <select
-              value={endMonth}
-              onChange={(e) => setEndMonth(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
-            >
-              {MONTHS.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* 4. Select Year */}
-          <div>
-            <label className="block font-semibold text-slate-700 mb-1">বছর (Select Year)</label>
-            <select
-              value={year}
-              onChange={(e) => setYear(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white font-mono"
-            >
-              {YEARS.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* 5. Profit in Percent */}
-          <div>
-            <label className="block font-semibold text-slate-700 mb-1">
-              মুনাফার শতকরা হার (%) <span className="text-rose-500">*</span>
-            </label>
-            <input
-              type="number"
-              step="0.1"
-              value={profitPct}
-              onChange={(e) => setProfitPct(Number(e.target.value))}
-              className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-mono font-bold text-emerald-700"
-              required
-            />
-          </div>
-
-          {/* 6. Account Type */}
-          <div>
-            <label className="block font-semibold text-slate-700 mb-1">হিসাবের ধরণ (Account Type)</label>
-            <select
-              value={accountType}
-              onChange={(e) => setAccountType(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
-            >
-              {ACCOUNT_TYPES.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* 7. Rounding Option */}
-          <div>
-            <label className="block font-semibold text-slate-700 mb-1">রাউন্ডিং অপশন (Rounding)</label>
-            <select
-              value={roundingOption}
-              onChange={(e) => setRoundingOption(e.target.value as any)}
-              className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
-            >
-              <option value="WITH">পয়সা সহ (With Poisa)</option>
-              <option value="WITHOUT">পয়সা ছাড়া পূর্ণ সংখ্যা (Without Poisa)</option>
-            </select>
-          </div>
-
-          {/* 8. Submit button */}
-          <div className="flex items-end">
-            <button
-              type="submit"
-              disabled={running}
-              className="w-full py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${running ? 'animate-spin' : ''}`} />
-              <span>{running ? 'প্রসেসিং...' : '⚡ Sheet Generate & Credit'}</span>
-            </button>
-          </div>
-        </form>
-      </div>
-
-      {/* Distribution Summary / Logs */}
-      {history.length > 0 && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
-          <div className="flex items-center justify-between flex-wrap gap-2">
+          <form onSubmit={handleGenerateProfit} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5 text-xs">
+            {/* 1. Date */}
             <div>
-              <h3 className="font-bold text-slate-900 text-sm">
-                মুনাফা বণ্টন বিবরণী শীট ({startMonth} - {endMonth} {year})
-              </h3>
-              <p className="text-xs text-slate-500">
-                মোট ক্রেডিট হিসাব: {history.length} টি • মোট বণ্টন: ৳
-                {history.reduce((a, b) => a + b.creditedAmount, 0).toLocaleString()}
-              </p>
+              <label className="block font-semibold text-slate-700 mb-1">তারিখ (Date)</label>
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                required
+              />
             </div>
 
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => window.print()}
-              className="gap-1.5 text-xs"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              <span>শীট প্রিন্ট করুন</span>
-            </Button>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold text-[11px]">
-                  <th className="p-2.5">হিসাব নং</th>
-                  <th className="p-2.5">সদস্যের নাম</th>
-                  <th className="p-2.5">কেন্দ্র</th>
-                  <th className="p-2.5 text-right">আগের স্থিতি</th>
-                  <th className="p-2.5 text-right">ক্রেডিট মুনাফা ({profitPct}%)</th>
-                  <th className="p-2.5 text-right">বর্তমান স্থিতি</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {history.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50 font-mono text-[11px]">
-                    <td className="p-2.5 font-bold text-emerald-800">{row.accountNo}</td>
-                    <td className="p-2.5 font-sans font-medium text-slate-900">{row.customerName}</td>
-                    <td className="p-2.5 font-sans text-slate-600">{row.somity}</td>
-                    <td className="p-2.5 text-right">{formatBDT(row.balanceBefore)}</td>
-                    <td className="p-2.5 text-right font-bold text-emerald-700">+{formatBDT(row.creditedAmount)}</td>
-                    <td className="p-2.5 text-right font-bold text-slate-900">{formatBDT(row.balanceAfter)}</td>
-                  </tr>
+            {/* 2. Start Month */}
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">শুরুর মাস (Start Month)</label>
+              <select
+                value={startMonth}
+                onChange={(e) => setStartMonth(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
+              >
+                {MONTHS.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </select>
+            </div>
+
+            {/* 3. End Month */}
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">শেষের মাস (End Month)</label>
+              <select
+                value={endMonth}
+                onChange={(e) => setEndMonth(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
+              >
+                {MONTHS.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* 4. Year */}
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">অর্থবছর (Year)</label>
+              <select
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
+              >
+                {YEARS.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* 5. Profit Percentage */}
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">মুনাফার হার (% বার্ষিক)</label>
+              <input
+                type="number"
+                step="0.1"
+                min="0"
+                max="30"
+                value={profitPct}
+                onChange={(e) => setProfitPct(Number(e.target.value))}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-mono font-bold"
+                required
+              />
+            </div>
+
+            {/* 6. Account Type */}
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">হিসাবের ধরণ (Account Type)</label>
+              <select
+                value={accountType}
+                onChange={(e) => setAccountType(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
+              >
+                {ACCOUNT_TYPES.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* 7. Rounding Option */}
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">রাউন্ডিং অপশন (Rounding)</label>
+              <select
+                value={roundingOption}
+                onChange={(e) => setRoundingOption(e.target.value as any)}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
+              >
+                <option value="WITH">পয়সা সহ (With Poisa)</option>
+                <option value="WITHOUT">পয়সা ছাড়া পূর্ণ সংখ্যা (Without Poisa)</option>
+              </select>
+            </div>
+
+            {/* 8. Submit button */}
+            <div className="flex items-end">
+              <button
+                type="submit"
+                disabled={running}
+                className="w-full py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition disabled:opacity-50"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${running ? 'animate-spin' : ''}`} />
+                <span>{running ? 'প্রসেসিং...' : '⚡ Sheet Generate & Credit'}</span>
+              </button>
+            </div>
+          </form>
         </div>
       )}
+
+      {/* Distribution Summary / Logs matching prototype line 2320 */}
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+              <History className="w-4 h-4 text-emerald-600" />
+              <span>
+                {isHistoryRoute
+                  ? 'মুনাফা বিতরণ ঐতিহাসিক রেজিস্টার রেকর্ড'
+                  : `মুনাফা বণ্টন বিবরণী শীট (${startMonth} - ${endMonth} ${year})`}
+              </span>
+            </h3>
+            <p className="text-xs text-slate-500">
+              মোট ক্রেডিট হিসাব: {history.length} টি • মোট বণ্টন: ৳
+              {history.reduce((a, b) => a + b.creditedAmount, 0).toLocaleString()}
+            </p>
+          </div>
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => window.print()}
+            className="gap-1.5 text-xs"
+          >
+            <Printer className="w-3.5 h-3.5" />
+            <span>শীট প্রিন্ট করুন</span>
+          </Button>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="bg-slate-100 border-b border-slate-200 text-slate-700 font-bold text-[11px]">
+                <th className="p-2.5">তারিখ</th>
+                <th className="p-2.5">হিসাব নং</th>
+                <th className="p-2.5">সদস্যের নাম</th>
+                <th className="p-2.5">কেন্দ্র</th>
+                <th className="p-2.5 text-right">আগের স্থিতি</th>
+                <th className="p-2.5 text-right">ক্রেডিট মুনাফা</th>
+                <th className="p-2.5 text-right">বর্তমান স্থিতি</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {history.map((row, idx) => (
+                <tr key={idx} className="hover:bg-slate-50 font-mono text-[11px]">
+                  <td className="p-2.5 text-slate-500">{row.date}</td>
+                  <td className="p-2.5 font-bold text-emerald-800">{row.accountNo}</td>
+                  <td className="p-2.5 font-sans font-medium text-slate-900">{row.customerName}</td>
+                  <td className="p-2.5 font-sans text-slate-600">{row.somity}</td>
+                  <td className="p-2.5 text-right">{formatBDT(row.balanceBefore)}</td>
+                  <td className="p-2.5 text-right font-bold text-emerald-700">+{formatBDT(row.creditedAmount)}</td>
+                  <td className="p-2.5 text-right font-bold text-slate-900">{formatBDT(row.balanceAfter)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 };

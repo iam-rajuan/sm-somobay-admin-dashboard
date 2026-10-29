@@ -204,7 +204,7 @@ export const MemberListView: React.FC = () => {
       `সদস্য পরিচয়পত্র (Identity Card) — ${member.name}`,
       <div className="space-y-4 text-xs">
         {/* Printable Card Frame */}
-        <div className="border-2 border-emerald-800 rounded-2xl p-5 max-w-sm mx-auto bg-gradient-to-b from-emerald-50/50 via-white to-slate-50 shadow-md space-y-3 text-center">
+        <div className="border-2 border-emerald-800 rounded-2xl p-4 sm:p-5 w-full max-w-sm mx-auto bg-gradient-to-b from-emerald-50/50 via-white to-slate-50 shadow-md space-y-3 text-center">
           {/* Header */}
           <div className="bg-emerald-900 text-white py-2.5 px-3 rounded-xl shadow-xs">
             <div className="text-[9px] uppercase tracking-wider text-emerald-300 font-bold">
@@ -306,7 +306,7 @@ export const MemberListView: React.FC = () => {
         </div>
 
         {/* Member Profile Grid */}
-        <div className="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <div>
             <span className="text-slate-500 block text-[10px]">সদস্যের নাম:</span>
             <span className="font-bold text-slate-900 text-xs">{member.name}</span>
@@ -339,7 +339,7 @@ export const MemberListView: React.FC = () => {
         </div>
 
         {/* Financial Ledgers Breakdown */}
-        <div className="grid grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div className="bg-emerald-50 rounded-xl p-3 border border-emerald-100 text-center">
             <span className="text-[10px] text-emerald-700 font-semibold uppercase">সাধারণ সঞ্চয় স্থিতি</span>
             <div className="text-sm font-bold text-emerald-800 mt-0.5">{formatBDT(member.generalBalance)}</div>

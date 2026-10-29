@@ -28,6 +28,7 @@ interface DataGridProps<T> {
   title?: string;
   actionButton?: React.ReactNode;
   footer?: React.ReactNode;
+  exportFilename?: string;
 }
 
 export function DataGrid<T extends { id?: string | number }>({
@@ -37,6 +38,7 @@ export function DataGrid<T extends { id?: string | number }>({
   title,
   actionButton,
   footer,
+  exportFilename,
 }: DataGridProps<T>) {
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -69,7 +71,10 @@ export function DataGrid<T extends { id?: string | number }>({
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `${title ? title.replace(/\s+/g, '_') : 'export'}_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute(
+      'download',
+      `${exportFilename || (title ? title.replace(/\s+/g, '_') : 'export')}_${new Date().toISOString().split('T')[0]}.csv`
+    );
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

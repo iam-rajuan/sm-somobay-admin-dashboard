@@ -6,6 +6,7 @@ import { ErpProvider, useErp } from '@/context/ErpContext';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Topbar } from '@/components/layout/Topbar';
 import { CalculatorBar } from '@/components/layout/CalculatorBar';
+import { RouteHeaderBanner } from '@/components/layout/RouteHeaderBanner';
 import { ModalContainer } from '@/components/layout/ModalContainer';
 import { Toast } from '@/components/ui/Toast';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -34,7 +35,8 @@ function AppShell({ children }: { children: React.ReactNode }) {
         <Topbar />
         <CalculatorBar />
 
-        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <main className="flex-1 min-w-0 w-full p-3 sm:p-5 lg:p-7 max-w-7xl mx-auto space-y-6">
+          <RouteHeaderBanner />
           {children}
         </main>
       </div>
@@ -70,6 +72,12 @@ export default function RootLayout({
         />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
         <meta name="theme-color" content="#065f46" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
       </head>
       <body className="antialiased min-h-screen text-slate-900 bg-slate-50/80">
         <QueryClientProvider client={queryClient}>

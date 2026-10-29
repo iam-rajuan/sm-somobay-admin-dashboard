@@ -156,8 +156,29 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setModal({ isOpen: false, title: '', content: null });
   };
 
+  // Sync with browser URL
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const path = window.location.pathname;
+      if (path && path !== '/' && path !== currentRoute) {
+        setCurrentRoute(path);
+      }
+      const handlePop = () => {
+        const p = window.location.pathname;
+        if (p && p !== '/') {
+          setCurrentRoute(p);
+        }
+      };
+      window.addEventListener('popstate', handlePop);
+      return () => window.removeEventListener('popstate', handlePop);
+    }
+  }, []);
+
   const navigateTo = (route: string) => {
     setCurrentRoute(route);
+    if (typeof window !== 'undefined' && window.location.pathname !== route) {
+      window.history.pushState(null, '', route);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     closeSidebar();
   };

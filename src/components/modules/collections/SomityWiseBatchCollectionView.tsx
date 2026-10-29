@@ -26,8 +26,18 @@ interface BatchRowData {
   dpsAmt: number;
 }
 
-export const SomityWiseBatchCollectionView: React.FC = () => {
+interface SomityWiseBatchCollectionViewProps {
+  route?: string;
+}
+
+export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionViewProps> = ({
+  route = '/credits/somity_wise_installment_collection',
+}) => {
   const { language, members, loans, dpsList, collectSavings, collectInstallment, collectDps, showToast } = useErp();
+
+  const isGeneralSavingsMode = route === '/credits/somity_wise_general_savings';
+  const isDpsMode = route === '/credits/somity_wise_dps_collection';
+  const isLoanInstallmentMode = !isGeneralSavingsMode && !isDpsMode;
 
   const [selectedSomity, setSelectedSomity] = useState<string>(SOMITY_LIST[0]);
   const [collectionDate, setCollectionDate] = useState<string>(new Date().toISOString().split('T')[0]);
@@ -103,7 +113,11 @@ export const SomityWiseBatchCollectionView: React.FC = () => {
             <span>{ORGANIZATION_PROFILE.nameBn}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-            {language === 'bn' ? 'সমিতি ভিত্তিক কিস্তি আদায় শীট (Somity Batch Collection)' : 'Center-Wise Batch Collection Sheet'}
+            {isGeneralSavingsMode
+              ? 'সমিতি ভিত্তিক সাধারণ সঞ্চয় আদায় শীট (/credits/somity_wise_general_savings)'
+              : isDpsMode
+              ? 'সমিতি ভিত্তিক ডিপিএস কিস্তি আদায় শীট (/credits/somity_wise_dps_collection)'
+              : 'সমিতি ভিত্তিক কিস্তি ও সঞ্চয় আদায় শীট (/credits/somity_wise_installment_collection)'}
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             মাঠ কর্মকর্তাদের সাপ্তাহিক মিটিংয়ের সকল সদস্যের কিস্তি ও সঞ্চয় স্প্রেডশীট আকারে দ্রুত এন্ট্রি।

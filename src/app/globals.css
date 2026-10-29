@@ -47,18 +47,22 @@ th {
 }
 
 /* Sidebar scrollbar (dark mode) */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #090e1a;
+}
 .custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
   background: #090e1a;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #334155;
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #10b981;
 }
 
 /* Focus rings with refined microfinance brand glow */

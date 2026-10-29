@@ -1,115 +1,243 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useErp } from '@/context/ErpContext';
 import { NoticeItem } from '@/types';
 import { DataGrid, Column } from '@/components/ui/DataGrid';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { formatDate } from '@/lib/utils';
-import { Bell, PlusCircle, CheckCircle2 } from 'lucide-react';
+import { Bell, PlusCircle, CheckCircle2, Megaphone, Send, Calendar } from 'lucide-react';
 
-export const NoticeModuleView: React.FC = () => {
-  const { language, notices, addNotice, openModal, closeModal } = useErp();
+interface NoticeModuleViewProps {
+  route?: string;
+}
 
-  const handleAddNoticeModal = () => {
-    openModal(
-      'নতুন নোটিশ জারি করুন (Issue New Notice)',
-      <div className="space-y-4 text-xs">
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">নোটিশ শিরোনাম (Title)</label>
-          <input
-            type="text"
-            id="noticeTitle"
-            placeholder="নোটিশের শিরোনাম লিখুন"
-            className="w-full rounded-lg border border-slate-300 p-2 text-xs"
-          />
-        </div>
+export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
+  route = '/notice/notice_list',
+}) => {
+  const { language, notices, addNotice, showToast } = useErp();
+  const [activeTab, setActiveTab] = useState<'list' | 'add'>(
+    route === '/notice/add_notice' ? 'add' : 'list'
+  );
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">বিস্তারিত বিবরণ (Description)</label>
-          <textarea
-            id="noticeDesc"
-            rows={4}
-            placeholder="নোটিশের পূর্ণাঙ্গ বিবরণ..."
-            className="w-full rounded-lg border border-slate-300 p-2 text-xs"
-          />
-        </div>
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
 
-        <div className="flex justify-end gap-2 pt-2">
-          <Button variant="outline" size="sm" onClick={closeModal}>বাতিল</Button>
-          <Button
-            size="sm"
-            className="bg-emerald-700 hover:bg-emerald-800"
-            onClick={() => {
-              const tEl = document.getElementById('noticeTitle') as HTMLInputElement;
-              const dEl = document.getElementById('noticeDesc') as HTMLTextAreaElement;
+  useEffect(() => {
+    if (route === '/notice/add_notice') {
+      setActiveTab('add');
+    } else {
+      setActiveTab('list');
+    }
+  }, [route]);
 
-              if (tEl?.value) {
-                addNotice({
-                  title: tEl.value,
-                  description: dEl?.value || '',
-                });
-                closeModal();
-              }
-            }}
-          >
-            নোটিশ জারি করুন
-          </Button>
-        </div>
-      </div>
-    );
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!title.trim()) {
+      showToast('দয়া করে নোটিশের শিরোনাম প্রদান করুন', 'error');
+      return;
+    }
+
+    addNotice({
+      title: title.trim(),
+      description: description.trim(),
+    });
+
+    setTitle('');
+    setDescription('');
+    showToast('নতুন নোটিশ সফলভাবে প্রকাশ করা হয়েছে!', 'success');
+    setActiveTab('list');
   };
 
   const columns: Column<NoticeItem>[] = [
-    { key: 'id', header: 'নোটিশ নং', render: (n) => <span className="font-mono font-bold text-slate-800 text-xs">{n.id}</span> },
-    { key: 'title', header: 'শিরোনাম ও বিবরণ', render: (n) => (
-      <div>
-        <div className="font-bold text-slate-900 text-xs">{n.title}</div>
-        <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">{n.description}</div>
-      </div>
-    )},
-    { key: 'date', header: 'তারিখ', render: (n) => <span className="font-mono text-slate-500 text-xs">{formatDate(n.date)}</span> },
-    { key: 'status', header: 'অবস্থা', render: (n) => (
-      <Badge variant={n.status === 'Active' ? 'success' : 'neutral'}>
-        {n.status}
-      </Badge>
-    )},
+    {
+      key: 'id',
+      header: 'নোটিশ নং',
+      render: (n) => <span className="font-mono font-bold text-slate-800 text-xs">{n.id}</span>,
+    },
+    {
+      key: 'title',
+      header: 'শিরোনাম ও বিবরণ',
+      render: (n) => (
+        <div>
+          <div className="font-bold text-slate-900 text-xs">{n.title}</div>
+          <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">{n.description}</div>
+        </div>
+      ),
+    },
+    {
+      key: 'date',
+      header: 'তারিখ',
+      render: (n) => (
+        <span className="font-mono text-slate-500 text-xs flex items-center gap-1">
+          <Calendar className="w-3 h-3 text-slate-400" />
+          {formatDate(n.date)}
+        </span>
+      ),
+    },
+    {
+      key: 'status',
+      header: 'অবস্থা',
+      render: (n) => (
+        <Badge variant={n.status === 'Active' ? 'success' : 'neutral'}>
+          {n.status}
+        </Badge>
+      ),
+    },
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 max-w-6xl mx-auto">
+      {/* Top Banner */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
         <div>
           <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
-            <Bell className="w-4 h-4" />
-            <span>অফিসিয়াল বিজ্ঞপ্তি ও নোটিশ বোর্ড</span>
+            <Megaphone className="w-4 h-4" />
+            <span>অফিসিয়াল বিজ্ঞপ্তি ও নোটিশ বোর্ড (Notice Module)</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
             {language === 'bn' ? 'সমিতির নোটিশ বোর্ড (Notice Board)' : 'Official Notice Board'}
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            কর্মকর্তা ও সাধারণ সদস্যদের জন্য ঘোষিত বিজ্ঞপ্তি ও সমবায় মিটিং সংক্রান্ত বার্তা।
+            কর্মকর্তা ও সাধারণ সদস্যদের জন্য ঘোষিত বিজ্ঞপ্তি, জরুরি ঘোষণা ও সমবায় সভা সংক্রান্ত বার্তা।
           </p>
         </div>
 
-        <Button
-          size="sm"
-          onClick={handleAddNoticeModal}
-          className="gap-1.5 bg-emerald-700 hover:bg-emerald-800"
-        >
-          <PlusCircle className="w-3.5 h-3.5" />
-          <span>নতুন নোটিশ দিন</span>
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant={activeTab === 'list' ? 'primary' : 'outline'}
+            onClick={() => setActiveTab('list')}
+            className={activeTab === 'list' ? 'bg-slate-900 text-white' : ''}
+          >
+            নোটিশ তালিকা ({notices.length})
+          </Button>
+          <Button
+            size="sm"
+            variant={activeTab === 'add' ? 'primary' : 'outline'}
+            onClick={() => setActiveTab('add')}
+            className={`gap-1.5 ${
+              activeTab === 'add' ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : ''
+            }`}
+          >
+            <PlusCircle className="w-3.5 h-3.5" />
+            <span>+ নতুন নোটিশ প্রকাশ</span>
+          </Button>
+        </div>
       </div>
 
+      {/* Inline Form matching prototype lines 2540-2544 */}
+      {activeTab === 'add' && (
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b pb-3">
+            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <Bell className="w-4 h-4 text-emerald-600" />
+              <span>নতুন নোটিশ প্রকাশ ফরম (/notice/add_notice)</span>
+            </h3>
+            <span className="text-[11px] font-mono text-slate-400">STATUS: DRAFT</span>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                নোটিশ শিরোনাম (Notice Title) *
+              </label>
+              <input
+                type="text"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="যেমন: মাসিক সমবায় সভা ও হিসাব সমাপনী বিজ্ঞপ্তি"
+                className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                বিস্তারিত বিবরণ (Notice Description / Details) *
+              </label>
+              <textarea
+                rows={4}
+                required
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="বিজ্ঞপ্তির পূর্ণাঙ্গ সারসংক্ষেপ, তারিখ ও সংশ্লিষ্ট নির্দেশনা লিখুন..."
+                className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+              />
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setActiveTab('list')}
+              >
+                বাতিল
+              </Button>
+              <Button
+                type="submit"
+                size="sm"
+                className="gap-2 bg-emerald-700 hover:bg-emerald-800 text-white"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>+ প্রকাশ করুন (Publish Notice)</span>
+              </Button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Notice Cards feed matching prototype line 2546 */}
+      <div className="space-y-3">
+        <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">
+          সদ্য প্রকাশিত নোটিশসমূহ (Recent Published Notices)
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {notices.map((n) => (
+            <div
+              key={n.id}
+              className="p-4 rounded-2xl border border-slate-200/90 bg-white shadow-2xs hover:shadow-xs transition space-y-2"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                    {n.id}
+                  </span>
+                  <h4 className="font-bold text-slate-900 text-xs sm:text-sm mt-1">
+                    {n.title}
+                  </h4>
+                </div>
+                <Badge variant={n.status === 'Active' ? 'success' : 'neutral'}>
+                  {n.status}
+                </Badge>
+              </div>
+
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {n.description}
+              </p>
+
+              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                <span className="flex items-center gap-1 font-mono">
+                  <Calendar className="w-3 h-3 text-slate-400" />
+                  {formatDate(n.date)}
+                </span>
+                <span className="text-emerald-600 font-medium">এস, এম সমবায় নোটিশ বোর্ড</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* DataGrid View for complete audit list */}
       <DataGrid
-        title="সক্রিয় নোটিশ তালিকা"
+        title="অফিসিয়াল নোটিশ রেকর্ড তালিকা (/notice/notice_list)"
         data={notices}
         columns={columns}
         searchPlaceholder="শিরোনাম বা বিবরণ দিয়ে খুঁজুন..."
+        exportFilename="somity_official_notices.csv"
       />
     </div>
   );
 };
-

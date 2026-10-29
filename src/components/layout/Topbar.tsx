@@ -58,12 +58,12 @@ export const Topbar: React.FC = () => {
         </button>
 
         {/* Branch Context Switcher */}
-        <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200/90 hover:border-slate-300 px-2.5 py-1.5 rounded-xl transition cursor-pointer shadow-2xs">
+        <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200/90 hover:border-slate-300 px-2 sm:px-2.5 py-1.5 rounded-xl transition cursor-pointer shadow-2xs">
           <Building className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
           <select
             value={branch}
             onChange={(e) => setBranch(e.target.value)}
-            className="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer max-w-[140px] sm:max-w-[240px] truncate"
+            className="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer max-w-[95px] xs:max-w-[130px] sm:max-w-[200px] md:max-w-[260px] truncate"
           >
             {BRANCHES.map((b) => (
               <option key={b.code} value={b.code}>

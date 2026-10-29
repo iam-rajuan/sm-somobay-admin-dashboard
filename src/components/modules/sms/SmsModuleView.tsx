@@ -1,131 +1,160 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useErp } from '@/context/ErpContext';
-import { SmsLogItem } from '@/types';
-import { DataGrid, Column } from '@/components/ui/DataGrid';
-import { Badge } from '@/components/ui/Badge';
+import { SOMITY_LIST, ORGANIZATION_PROFILE } from '@/data/constants';
 import { Button } from '@/components/ui/Button';
-import { Send, MessageSquare, CheckCircle2, ShieldCheck } from 'lucide-react';
-import { SOMITY_LIST } from '@/data/constants';
+import { Send, MessageSquare, CheckCircle2 } from 'lucide-react';
 
-export const SmsModuleView: React.FC = () => {
+interface SmsModuleViewProps {
+  route?: string;
+}
+
+export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
+  route = '/sms/send_bulk_sms',
+}) => {
   const { language, smsLogs, sendSms, showToast } = useErp();
+  const [activeRoute, setActiveRoute] = useState(route);
 
-  const [recipient, setRecipient] = useState('01711-223344');
-  const [template, setTemplate] = useState('INSTALLMENT');
-  const [customMsg, setCustomMsg] = useState(
-    'জনাব মোঃ আব্দুল করিম, এস, এম সমবায় সমিতিতে আপনার কিস্তি বাবদ ২৫০০ টাকা জমা হয়েছে। বর্তমান বকেয়া: ৫৭,৫০০ টাকা। ধন্যবাদ। - এস, এম সমিতি'
+  useEffect(() => {
+    setActiveRoute(route);
+  }, [route]);
+
+  const smsTabs = [
+    { label: 'Send Bulk SMS', bn: 'বাল্ক এসএমএস পাঠান', route: '/sms/send_bulk_sms' },
+    { label: 'Send Single SMS', bn: 'সিঙ্গেল এসএমএস পাঠান', route: '/sms/send_single_sms' },
+    { label: 'Send to Customers', bn: 'গ্রাহকদের এসএমএস পাঠান', route: '/sms/send_sms_customers' },
+    { label: 'SMS Report', bn: 'এসএমএস রিপোর্ট', route: '/sms/sms_report' },
+  ];
+
+  const [targetSomity, setTargetSomity] = useState('ALL');
+  const [recipient, setRecipient] = useState('01711223344');
+  const [smsBody, setSmsBody] = useState(
+    'সমিতি হিসাব: আপনার সঞ্চয় ও কিস্তির লেনদেন সফল হয়েছে। ধন্যবাদ।'
   );
 
-  const handleTemplateChange = (tmpl: string) => {
-    setTemplate(tmpl);
-    if (tmpl === 'INSTALLMENT') {
-      setCustomMsg('জনাব সদস্য, এস, এম সমবায় সমিতিতে আপনার কিস্তি বাবদ টাকা জমা হয়েছে। ধন্যবাদ। - এস, এম সমিতি');
-    } else if (tmpl === 'DUE') {
-      setCustomMsg('সম্মানিত সদস্য, এস, এম সমবায় সমিতিতে আপনার চলতি সপ্তাহের কিস্তি অপরিশোধিত রয়েছে। দ্রুত পরিশোধের অনুরোধ করা হচ্ছে।');
-    } else if (tmpl === 'WELCOME') {
-      setCustomMsg('এস, এম ক্ষুদ্র সঞ্চয় ও ঋণদান সমবায় সমিতি লিঃ-এ আপনাকে স্বাগতম! আপনার সঞ্চয়ী হিসাব চালু হয়েছে।');
-    }
-  };
+  const isReportOnly = activeRoute === '/sms/sms_report';
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!recipient || !customMsg) return;
-    sendSms(recipient, customMsg, 'SINGLE');
+    if (!smsBody.trim()) {
+      showToast('এসএমএস বার্তা আবশ্যক', 'warning');
+      return;
+    }
+
+    sendSms(recipient, smsBody, targetSomity === 'ALL' ? 'BULK' : 'SINGLE');
+    showToast('SMS dispatched via gateway!', 'success');
   };
 
-  const columns: Column<SmsLogItem>[] = [
-    { key: 'id', header: 'এসএমএস আইডি', render: (s) => <span className="font-mono font-bold text-slate-800 text-xs">{s.id}</span> },
-    { key: 'recipient', header: 'প্রাপকের মোবাইল', render: (s) => <span className="font-mono font-semibold text-slate-900 text-xs">{s.recipient}</span> },
-    { key: 'message', header: 'মেসেজ টেক্সট', render: (s) => <span className="text-slate-700 text-xs truncate max-w-sm block">{s.message}</span> },
-    { key: 'date', header: 'সময় ও তারিখ', render: (s) => <span className="text-slate-500 font-mono text-[11px]">{s.date}</span> },
-    { key: 'status', header: 'ডেলিভারি স্থিতি', render: (s) => (
-      <Badge variant={s.status === 'DELIVERED' ? 'success' : 'neutral'}>
-        {s.status}
-      </Badge>
-    )},
-  ];
-
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
-        <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
-          <MessageSquare className="w-4 h-4" />
-          <span>মোবাইল মেসেজিং সার্ভিস</span>
+    <div className="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-5 space-y-4 text-xs">
+      {/* Header matching prototype line 2499 */}
+      <div className="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
+        <div>
+          <h3 className="text-sm sm:text-base font-bold text-slate-900">
+            {language === 'bn' ? 'মোবাইল এসএমএস সম্প্রচার ও গেটওয়ে লগ' : 'Mobile SMS Dispatch & Gateway Log'} ({activeRoute})
+          </h3>
+          <p className="text-xs text-slate-500 mt-0.5">
+            {ORGANIZATION_PROFILE.nameBn} • টেলিকম বাল্ক এসএমএস সার্ভিস
+          </p>
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-          {language === 'bn' ? 'এসএমএস নোটিফিকেশন সেন্টার (SMS Module)' : 'SMS Notification Center'}
-        </h2>
-        <p className="text-xs text-slate-500 mt-0.5">
-          কিস্তি জমা, বকেয়া তাগাদা ও সঞ্চয় স্থিতি সংক্রান্ত স্বয়ংক্রিয় এসএমএস প্রেরণ।
-        </p>
+
+        {/* Route Selector Tabs matching prototype 10. Mobile SMS */}
+        <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar">
+          {smsTabs.map((st) => (
+            <button
+              key={st.route}
+              onClick={() => setActiveRoute(st.route)}
+              className={`px-3 py-1.5 rounded-xl font-semibold whitespace-nowrap transition ${
+                activeRoute === st.route
+                  ? 'bg-emerald-700 text-white shadow-xs'
+                  : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+              }`}
+            >
+              {language === 'bn' ? st.bn : st.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* SMS Composer */}
-      <form onSubmit={handleSend} className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4">
-        <h3 className="font-bold text-slate-900 text-sm border-b pb-2 flex items-center gap-2">
-          <Send className="w-4 h-4 text-emerald-600" />
-          <span>একক / বাল্ক এসএমএস পাঠান</span>
-        </h3>
+      {!isReportOnly && (
+        <form onSubmit={handleSend} className="space-y-3 max-w-xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block font-semibold mb-1 text-slate-700">Target Somity/Group</label>
+              <select
+                value={targetSomity}
+                onChange={(e) => setTargetSomity(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white text-xs"
+              >
+                <option value="ALL">All Somities (89 Active Members)</option>
+                {SOMITY_LIST.map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-semibold mb-1 text-slate-700">Recipient Mobile</label>
+              <input
+                id="smsRecipient"
+                type="text"
+                value={recipient}
+                onChange={(e) => setRecipient(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
+              />
+            </div>
+          </div>
+
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">প্রাপক মোবাইল নম্বর</label>
-            <input
-              type="text"
-              value={recipient}
-              onChange={(e) => setRecipient(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono"
+            <div className="flex justify-between items-center mb-1">
+              <label className="font-semibold text-slate-700">SMS Message Body *</label>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {smsBody.length} chars | {Math.ceil(smsBody.length / 70) || 1} SMS
+              </span>
+            </div>
+            <textarea
+              id="smsBody"
+              rows={3}
+              value={smsBody}
+              onChange={(e) => setSmsBody(e.target.value)}
               required
+              className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">এসএমএস টেমপ্লেট</label>
-            <select
-              value={template}
-              onChange={(e) => handleTemplateChange(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 p-2 text-xs bg-white"
+          <button
+            type="submit"
+            className="px-4 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs shadow-xs transition"
+          >
+            📤 Send SMS Now
+          </button>
+        </form>
+      )}
+
+      {/* Delivered SMS Log matching prototype lines 2518-2524 */}
+      <div className="pt-4 border-t border-slate-100">
+        <h4 className="font-bold mb-3 text-slate-900 text-xs">
+          {language === 'bn' ? 'ডেলিভার্ড এসএমএস লগ (Delivered SMS Log)' : 'Delivered SMS Log'}
+        </h4>
+        <ul className="space-y-2">
+          {smsLogs.map((s) => (
+            <li
+              key={s.id}
+              className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between flex-wrap gap-2 text-xs"
             >
-              <option value="INSTALLMENT">কিস্তি প্রাপ্তি স্বীকার মেসেজ</option>
-              <option value="DUE">বকেয়া কিস্তি তাগাদা মেসেজ</option>
-              <option value="WELCOME">নতুন সদস্য স্বাগতম মেসেজ</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">মেসেজ কন্টেন্ট (বার্তা)</label>
-          <textarea
-            rows={3}
-            value={customMsg}
-            onChange={(e) => setCustomMsg(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 p-2.5 text-xs text-slate-800"
-            required
-          />
-          <div className="text-[10px] text-slate-400 mt-1 flex justify-between">
-            <span>বাংলা অক্ষর গণনা: {customMsg.length} টি বর্ণ</span>
-            <span>১টি এসএমএস অংশ</span>
-          </div>
-        </div>
-
-        <div className="flex justify-end">
-          <Button type="submit" className="bg-emerald-700 hover:bg-emerald-800 gap-2">
-            <Send className="w-4 h-4" />
-            <span>এসএমএস প্রেরণ করুন (Send SMS)</span>
-          </Button>
-        </div>
-      </form>
-
-      {/* Logs Table */}
-      <DataGrid
-        title="প্রেরিত এসএমএস ডেলিভারি লগ (SMS Delivery Logs)"
-        data={smsLogs}
-        columns={columns}
-        searchPlaceholder="মোবাইল বা বার্তা দিয়ে খুঁজুন..."
-      />
+              <div>
+                <strong className="text-slate-900 font-mono">{s.recipient}:</strong>{' '}
+                <span className="text-slate-700">{s.message}</span>
+                <span className="text-[10px] text-slate-400 ml-2 font-mono">({s.date})</span>
+              </div>
+              <span className="text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full text-[10px]">
+                {s.status}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 };
-

@@ -1,123 +1,253 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useErp } from '@/context/ErpContext';
 import { FixedAsset } from '@/types';
 import { DataGrid, Column } from '@/components/ui/DataGrid';
 import { Button } from '@/components/ui/Button';
 import { formatBDT } from '@/lib/utils';
-import { Building, PlusCircle } from 'lucide-react';
+import { Building, PlusCircle, Printer, ShieldCheck, ArrowDownRight, TrendingUp } from 'lucide-react';
+import { ORGANIZATION_PROFILE } from '@/data/constants';
 
-export const FixedAssetsView: React.FC = () => {
-  const { language, assets, addAsset, openModal, closeModal } = useErp();
+interface FixedAssetsViewProps {
+  route?: string;
+}
 
-  const handleAddAssetModal = () => {
+export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
+  route = '/fixed_assets/fixed_asset_list',
+}) => {
+  const { language, assets, addAsset, openModal, closeModal, showToast } = useErp();
+
+  // Dynamic Modal based on operation type
+  const handleOpenAssetModal = (type: 'add' | 'purchase' | 'sale' | 'damage' | 'profit' = 'add') => {
+    let title = 'নতুন স্থায়ী সম্পদ তালিকাভুক্তি (Add Fixed Asset)';
+    if (type === 'purchase') title = 'স্থায়ী সম্পদ ক্রয় এন্ট্রি (Add Asset Purchase)';
+    if (type === 'sale') title = 'স্থায়ী সম্পদ বিক্রয় / নিষ্পত্তি (Add Asset Sale)';
+    if (type === 'damage') title = 'সম্পদ অবচয় ও ক্ষতিসাধন (Add Asset Damage/Depreciation)';
+    if (type === 'profit') title = 'সম্পদের মূল্যবৃদ্ধি বা লাভ (Add Asset Profit/Appreciation)';
+
     openModal(
-      'নতুন স্থায়ী সম্পদ যোগ (Add Fixed Asset)',
-      <div className="space-y-4 text-xs">
+      title,
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const name = (document.getElementById('assetName') as HTMLInputElement)?.value || '';
+          const val = Number((document.getElementById('assetPurchase') as HTMLInputElement)?.value || 0);
+          const desc = (document.getElementById('assetDesc') as HTMLTextAreaElement)?.value || '';
+
+          if (!name) {
+            showToast('সম্পদের নাম আবশ্যক', 'warning');
+            return;
+          }
+
+          if (type === 'add' || type === 'purchase') {
+            addAsset({
+              name,
+              purchase: val,
+              sale: 0,
+              damage: 0,
+              balance: val,
+              description: desc || 'অফিস ফার্নিচার ও প্রযুক্তি সামগ্রী',
+            });
+            showToast(`সম্পদ "${name}" সফলভাবে রেজিস্টারে অন্তর্ভুক্ত হয়েছে!`, 'success');
+          } else if (type === 'damage') {
+            const assetToDamage = assets.find((a) => a.name === name) || assets[0];
+            assetToDamage.damage += val;
+            assetToDamage.balance = Math.max(0, assetToDamage.balance - val);
+            showToast(`সম্পদ "${name}"-এর অবচয় ৳${val} সমন্বয় করা হয়েছে।`, 'info');
+          } else if (type === 'sale') {
+            const assetToSale = assets.find((a) => a.name === name) || assets[0];
+            assetToSale.sale += val;
+            assetToSale.balance = Math.max(0, assetToSale.balance - val);
+            showToast(`সম্পদ "${name}" বিক্রয় বাবদ ৳${val} আদায় হয়েছে।`, 'success');
+          }
+
+          closeModal();
+        }}
+        className="space-y-4 text-xs"
+      >
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">সম্পদের নাম ও মডেল</label>
+          <label className="block text-xs font-semibold text-slate-700 mb-1">
+            স্থায়ী সম্পদের নাম ও মডেল *
+          </label>
           <input
             type="text"
             id="assetName"
-            placeholder="যেমন: ডেল ডেস্কটপ কম্পিউটার"
+            required
+            placeholder="যেমন: ডেল ডেস্কটপ কম্পিউটার বা বাজাজ ডিসকভার মোটর সাইকেল"
             className="w-full rounded-lg border border-slate-300 p-2 text-xs"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">ক্রয়মূল্য (৳)</label>
+          <label className="block text-xs font-semibold text-slate-700 mb-1">
+            {type === 'damage' ? 'অবচয় বা ক্ষতির পরিমাণ (৳) *' : type === 'sale' ? 'বিক্রয়মূল্য (৳) *' : 'ক্রয়মূল্য / বাজারমূল্য (৳) *'}
+          </label>
           <input
             type="number"
             id="assetPurchase"
-            defaultValue={45000}
-            className="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono"
+            defaultValue={type === 'damage' ? 2000 : 35000}
+            min="100"
+            required
+            className="w-full rounded-lg border border-slate-300 p-2 text-sm font-mono font-bold"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">বিবরণ / স্পেসিফিকেশন</label>
+          <label className="block text-xs font-semibold text-slate-700 mb-1">বিবরণ / স্পেসিফিকেশন ও অবস্থান</label>
           <textarea
             id="assetDesc"
             rows={2}
-            placeholder="বিবরণ লিখুন..."
+            placeholder="মডেল নম্বর, সিরিয়াল ও অফিস রুমের অবস্থান..."
             className="w-full rounded-lg border border-slate-300 p-2 text-xs"
           />
         </div>
 
-        <div className="flex justify-end gap-2 pt-2">
-          <Button variant="outline" size="sm" onClick={closeModal}>বাতিল</Button>
-          <Button
-            size="sm"
-            className="bg-emerald-700 hover:bg-emerald-800"
-            onClick={() => {
-              const nameEl = document.getElementById('assetName') as HTMLInputElement;
-              const purEl = document.getElementById('assetPurchase') as HTMLInputElement;
-              const descEl = document.getElementById('assetDesc') as HTMLTextAreaElement;
-
-              if (nameEl?.value) {
-                addAsset({
-                  name: nameEl.value,
-                  purchase: Number(purEl?.value) || 0,
-                  description: descEl?.value || '',
-                });
-                closeModal();
-              }
-            }}
-          >
-            সম্পদ সংরক্ষণ করুন
+        <div className="flex justify-end gap-2 pt-2 border-t">
+          <Button variant="outline" size="sm" type="button" onClick={closeModal}>বাতিল</Button>
+          <Button type="submit" size="sm" className="bg-emerald-700 hover:bg-emerald-800">
+            সংরক্ষণ ও অনুমোদন
           </Button>
         </div>
-      </div>
+      </form>
     );
   };
 
+  const totalPurchase = assets.reduce((s, a) => s + a.purchase, 0);
+  const totalSale = assets.reduce((s, a) => s + a.sale, 0);
+  const totalDamage = assets.reduce((s, a) => s + a.damage, 0);
+  const totalValuation = assets.reduce((s, a) => s + a.balance, 0);
+
   const columns: Column<FixedAsset>[] = [
-    { key: 'id', header: 'সম্পদ আইডি', render: (a) => <span className="font-mono font-bold text-slate-900 text-xs">{a.id}</span> },
-    { key: 'name', header: 'সম্পদের নাম ও স্পেসিফিকেশন', render: (a) => (
-      <div>
-        <div className="font-bold text-slate-900 text-xs">{a.name}</div>
-        <div className="text-[11px] text-slate-500">{a.description}</div>
-      </div>
-    )},
-    { key: 'purchase', header: 'ক্রয়মূল্য', render: (a) => <span className="font-mono text-slate-800 text-xs">{formatBDT(a.purchase)}</span> },
-    { key: 'damage', header: 'অবচয় / ক্ষতি', render: (a) => <span className="font-mono text-rose-700 text-xs">{formatBDT(a.damage)}</span> },
-    { key: 'balance', header: 'বর্তমান বইমূল্য (Book Value)', render: (a) => <span className="font-mono font-bold text-emerald-700 text-xs">{formatBDT(a.balance)}</span> },
+    {
+      key: 'id',
+      header: 'সম্পদ কোড',
+      render: (a) => <span className="font-mono font-bold text-slate-800 text-xs">{a.id}</span>,
+    },
+    {
+      key: 'name',
+      header: 'সম্পদের নাম ও বিবরণ',
+      render: (a) => (
+        <div>
+          <div className="font-bold text-slate-900 text-xs">{a.name}</div>
+          <div className="text-slate-500 text-[11px] truncate max-w-xs">{a.description}</div>
+        </div>
+      ),
+    },
+    {
+      key: 'purchase',
+      header: 'মোট ক্রয়মূল্য',
+      render: (a) => <span className="font-mono font-semibold text-slate-800 text-xs">{formatBDT(a.purchase)}</span>,
+    },
+    {
+      key: 'sale',
+      header: 'বিক্রয় / আদায়',
+      render: (a) => <span className="font-mono text-emerald-700 text-xs">{formatBDT(a.sale)}</span>,
+    },
+    {
+      key: 'damage',
+      header: 'অবচয় / ক্ষয়ক্ষতি',
+      render: (a) => <span className="font-mono text-rose-600 text-xs">{formatBDT(a.damage)}</span>,
+    },
+    {
+      key: 'balance',
+      header: 'বর্তমান বাজারমূল্য (Valuation)',
+      render: (a) => (
+        <span className="font-mono font-black text-emerald-800 text-xs">
+          {formatBDT(a.balance)}
+        </span>
+      ),
+    },
   ];
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
         <div>
           <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
             <Building className="w-4 h-4" />
-            <span>স্থায়ী সম্পদ ও আসবাবপত্র রেজিস্টার</span>
+            <span>{ORGANIZATION_PROFILE.nameBn}</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
-            {language === 'bn' ? 'স্থায়ী সম্পদ তালিকা (Fixed Assets Registry)' : 'Fixed Assets Register'}
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+            স্থায়ী সম্পদ ও অফিস সরঞ্জামাদি রেজিস্টার (Fixed Assets)
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            সমিতির অফিস যন্ত্রপাতি, ভল্ট, কম্পিউটার ও আসবাবপত্রের তালিকা ও অবচয় খতিয়ান।
+            সমিতির অফিস ফার্নিচার, মোটরসাইকেল, কম্পিউটার ও স্থায়ী সম্পত্তির তালিকা এবং অবচয় হিসাব।
           </p>
         </div>
 
-        <Button
-          size="sm"
-          onClick={handleAddAssetModal}
-          className="gap-1.5 bg-emerald-700 hover:bg-emerald-800"
-        >
-          <PlusCircle className="w-3.5 h-3.5" />
-          <span>নতুন সম্পদ যোগ</span>
-        </Button>
+        <div className="flex items-center gap-2 flex-wrap">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => window.print()}
+            className="gap-1.5"
+          >
+            <Printer className="w-3.5 h-3.5" />
+            <span>প্রিন্ট রেজিস্টার</span>
+          </Button>
+
+          <Button
+            size="sm"
+            onClick={() => handleOpenAssetModal('add')}
+            className="gap-1.5 bg-emerald-700 hover:bg-emerald-800"
+          >
+            <PlusCircle className="w-3.5 h-3.5" />
+            <span>+ নতুন সম্পদ যোগ</span>
+          </Button>
+        </div>
       </div>
 
+      {/* Valuation Metrics Bar */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs">
+        <div className="p-3 bg-slate-50 rounded-xl border">
+          <div className="text-xs text-slate-500">মোট ক্রয়মূল্য (BDT)</div>
+          <div className="text-lg font-black text-slate-900 mt-0.5">{formatBDT(totalPurchase)}</div>
+        </div>
+        <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+          <div className="text-xs text-emerald-700">বিক্রয় আদায় (BDT)</div>
+          <div className="text-lg font-black text-emerald-800 mt-0.5">{formatBDT(totalSale)}</div>
+        </div>
+        <div className="p-3 bg-rose-50 rounded-xl border border-rose-100">
+          <div className="text-xs text-rose-700">অবচয় ও ক্ষতি (BDT)</div>
+          <div className="text-lg font-black text-rose-800 mt-0.5">{formatBDT(totalDamage)}</div>
+        </div>
+        <div className="p-3 bg-teal-50 rounded-xl border border-teal-100">
+          <div className="text-xs text-teal-800 font-bold">নিট সম্পদ মূল্যায়ন</div>
+          <div className="text-lg font-black text-teal-900 mt-0.5">{formatBDT(totalValuation)}</div>
+        </div>
+      </div>
+
+      {/* Action Shortcut Pills */}
+      <div className="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-2 overflow-x-auto text-xs font-semibold custom-scrollbar">
+        <button
+          onClick={() => handleOpenAssetModal('purchase')}
+          className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 whitespace-nowrap transition"
+        >
+          + সম্পদ ক্রয় এন্ট্রি
+        </button>
+        <button
+          onClick={() => handleOpenAssetModal('sale')}
+          className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 whitespace-nowrap transition"
+        >
+          + সম্পদ বিক্রয় এন্ট্রি
+        </button>
+        <button
+          onClick={() => handleOpenAssetModal('damage')}
+          className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 whitespace-nowrap transition"
+        >
+          + অবচয় ও ক্ষয়ক্ষতি
+        </button>
+      </div>
+
+      {/* Data Grid */}
       <DataGrid
-        title="স্থায়ী সম্পদ খতিয়ান তালিকা"
         data={assets}
         columns={columns}
-        searchPlaceholder="সম্পদের নাম দিয়ে খুঁজুন..."
+        searchPlaceholder="স্থায়ী সম্পদের নাম বা বিবরণ দিয়ে খুঁজুন..."
+        exportFilename="fixed_assets_register"
       />
     </div>
   );
 };
-
