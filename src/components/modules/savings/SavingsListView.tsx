@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useErp } from '@/context/ErpContext';
 import { Member } from '@/types';
-import { SOMITY_LIST } from '@/data/constants';
+import { SOMITY_LIST, ORGANIZATION_PROFILE } from '@/data/constants';
 import { DataGrid, Column } from '@/components/ui/DataGrid';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -16,6 +16,7 @@ import {
   Lock,
   Unlock,
   ShieldCheck,
+  CreditCard,
 } from 'lucide-react';
 
 interface SavingsListViewProps {
@@ -23,7 +24,7 @@ interface SavingsListViewProps {
 }
 
 export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 'GENERAL' }) => {
-  const { language, members, collectSavings, withdrawSavings, openModal, closeModal } = useErp();
+  const { language, members, updateMember, collectSavings, withdrawSavings, openModal, closeModal, showToast, navigateTo } = useErp();
   const [selectedSomity, setSelectedSomity] = useState<string>('ALL');
 
   const isSpecial = savingsType === 'SPECIAL';
@@ -33,19 +34,25 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
       ? members
       : members.filter((m) => m.somity === selectedSomity);
 
+  // Aggregate totals
+  const totalTarget = filtered.reduce((acc, m) => acc + (isSpecial ? m.specialTarget : m.generalTarget), 0);
+  const totalDeposit = filtered.reduce((acc, m) => acc + (isSpecial ? m.specialDeposit : m.generalDeposit), 0);
+  const totalWithdraw = filtered.reduce((acc, m) => acc + (isSpecial ? m.specialWithdraw : m.generalWithdraw), 0);
+  const totalBalance = filtered.reduce((acc, m) => acc + (isSpecial ? m.specialBalance : m.generalBalance), 0);
+
   const handleDepositModal = (m: Member) => {
-    let depositAmt = m.generalTarget || 200;
+    let depositAmt = isSpecial ? m.specialTarget : m.generalTarget;
 
     openModal(
       `${isSpecial ? 'বিশেষ' : 'সাধারণ'} সঞ্চয় জমা গ্রহণ — ${m.name}`,
-      <div className="space-y-4">
-        <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
+      <div className="space-y-4 text-xs">
+        <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
           <div className="font-bold text-slate-800">{m.name} ({m.accountNo})</div>
-          <div className="text-slate-500">বর্তমান স্থিতি: {formatBDT(isSpecial ? m.specialBalance : m.generalBalance)}</div>
+          <div className="text-slate-500 mt-0.5">বর্তমান স্থিতি: {formatBDT(isSpecial ? m.specialBalance : m.generalBalance)}</div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">জমার পরিমাণ (টাকা)</label>
+          <label className="block font-semibold text-slate-700 mb-1">জমার পরিমাণ (টাকা)</label>
           <input
             type="number"
             defaultValue={depositAmt}
@@ -54,7 +61,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
           />
         </div>
 
-        <div className="flex justify-end gap-2">
+        <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
           <Button variant="outline" size="sm" onClick={closeModal}>বাতিল</Button>
           <Button
             size="sm"
@@ -76,19 +83,21 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
   };
 
   const handleWithdrawModal = (m: Member) => {
+    const curBal = isSpecial ? m.specialBalance : m.generalBalance;
+
     openModal(
       `${isSpecial ? 'বিশেষ' : 'সাধারণ'} সঞ্চয় উত্তোলন — ${m.name}`,
-      <div className="space-y-4">
-        <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
+      <div className="space-y-4 text-xs">
+        <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
           <div className="font-bold text-slate-800">{m.name} ({m.accountNo})</div>
-          <div className="text-slate-500">সর্বোচ্চ উত্তোলনযোগ্য স্থিতি: {formatBDT(isSpecial ? m.specialBalance : m.generalBalance)}</div>
+          <div className="text-slate-500 mt-0.5">সর্বোচ্চ উত্তোলনযোগ্য স্থিতি: {formatBDT(curBal)}</div>
           {!isSpecial && m.generalLocked && (
-            <div className="text-amber-600 font-semibold mt-1">⚠️ এই হিসাবটি ঋণ জামানতের জন্য লকড রয়েছে।</div>
+            <div className="text-rose-600 font-semibold mt-1">⚠️ এই হিসাবটি ঋণ জামানতের জন্য লকড রয়েছে (Withdraw Off)।</div>
           )}
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">উত্তোলনের পরিমাণ (টাকা)</label>
+          <label className="block font-semibold text-slate-700 mb-1">উত্তোলনের পরিমাণ (টাকা)</label>
           <input
             type="number"
             defaultValue={500}
@@ -97,7 +106,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
           />
         </div>
 
-        <div className="flex justify-end gap-2">
+        <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
           <Button variant="outline" size="sm" onClick={closeModal}>বাতিল</Button>
           <Button
             size="sm"
@@ -125,21 +134,87 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
       render: (m) => <span className="font-mono font-bold text-emerald-800 text-xs">{m.accountNo}</span>,
     },
     {
+      key: 'actions' as any,
+      header: 'অ্যাকশন',
+      render: (m) => (
+        <div className="flex items-center gap-1">
+          <button
+            onClick={() => handleDepositModal(m)}
+            className="px-2 py-1 rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold text-xs transition"
+          >
+            Deposit
+          </button>
+          <button
+            onClick={() => handleWithdrawModal(m)}
+            className="px-2 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold text-xs transition"
+          >
+            Withdraw
+          </button>
+        </div>
+      ),
+    },
+    {
+      key: 'withdrawLock' as any,
+      header: 'Withdraw (On/Off)',
+      render: (m) => (
+        <button
+          onClick={() => {
+            const newLocked = !m.generalLocked;
+            updateMember(m.accountNo, { generalLocked: newLocked });
+            showToast(
+              `A/C ${m.accountNo} সঞ্চয় উত্তোলন ${newLocked ? 'লকড (Off)' : 'অনুমোদিত (On)'}`
+            );
+          }}
+          className={`px-2.5 py-1 rounded font-bold text-xs flex items-center gap-1 transition ${
+            m.generalLocked
+              ? 'bg-rose-100 text-rose-700 hover:bg-rose-200'
+              : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
+          }`}
+        >
+          {m.generalLocked ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
+          <span>{m.generalLocked ? 'Withdraw Off' : 'Withdraw On'}</span>
+        </button>
+      ),
+    },
+    {
       key: 'name',
       header: 'সদস্যের নাম',
       render: (m) => (
         <div>
           <div className="font-bold text-slate-900 text-xs">{m.name}</div>
-          <div className="text-[11px] text-slate-500">{m.somity}</div>
+          <div className="text-[10px] text-slate-400 font-mono">{m.mobile}</div>
         </div>
       ),
     },
     {
+      key: 'somity',
+      header: 'সমিতি / কেন্দ্র',
+      render: (m) => <span className="font-medium text-slate-700 text-xs">{m.somity}</span>,
+    },
+    {
       key: 'target' as any,
-      header: 'কিস্তি লক্ষ্যমাত্রা',
+      header: 'নিয়মিত লক্ষ্যমাত্রা',
       render: (m) => (
         <span className="font-mono font-medium text-slate-700 text-xs">
-          {formatBDT(isSpecial ? m.specialTarget : m.generalTarget)} ({m.type})
+          {formatBDT(isSpecial ? m.specialTarget : m.generalTarget)}
+        </span>
+      ),
+    },
+    {
+      key: 'deposit' as any,
+      header: 'মোট জমা',
+      render: (m) => (
+        <span className="font-mono text-emerald-700 text-xs">
+          {formatBDT(isSpecial ? m.specialDeposit : m.generalDeposit)}
+        </span>
+      ),
+    },
+    {
+      key: 'withdraw' as any,
+      header: 'মোট উত্তোলন',
+      render: (m) => (
+        <span className="font-mono text-rose-700 text-xs">
+          {formatBDT(isSpecial ? m.specialWithdraw : m.generalWithdraw)}
         </span>
       ),
     },
@@ -148,33 +223,32 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
       header: 'বর্তমান স্থিতি (Balance)',
       render: (m) => {
         const bal = isSpecial ? m.specialBalance : m.generalBalance;
-        return <span className="font-bold text-emerald-700 text-xs">{formatBDT(bal)}</span>;
+        return <span className="font-bold text-emerald-800 text-xs font-mono">{formatBDT(bal)}</span>;
       },
     },
     {
-      key: 'actions' as any,
-      header: 'দ্রুত লেনদেন',
+      key: 'status',
+      header: 'অবস্থা',
       render: (m) => (
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => handleDepositModal(m)}
-            className="px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold flex items-center gap-1"
-          >
-            <PlusCircle className="w-3.5 h-3.5" />
-            <span>জমা</span>
-          </button>
-
-          <button
-            onClick={() => handleWithdrawModal(m)}
-            className="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold flex items-center gap-1"
-          >
-            <MinusCircle className="w-3.5 h-3.5" />
-            <span>উত্তোলন</span>
-          </button>
-        </div>
+        <Badge variant={m.status === 'Active' ? 'success' : 'neutral'}>
+          {m.status}
+        </Badge>
       ),
     },
   ];
+
+  const savingsFooter = (
+    <tr className="bg-slate-100 border-t-2 border-slate-300 font-bold text-slate-900 text-xs">
+      <td colSpan={5} className="px-4 py-3 text-right uppercase tracking-wider text-slate-600">
+        মোট সঞ্চয় স্থিতি যোগফল (Savings Aggregate Totals):
+      </td>
+      <td className="px-4 py-3">{formatBDT(totalTarget)}</td>
+      <td className="px-4 py-3 text-emerald-700">{formatBDT(totalDeposit)}</td>
+      <td className="px-4 py-3 text-rose-700">{formatBDT(totalWithdraw)}</td>
+      <td className="px-4 py-3 text-emerald-800 font-extrabold">{formatBDT(totalBalance)}</td>
+      <td></td>
+    </tr>
+  );
 
   return (
     <div className="space-y-6">
@@ -185,27 +259,40 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
             <span>{isSpecial ? 'বিশেষ সঞ্চয় হিসাব' : 'সাধারণ সঞ্চয় হিসাব'}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
-            {isSpecial ? 'বিশেষ সঞ্চয় তালিকা (Special Savings List)' : 'সাধারণ সঞ্চয় তালিকা (General Savings List)'}
+            {isSpecial
+              ? 'বিশেষ সঞ্চয় হিসাব তালিকা (/accounts/special_savings_list)'
+              : 'সাধারণ সঞ্চয় হিসাব তালিকা (/accounts/general_savings_list)'}
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            সদস্যদের নিয়মিত দৈনিক ও সাপ্তাহিক সঞ্চয় আমানত হিসাব তালিকা।
+            মোট হিসাব: {filtered.length} টি • সর্বমোট জমা স্থিতি: {formatBDT(totalBalance)}
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
-          <Filter className="w-3.5 h-3.5 text-slate-500" />
-          <select
-            value={selectedSomity}
-            onChange={(e) => setSelectedSomity(e.target.value)}
-            className="bg-transparent text-xs font-medium text-slate-700 focus:outline-none cursor-pointer"
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+            <Filter className="w-3.5 h-3.5 text-slate-500" />
+            <select
+              value={selectedSomity}
+              onChange={(e) => setSelectedSomity(e.target.value)}
+              className="bg-transparent text-xs font-medium text-slate-700 focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">সকল কেন্দ্র (All Centers)</option>
+              {SOMITY_LIST.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <Button
+            size="sm"
+            onClick={() => navigateTo('/credits/common_collection')}
+            className="gap-1.5 bg-emerald-700 hover:bg-emerald-800 shadow-xs"
           >
-            <option value="ALL">সকল কেন্দ্র (All Centers)</option>
-            {SOMITY_LIST.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
+            <PlusCircle className="w-3.5 h-3.5" />
+            <span>+ Post Deposit</span>
+          </Button>
         </div>
       </div>
 
@@ -213,9 +300,9 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
         title={`${isSpecial ? 'বিশেষ' : 'সাধারণ'} সঞ্চয় অ্যাকাউন্ট ডাটাগ্রিড (${filtered.length} টি)`}
         data={filtered}
         columns={columns}
+        footer={savingsFooter}
         searchPlaceholder="হিসাব নং বা নাম দিয়ে খুঁজুন..."
       />
     </div>
   );
 };
-

@@ -7,16 +7,16 @@ import { SOMITY_LIST, ORGANIZATION_PROFILE } from '@/data/constants';
 import { DataGrid, Column } from '@/components/ui/DataGrid';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { formatBDT, formatDate } from '@/lib/utils';
+import { formatBDT } from '@/lib/utils';
 import {
   TrendingUp,
   PlusCircle,
   CalendarCheck,
-  CheckCircle2,
   Filter,
   FileText,
   Printer,
   ShieldCheck,
+  ArrowRight,
 } from 'lucide-react';
 
 interface LoanListViewProps {
@@ -24,7 +24,7 @@ interface LoanListViewProps {
 }
 
 export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
-  const { language, loans, navigateTo, openModal } = useErp();
+  const { language, loans, members, setGatekeeperAccount, navigateTo, openModal } = useErp();
   const [selectedSomity, setSelectedSomity] = useState<string>('ALL');
 
   const filteredLoans =
@@ -32,9 +32,22 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
       ? loans
       : loans.filter((l) => l.somity === selectedSomity);
 
+  // Portfolio aggregates
+  const sumP = filteredLoans.reduce((acc, l) => acc + l.principal, 0);
+  const sumI = filteredLoans.reduce((acc, l) => acc + l.profit, 0);
+  const sumT = filteredLoans.reduce((acc, l) => acc + l.totalLoan, 0);
+  const sumPaid = filteredLoans.reduce((acc, l) => acc + l.totalPaid, 0);
+  const sumDue = filteredLoans.reduce((acc, l) => acc + l.due, 0);
+
   const handleOpenSchedule = (loan: LoanAccount) => {
+    const P = loan.principal;
+    const I = loan.profit;
+    const N = Math.max(1, loan.installmentCount);
+    const pPerInst = (P / N).toFixed(1);
+    const iPerInst = (I / N).toFixed(1);
+
     openModal(
-      `ঋণ পরিশোধ বিবরণী ও শিডিউল — ${loan.id}`,
+      `ঋণ পরিশোধ বিবরণী ও কিস্তি শিডিউল — ${loan.id}`,
       <div className="space-y-4 text-xs">
         <div className="bg-slate-900 text-white rounded-xl p-4">
           <div className="text-[10px] text-emerald-400 uppercase font-semibold">
@@ -44,13 +57,13 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
             {loan.customerName} (হিসাব নং: {loan.accountNo})
           </h3>
           <p className="text-[11px] text-slate-300">
-            কেন্দ্র: {loan.somity} • ঋণ স্কিম: {loan.scheme}
+            কেন্দ্র: {loan.somity} • ঋণ স্কিম: {loan.scheme} • খাত: {loan.category}
           </p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <div>
-            <span className="text-slate-500 block text-[10px]">আসল ঋণ:</span>
+            <span className="text-slate-500 block text-[10px]">আসল ঋণ (P):</span>
             <span className="font-bold text-slate-900 text-xs">{formatBDT(loan.principal)}</span>
           </div>
 
@@ -60,7 +73,7 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
           </div>
 
           <div>
-            <span className="text-slate-500 block text-[10px]">মোট ঋণ:</span>
+            <span className="text-slate-500 block text-[10px]">মোট ঋণ (P+I):</span>
             <span className="font-bold text-slate-900 text-xs">{formatBDT(loan.totalLoan)}</span>
           </div>
 
@@ -68,6 +81,13 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
             <span className="text-slate-500 block text-[10px]">অবশিষ্ট বকেয়া:</span>
             <span className="font-bold text-rose-700 text-xs">{formatBDT(loan.due)}</span>
           </div>
+        </div>
+
+        <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <div className="text-slate-700 font-semibold mb-1">স্বয়ংক্রিয় কিস্তি বিভাজন সূত্র:</div>
+          <p className="font-mono text-slate-600 text-[11px]">
+            প্রতি কিস্তি {formatBDT(loan.installmentAmount)} বিভক্ত হয়: <strong>৳{pPerInst} আসল</strong> + <strong>৳{iPerInst} লাভ</strong> হিসাবে। (মোট {loan.installmentCount}টি কিস্তি)।
+          </p>
         </div>
 
         <div className="bg-emerald-50 rounded-xl p-3 border border-emerald-200">
@@ -103,6 +123,11 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
     );
   };
 
+  const handleStartCollection = (loan: LoanAccount) => {
+    setGatekeeperAccount(loan.accountNo);
+    navigateTo('/credits/installment_collection');
+  };
+
   const columns: Column<LoanAccount>[] = [
     {
       key: 'id',
@@ -125,40 +150,66 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
       ),
     },
     {
-      key: 'principal',
-      header: 'আসল টাকা',
+      key: 'scheme',
+      header: 'স্কিম ও খাত',
       render: (l) => (
         <div>
-          <div className="font-bold text-slate-900 text-xs">{formatBDT(l.principal)}</div>
-          <div className="text-[10px] text-slate-500">মুনাফা: ৳{l.profit} ({l.profitPercent}%)</div>
+          <div className="font-semibold text-slate-800 text-xs">{l.scheme}</div>
+          <div className="text-[10px] text-slate-500">{l.category}</div>
         </div>
       ),
     },
     {
       key: 'installmentAmount',
-      header: 'কিস্তি ও মেয়াদ',
+      header: 'কিস্তি ও সংখ্যা',
       render: (l) => (
         <div>
           <div className="font-bold text-sky-700 text-xs">{formatBDT(l.installmentAmount)}</div>
-          <div className="text-[10px] text-slate-500">{l.scheme} ({l.installmentCount}টি)</div>
+          <div className="text-[10px] text-slate-500">(@ {l.installmentCount}টি)</div>
+        </div>
+      ),
+    },
+    {
+      key: 'principal',
+      header: 'আসল টাকা (P)',
+      render: (l) => <span className="font-bold text-slate-900 text-xs">{formatBDT(l.principal)}</span>,
+    },
+    {
+      key: 'profit',
+      header: 'মুনাফা (I)',
+      render: (l) => (
+        <span className="font-medium text-amber-700 text-xs">
+          {formatBDT(l.profit)} ({l.profitPercent}%)
+        </span>
+      ),
+    },
+    {
+      key: 'totalLoan',
+      header: 'মোট ঋণ (P+I)',
+      render: (l) => <span className="font-bold text-slate-900 text-xs">{formatBDT(l.totalLoan)}</span>,
+    },
+    {
+      key: 'totalPaid',
+      header: 'পরিশোধিত',
+      render: (l) => (
+        <div>
+          <div className="font-bold text-emerald-700 text-xs">{formatBDT(l.totalPaid)}</div>
+          <div className="text-[9px] text-slate-400">
+            আসল: ৳{l.paidPrincipal} | লাভ: ৳{l.paidProfit}
+          </div>
         </div>
       ),
     },
     {
       key: 'due',
       header: 'অবশিষ্ট বকেয়া (Due)',
-      render: (l) => (
-        <div>
-          <div className="font-bold text-rose-700 text-xs">{formatBDT(l.due)}</div>
-          <div className="text-[10px] text-emerald-600 font-medium">জমা: ৳{l.totalPaid}</div>
-        </div>
-      ),
+      render: (l) => <span className="font-bold text-rose-700 text-xs">{formatBDT(l.due)}</span>,
     },
     {
       key: 'status',
       header: 'অবস্থা',
       render: (l) => (
-        <Badge variant={l.status === 'Active' ? 'success' : l.status === 'Closed' ? 'neutral' : 'danger'}>
+        <Badge variant={l.status === 'Active' ? 'success' : l.status === 'Paid' ? 'neutral' : 'danger'}>
           {l.status}
         </Badge>
       ),
@@ -170,7 +221,7 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => handleOpenSchedule(l)}
-            className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1"
+            className="px-2 py-1 rounded bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-semibold flex items-center gap-1 transition"
             title="কিস্তির শিডিউল দেখুন"
           >
             <FileText className="w-3.5 h-3.5" />
@@ -179,8 +230,8 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
 
           {l.status === 'Active' && (
             <button
-              onClick={() => navigateTo('/credits/installment_collection')}
-              className="px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold flex items-center gap-1"
+              onClick={() => handleStartCollection(l)}
+              className="px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold flex items-center gap-1 transition"
               title="কিস্তি জমা গ্রহণ করুন"
             >
               <CalendarCheck className="w-3.5 h-3.5" />
@@ -192,6 +243,21 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
     },
   ];
 
+  // Table summary tfoot matching prototype
+  const tableFooter = (
+    <tr className="bg-slate-100 border-t-2 border-slate-300 font-bold text-slate-900 text-xs">
+      <td colSpan={4} className="px-4 py-3 text-right uppercase tracking-wider text-slate-600">
+        মোট পোর্টফোলিও যোগফল (Portfolio Aggregate Totals):
+      </td>
+      <td className="px-4 py-3">{formatBDT(sumP)}</td>
+      <td className="px-4 py-3 text-amber-700">{formatBDT(sumI)}</td>
+      <td className="px-4 py-3 text-slate-900">{formatBDT(sumT)}</td>
+      <td className="px-4 py-3 text-emerald-700">{formatBDT(sumPaid)}</td>
+      <td className="px-4 py-3 text-rose-700">{formatBDT(sumDue)}</td>
+      <td colSpan={2}></td>
+    </tr>
+  );
+
   return (
     <div className="space-y-6">
       {/* Title & Filter Bar */}
@@ -202,11 +268,11 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
             <span>{ORGANIZATION_PROFILE.nameBn}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
-            {language === 'bn' ? 'ঋণ হিসাব ও কিস্তি স্থিতি রেজিস্টার' : 'Loan Accounts Ledger'}
+            {language === 'bn' ? 'সক্রিয় ঋণ পোর্টফোলিও রেজিস্টার' : 'Active Loan Portfolio Register'}
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             মোট সক্রিয় ঋণ: {loans.filter((l) => l.status === 'Active').length} টি • মোট বকেয়া স্থিতি:{' '}
-            {formatBDT(loans.reduce((acc, curr) => acc + curr.due, 0))}
+            {formatBDT(sumDue)}
           </p>
         </div>
 
@@ -233,8 +299,36 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
             className="gap-1.5 bg-emerald-700 hover:bg-emerald-800 shadow-xs"
           >
             <PlusCircle className="w-3.5 h-3.5" />
-            <span>{language === 'bn' ? 'নতুন ঋণ বিতরণ' : 'Disburse Loan'}</span>
+            <span>{language === 'bn' ? 'নতুন ঋণ বিতরণ' : '+ Add New Loan Account'}</span>
           </Button>
+        </div>
+      </div>
+
+      {/* Aggregate KPI Cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+        <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+          <span className="text-slate-500 text-[11px] block">মোট আসল ঋণ (Principal)</span>
+          <span className="text-base font-extrabold text-slate-900 mt-0.5 block">{formatBDT(sumP)}</span>
+        </div>
+
+        <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+          <span className="text-slate-500 text-[11px] block">মোট অর্জিত মুনাফা (Profit)</span>
+          <span className="text-base font-extrabold text-amber-700 mt-0.5 block">{formatBDT(sumI)}</span>
+        </div>
+
+        <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+          <span className="text-slate-500 text-[11px] block">মোট ঋণ স্থিতি (Total Loan)</span>
+          <span className="text-base font-extrabold text-slate-900 mt-0.5 block">{formatBDT(sumT)}</span>
+        </div>
+
+        <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs">
+          <span className="text-slate-500 text-[11px] block">মোট আদায়কৃত (Recovered)</span>
+          <span className="text-base font-extrabold text-emerald-700 mt-0.5 block">{formatBDT(sumPaid)}</span>
+        </div>
+
+        <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs col-span-2 sm:col-span-1">
+          <span className="text-slate-500 text-[11px] block">মোট বকেয়া (Due Balance)</span>
+          <span className="text-base font-extrabold text-rose-700 mt-0.5 block">{formatBDT(sumDue)}</span>
         </div>
       </div>
 
@@ -242,9 +336,9 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
         title={`অনুমোদিত ঋণ অ্যাকাউন্ট তালিকা (${filteredLoans.length} টি)`}
         data={filteredLoans}
         columns={columns}
+        footer={tableFooter}
         searchPlaceholder="ঋণ আইডি, হিসাব নং বা সদস্যের নাম দিয়ে খুঁজুন..."
       />
     </div>
   );
 };
-

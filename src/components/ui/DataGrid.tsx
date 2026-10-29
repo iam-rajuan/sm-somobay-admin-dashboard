@@ -25,6 +25,7 @@ interface DataGridProps<T> {
   searchPlaceholder?: string;
   title?: string;
   actionButton?: React.ReactNode;
+  footer?: React.ReactNode;
 }
 
 export function DataGrid<T extends { id?: string | number }>({
@@ -33,6 +34,7 @@ export function DataGrid<T extends { id?: string | number }>({
   searchPlaceholder = 'Search records...',
   title,
   actionButton,
+  footer,
 }: DataGridProps<T>) {
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -119,6 +121,7 @@ export function DataGrid<T extends { id?: string | number }>({
               </tr>
             )}
           </tbody>
+          {footer && <tfoot>{footer}</tfoot>}
         </table>
       </div>
 

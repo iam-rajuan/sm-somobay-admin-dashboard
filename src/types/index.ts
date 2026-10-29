@@ -117,7 +117,7 @@ export interface LoanAccount {
   totalPaid: number;
   due: number;
   fineBalance: number;
-  status: 'Active' | 'Closed' | 'Overdue';
+  status: 'Active' | 'Closed' | 'Overdue' | 'Paid';
   loanType?: 'MICRO_LOAN' | 'CC_LOAN' | 'SPECIAL_LOAN';
   guarantor1Name?: string;
   guarantor1Mobile?: string;

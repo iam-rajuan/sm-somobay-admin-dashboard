@@ -6,7 +6,8 @@ import { GatekeeperLookup } from '@/components/ui/GatekeeperLookup';
 import { splitInstallmentCollection } from '@/lib/calculations';
 import { formatBDT } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
-import { Receipt, CheckCircle2, ShieldCheck, ArrowRight, Save } from 'lucide-react';
+import { Receipt, CheckCircle2, ShieldCheck, ArrowRight, Save, Calendar, AlertCircle } from 'lucide-react';
+import { ORGANIZATION_PROFILE } from '@/data/constants';
 
 interface InstallmentCollectionViewProps {
   route?: string;
@@ -22,7 +23,10 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
     (l) => l.accountNo.toLowerCase() === gatekeeperMember?.accountNo.toLowerCase() && l.status === 'Active'
   );
 
+  const [date, setDate] = useState<string>(new Date().toISOString().split('T')[0]);
   const [collectAmount, setCollectAmount] = useState<number>(memberLoan?.installmentAmount || 2500);
+  const [penalty, setPenalty] = useState<number>(0);
+  const [note, setNote] = useState<string>('');
 
   const splits = memberLoan
     ? splitInstallmentCollection({
@@ -44,10 +48,21 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
       return;
     }
 
+    if (isFromSavings && gatekeeperMember.generalBalance < collectAmount) {
+      showToast('সাধারণ সঞ্চয়ে পর্যাপ্ত ব্যালেন্স নেই!', 'error');
+      return;
+    }
+
     collectInstallment({
       accountNo: gatekeeperMember.accountNo,
       amount: collectAmount,
     });
+
+    showToast(
+      `কিস্তি আদায় সম্পন্ন! আসল: ৳${splits.principalSplit.toLocaleString()}, মুনাফা: ৳${splits.profitSplit.toLocaleString()}${
+        penalty > 0 ? `, জরিমানা: ৳${penalty}` : ''
+      }`
+    );
 
     navigateTo('/accounts/loan_ac_list');
   };
@@ -57,19 +72,25 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
       <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
         <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
           <Receipt className="w-4 h-4" />
-          <span>{isFromSavings ? 'সাধারণ সঞ্চয় হতে কিস্তি সমন্বয়' : isCcLoan ? 'সিসি ঋণ কিস্তি আদায়' : 'একক কিস্তি আদায়'}</span>
+          <span>
+            {isFromSavings
+              ? 'সাধারণ সঞ্চয় হতে কিস্তি সমন্বয় (/credits/installment_collection_from_general)'
+              : isCcLoan
+              ? 'সিসি ঋণ কিস্তি আদায় (/credits/cc_loan_collection)'
+              : 'একক কিস্তি আদায় (/credits/installment_collection)'}
+          </span>
         </div>
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-          {language === 'bn' ? 'ঋণ কিস্তি আদায় ফরম (Loan Installment Collection)' : 'Loan Installment Collection Form'}
+          {language === 'bn' ? 'ঋণ কিস্তি আদায় ফরম' : 'Loan Installment Collection Form'}
         </h2>
         <p className="text-xs text-slate-500 mt-0.5">
-          ২-ধাপ গেটকিপার যাচাই ও সংগৃহীত কিস্তি টাকার আনুপাতিক আসল-মুনাফা বিভাজন হিসাব।
+          ২-ধাপ গেটকিপার যাচাই ও সংগৃহীত কিস্তি টাকার রিয়েল-টাইম আনুপাতিক আসল-মুনাফা বিভাজন (Amortization Split)।
         </p>
       </div>
 
       <div>
         <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-          ধাপ ১: ঋণ গ্রহীতা সদস্যের হিসাব নির্বাচন
+          ধাপ ১: ঋণ গ্রহীতা সদস্যের হিসাব নির্বাচন ও যাচাই
         </h3>
         <GatekeeperLookup />
       </div>
@@ -103,17 +124,60 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              আজকের আদায়কৃত কিস্তি পরিমাণ (৳) <span className="text-rose-500">*</span>
-            </label>
-            <input
-              type="number"
-              value={collectAmount}
-              onChange={(e) => setCollectAmount(Number(e.target.value))}
-              className="w-full rounded-lg border border-slate-300 p-2.5 text-base font-mono font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              required
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3.5 text-xs">
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">
+                আদায়ের তারিখ <span className="text-rose-500">*</span>
+              </label>
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">
+                আজকের আদায়কৃত কিস্তি (৳) <span className="text-rose-500">*</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                value={collectAmount}
+                onChange={(e) => setCollectAmount(Number(e.target.value))}
+                className="w-full rounded-lg border border-sky-500 px-3 py-2 text-xs font-mono font-bold text-emerald-800"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">
+                জরিমানা / বিলম্ব ফি (Penalty)
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                value={penalty}
+                onChange={(e) => setPenalty(Number(e.target.value))}
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
+                placeholder="0"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">
+                লেনদেন বিবরণী নোট (Note)
+              </label>
+              <input
+                type="text"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="নিয়মিত সাপ্তাহিক কিস্তি আদায়..."
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              />
+            </div>
           </div>
 
           {/* Real-time Proportional Split */}
@@ -138,10 +202,9 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
         </form>
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
-          এই সদস্যের কোনো সক্রিয় ঋণ অ্যাকাউন্ট নেই।
+          এই সদস্যের কোনো সক্রিয় ঋণ অ্যাকাউন্ট নেই। অনুগ্রহ করে অন্য কোনো সদস্য নির্বাচন করুন।
         </div>
       )}
     </div>
   );
 };
-

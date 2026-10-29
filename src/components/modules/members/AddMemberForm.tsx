@@ -4,16 +4,14 @@ import React, { useState } from 'react';
 import { useErp } from '@/context/ErpContext';
 import { SOMITY_LIST, CUSTOMER_TYPES, ORGANIZATION_PROFILE } from '@/data/constants';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import {
   UserPlus,
-  Users,
   ShieldCheck,
-  Camera,
-  FileCheck,
   ArrowLeft,
   Save,
-  CheckCircle2,
+  Camera,
+  FileCheck,
+  FileText,
 } from 'lucide-react';
 
 export const AddMemberForm: React.FC = () => {
@@ -23,7 +21,7 @@ export const AddMemberForm: React.FC = () => {
   const autoAccountNo = `SM-2840-${String(nextId).padStart(3, '0')}`;
 
   const [formData, setFormData] = useState({
-    // 1. Account Info
+    // 1. Membership Information
     somity: SOMITY_LIST[0],
     type: 'Weekly' as const,
     joiningDate: new Date().toISOString().split('T')[0],
@@ -35,40 +33,47 @@ export const AddMemberForm: React.FC = () => {
     specialTarget: 0,
     memberPassword: '',
 
-    // 2. Share
-    openShare: 'Yes',
-    shareBalance: 1000,
+    // 2. Share Account
+    openShare: 'No',
+    shareBalance: 0,
     shareNominee: '',
 
-    // 3. Personal Info
+    // 3. Basic Information
     name: '',
+    mobile: '',
     fatherName: '',
     motherName: '',
-    gender: 'Male' as const,
-    maritalStatus: 'Married',
-    profession: 'ব্যবসা',
-    mobile: '',
+    spouseName: '',
     nid: '',
-    dob: '1990-01-01',
+    profession: 'ব্যবসা',
+    gender: 'Male' as const,
+    religion: 'Islam',
 
-    // 4. Address
-    village: 'এলেঙ্গা',
-    postOffice: 'এলেঙ্গা',
-    upazila: 'কালিহাতী',
-    district: 'টাঙ্গাইল',
+    // 4. Current Address
+    currVillage: 'এলেঙ্গা',
+    currPost: 'এলেঙ্গা',
+    currThana: 'কালিহাতী',
+    currDistrict: 'টাঙ্গাইল',
 
-    // 5. Nominee 1
+    // 5. Permanent Address
+    sameAddress: true,
+    permVillage: 'এলেঙ্গা',
+    permPost: 'এলেঙ্গা',
+    permThana: 'কালিহাতী',
+    permDistrict: 'টাঙ্গাইল',
+
+    // 6. KYC Files
+    profilePic: null as File | null,
+    signaturePic: null as File | null,
+    nidPic: null as File | null,
+
+    // 7. Nominee Information
     nomineeName: '',
     nomineeRelation: 'স্ত্রী (Spouse)',
-    nomineePercent: 100,
     nomineeMobile: '',
-    nomineeNid: '',
+    nomineePercent: 100,
 
-    // 6. Nominee 2
-    nominee2Name: '',
-    nominee2Relation: '',
-
-    // 7. Introducer
+    // Introducer
     introducerAccountNo: members[0]?.accountNo || '',
     introducerName: members[0]?.name || '',
   });
@@ -76,11 +81,37 @@ export const AddMemberForm: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.mobile.trim()) {
-      alert('অনুগ্রহ করে সদস্যের নাম এবং মোবাইল নম্বর সঠিকভাবে পূরণ করুন।');
+      alert('সদস্যের নাম এবং মোবাইল নম্বর আবশ্যক!');
       return;
     }
 
-    addMember(formData);
+    addMember({
+      name: formData.name,
+      mobile: formData.mobile,
+      fatherName: formData.fatherName,
+      motherName: formData.motherName,
+      nid: formData.nid,
+      profession: formData.profession,
+      gender: formData.gender,
+      somity: formData.somity,
+      type: formData.type,
+      joiningDate: formData.joiningDate,
+      accountNo: formData.accountNo,
+      admFee: formData.admFee,
+      formFee: formData.formFee,
+      passbookFee: formData.passbookFee,
+      generalTarget: formData.generalTarget,
+      specialTarget: formData.specialTarget,
+      village: formData.currVillage,
+      postOffice: formData.currPost,
+      upazila: formData.currThana,
+      district: formData.currDistrict,
+      nomineeName: formData.nomineeName,
+      nomineeRelation: formData.nomineeRelation,
+      introducerAccountNo: formData.introducerAccountNo,
+      introducerName: formData.introducerName,
+    });
+
     navigateTo('/accounts/members');
   };
 
@@ -94,10 +125,10 @@ export const AddMemberForm: React.FC = () => {
             <span>{ORGANIZATION_PROFILE.nameBn}</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-            {language === 'bn' ? 'নতুন সদস্য ভর্তি ফরম (Add New Member)' : 'Add New Member Admission Form'}
+            {language === 'bn' ? 'সদস্য ভর্তি ফরম (Add New Member)' : 'Add New Member Admission Form'}
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            সঞ্চয় ও ঋণের পাশ বই বিধি মোতাবেক ৭-ধাপের পরিপূর্ণ সদস্য নিবন্ধন ফরম।
+            সঞ্চয় ও ঋণের পাশ বই বিধি মোতাবেক ৭-সেকশনের ১০০% পরিপূর্ণ সদস্য নিবন্ধন।
           </p>
         </div>
 
@@ -112,350 +143,479 @@ export const AddMemberForm: React.FC = () => {
         </Button>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Section 1: Account Information */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-bold">
-                ১
-              </span>
-              <span>অ্যাকাউন্ট ও কেন্দ্র সংক্রান্ত তথ্য (Account & Center Details)</span>
-            </h3>
-          </div>
+      <form onSubmit={handleSubmit} className="space-y-5 text-xs">
+        {/* Section 1: Membership Information */}
+        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
+          <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
+            <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-bold">
+              ১
+            </span>
+            <span>1. Membership Information (সদস্যপদ তথ্য)</span>
+          </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                সমিতি / কেন্দ্র নির্বাচন <span className="text-rose-500">*</span>
+              <label className="block font-semibold text-slate-700 mb-1">
+                Somity/Group <span className="text-rose-600">*</span>
               </label>
               <select
                 value={formData.somity}
                 onChange={(e) => setFormData({ ...formData, somity: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
+                required
               >
                 {SOMITY_LIST.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
+                  <option key={s} value={s}>{s}</option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                সদস্যের ধরন (Customer Type) <span className="text-rose-500">*</span>
+              <label className="block font-semibold text-slate-700 mb-1">
+                Customer Type <span className="text-rose-600">*</span>
               </label>
               <select
                 value={formData.type}
                 onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
+                required
               >
                 {CUSTOMER_TYPES.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
+                  <option key={t} value={t}>{t}</option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                ভর্তির তারিখ (Join Date) <span className="text-rose-500">*</span>
+              <label className="block font-semibold text-slate-700 mb-1">
+                Joining Date <span className="text-rose-600">*</span>
               </label>
               <input
                 type="date"
                 value={formData.joiningDate}
                 onChange={(e) => setFormData({ ...formData, joiningDate: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                সঞ্চয়ী হিসাব নং (Account No) <span className="text-rose-500">*</span>
+              <label className="block font-semibold text-slate-700 mb-1">
+                Account No. <span className="text-rose-600">*</span>
               </label>
               <input
                 type="text"
                 value={formData.accountNo}
                 onChange={(e) => setFormData({ ...formData, accountNo: e.target.value })}
-                className="w-full rounded-lg border border-emerald-300 bg-emerald-50/50 px-3 py-2 text-xs font-mono font-bold text-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-emerald-300 bg-emerald-50/50 px-2.5 py-1.5 text-xs font-mono font-bold text-emerald-800"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">ভর্তি ফি (৳)</label>
+              <label className="block font-semibold text-slate-700 mb-1">Admission Fee (৳)</label>
               <input
                 type="number"
                 value={formData.admFee}
                 onChange={(e) => setFormData({ ...formData, admFee: Number(e.target.value) })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">ফরম ফি (৳)</label>
+              <label className="block font-semibold text-slate-700 mb-1">Admission Form Fee (৳)</label>
               <input
                 type="number"
                 value={formData.formFee}
                 onChange={(e) => setFormData({ ...formData, formFee: Number(e.target.value) })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">পাসবই ফি (৳)</label>
+              <label className="block font-semibold text-slate-700 mb-1">Pass Book Fee (৳)</label>
               <input
                 type="number"
                 value={formData.passbookFee}
                 onChange={(e) => setFormData({ ...formData, passbookFee: Number(e.target.value) })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">সাধারণ সঞ্চয় লক্ষ্যমাত্রা (৳)</label>
+              <label className="block font-semibold text-slate-700 mb-1">General Savings Target (৳)</label>
               <input
                 type="number"
                 value={formData.generalTarget}
                 onChange={(e) => setFormData({ ...formData, generalTarget: Number(e.target.value) })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Section 2: Personal Details */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-bold">
-                ২
-              </span>
-              <span>সদস্যের ব্যক্তিগত পরিচিতি (Personal Information)</span>
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                সদস্যের পুরো নাম <span className="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                placeholder="যেমন: মোঃ আব্দুল করিম"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                required
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                পিতা / স্বামীর নাম <span className="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                placeholder="পিতা বা স্বামীর নাম"
-                value={formData.fatherName}
-                onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">মাতার নাম</label>
-              <input
-                type="text"
-                placeholder="মাতার নাম"
-                value={formData.motherName}
-                onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                মোবাইল নম্বর <span className="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                placeholder="০১৭০০-০০০০০০"
-                value={formData.mobile}
-                onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">জাতীয় পরিচয়পত্র / জন্ম নিবন্ধন নং</label>
-              <input
-                type="text"
-                placeholder="NID নম্বর"
-                value={formData.nid}
-                onChange={(e) => setFormData({ ...formData, nid: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">পেশা</label>
-              <input
-                type="text"
-                placeholder="যেমন: ব্যবসা / চাকরি / কৃষি"
-                value={formData.profession}
-                onChange={(e) => setFormData({ ...formData, profession: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Section 3: Address */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-bold">
-                ৩
-              </span>
-              <span>স্থায়ী ও বর্তমান ঠিকানা (Address)</span>
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">গ্রাম / পাড়া</label>
-              <input
-                type="text"
-                value={formData.village}
-                onChange={(e) => setFormData({ ...formData, village: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">ডাকঘর</label>
-              <input
-                type="text"
-                value={formData.postOffice}
-                onChange={(e) => setFormData({ ...formData, postOffice: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">উপজেলা</label>
-              <input
-                type="text"
-                value={formData.upazila}
-                onChange={(e) => setFormData({ ...formData, upazila: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">জেলা</label>
-              <input
-                type="text"
-                value={formData.district}
-                onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Section 4: Nominee Information */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-bold">
-                ৪
-              </span>
-              <span>মনোনীত ব্যক্তি / নমিনীর তথ্য (Nominee Details)</span>
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">নমিনীর নাম</label>
-              <input
-                type="text"
-                placeholder="নমিনীর নাম লিখুন"
-                value={formData.nomineeName}
-                onChange={(e) => setFormData({ ...formData, nomineeName: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">সম্পর্ক</label>
-              <input
-                type="text"
-                placeholder="যেমন: স্ত্রী / পুত্র / কন্যা"
-                value={formData.nomineeRelation}
-                onChange={(e) => setFormData({ ...formData, nomineeRelation: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">অংশ শতকরা (%)</label>
+              <label className="block font-semibold text-slate-700 mb-1">Special Savings Target (৳)</label>
               <input
                 type="number"
-                value={formData.nomineePercent}
-                onChange={(e) => setFormData({ ...formData, nomineePercent: Number(e.target.value) })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
+                value={formData.specialTarget}
+                onChange={(e) => setFormData({ ...formData, specialTarget: Number(e.target.value) })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">Portal Password</label>
+              <input
+                type="password"
+                value={formData.memberPassword}
+                onChange={(e) => setFormData({ ...formData, memberPassword: e.target.value })}
+                placeholder="123456"
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
               />
             </div>
           </div>
         </div>
 
-        {/* Section 5: Documents & Introducer */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-bold">
-                ৫
-              </span>
-              <span>পরিচয়দানকারী ও ছবি আপলোড (Introducer & Photos)</span>
+        {/* Section 2: Share Account List */}
+        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
+          <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
+            <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-bold">
+              ২
+            </span>
+            <span>2. Share Account Information (শেয়ার হিসাব)</span>
+          </h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">Add New Share Account</label>
+              <select
+                value={formData.openShare}
+                onChange={(e) => setFormData({ ...formData, openShare: e.target.value })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white"
+              >
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">Previous Share Balance (৳)</label>
+              <input
+                type="number"
+                value={formData.shareBalance}
+                onChange={(e) => setFormData({ ...formData, shareBalance: Number(e.target.value) })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
+                disabled={formData.openShare !== 'Yes'}
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">Share Nominee Name</label>
+              <input
+                type="text"
+                placeholder="Nominee for Share"
+                value={formData.shareNominee}
+                onChange={(e) => setFormData({ ...formData, shareNominee: e.target.value })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                disabled={formData.openShare !== 'Yes'}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Section 3: Basic Information */}
+        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
+          <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
+            <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 text-xs flex items-center justify-center font-bold">
+              ৩
+            </span>
+            <span>3. Basic Information (সদস্যের মৌলিক পরিচিতি)</span>
+          </h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">
+                Customer Name <span className="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                placeholder="Full Name"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 font-bold"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">
+                Mobile Number <span className="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                placeholder="017XXXXXXXX"
+                value={formData.mobile}
+                onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono font-semibold"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">Father Name</label>
+              <input
+                type="text"
+                placeholder="Father Name"
+                value={formData.fatherName}
+                onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">Mother Name</label>
+              <input
+                type="text"
+                placeholder="Mother Name"
+                value={formData.motherName}
+                onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">Spouse Name</label>
+              <input
+                type="text"
+                placeholder="Spouse Name"
+                value={formData.spouseName}
+                onChange={(e) => setFormData({ ...formData, spouseName: e.target.value })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">NID Number</label>
+              <input
+                type="text"
+                placeholder="10/13/17 digit NID"
+                value={formData.nid}
+                onChange={(e) => setFormData({ ...formData, nid: e.target.value })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">Profession</label>
+              <input
+                type="text"
+                value={formData.profession}
+                onChange={(e) => setFormData({ ...formData, profession: e.target.value })}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-slate-700 mb-1">Gender &amp; Religion</label>
+              <div className="grid grid-cols-2 gap-1.5">
+                <select
+                  value={formData.gender}
+                  onChange={(e) => setFormData({ ...formData, gender: e.target.value as any })}
+                  className="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white"
+                >
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+                <select
+                  value={formData.religion}
+                  onChange={(e) => setFormData({ ...formData, religion: e.target.value })}
+                  className="rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white"
+                >
+                  <option value="Islam">Islam</option>
+                  <option value="Hinduism">Hinduism</option>
+                  <option value="Buddhism">Buddhism</option>
+                  <option value="Christianity">Christianity</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 4 & 5: Current & Permanent Address */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-3">
+            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+              4. Current Address (বর্তমান ঠিকানা)
             </h3>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">Village</label>
+                <input
+                  type="text"
+                  value={formData.currVillage}
+                  onChange={(e) => setFormData({ ...formData, currVillage: e.target.value })}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">Post Office</label>
+                <input
+                  type="text"
+                  value={formData.currPost}
+                  onChange={(e) => setFormData({ ...formData, currPost: e.target.value })}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">Thana / Upazila</label>
+                <input
+                  type="text"
+                  value={formData.currThana}
+                  onChange={(e) => setFormData({ ...formData, currThana: e.target.value })}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">District</label>
+                <input
+                  type="text"
+                  value={formData.currDistrict}
+                  onChange={(e) => setFormData({ ...formData, currDistrict: e.target.value })}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">পরিচয়দানকারীর হিসাব নং</label>
-              <input
-                type="text"
-                value={formData.introducerAccountNo}
-                onChange={(e) => setFormData({ ...formData, introducerAccountNo: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
-              />
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-3">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+              <h3 className="text-sm font-bold text-slate-900">
+                5. Permanent Address (স্থায়ী ঠিকানা)
+              </h3>
+              <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={formData.sameAddress}
+                  onChange={(e) => {
+                    const chk = e.target.checked;
+                    setFormData({
+                      ...formData,
+                      sameAddress: chk,
+                      permVillage: chk ? formData.currVillage : '',
+                      permPost: chk ? formData.currPost : '',
+                      permThana: chk ? formData.currThana : '',
+                      permDistrict: chk ? formData.currDistrict : '',
+                    });
+                  }}
+                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                />
+                <span>Same as current address</span>
+              </label>
             </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">পরিচয়দানকারীর নাম</label>
-              <input
-                type="text"
-                value={formData.introducerName}
-                onChange={(e) => setFormData({ ...formData, introducerName: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
-              />
-            </div>
-
-            <div className="flex items-center gap-3">
-              <div className="w-16 h-16 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-slate-400 hover:border-emerald-500 cursor-pointer">
-                <Camera className="w-5 h-5 text-slate-400" />
-                <span className="text-[9px] mt-1">সদস্যের ছবি</span>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">Village</label>
+                <input
+                  type="text"
+                  value={formData.sameAddress ? formData.currVillage : formData.permVillage}
+                  onChange={(e) => setFormData({ ...formData, permVillage: e.target.value })}
+                  disabled={formData.sameAddress}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs disabled:bg-slate-50"
+                />
               </div>
-              <div className="w-24 h-16 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-slate-400 hover:border-emerald-500 cursor-pointer">
-                <FileCheck className="w-5 h-5 text-slate-400" />
-                <span className="text-[9px] mt-1">সাক্ষর নমুনা</span>
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">Post Office</label>
+                <input
+                  type="text"
+                  value={formData.sameAddress ? formData.currPost : formData.permPost}
+                  onChange={(e) => setFormData({ ...formData, permPost: e.target.value })}
+                  disabled={formData.sameAddress}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs disabled:bg-slate-50"
+                />
+              </div>
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">Thana / Upazila</label>
+                <input
+                  type="text"
+                  value={formData.sameAddress ? formData.currThana : formData.permThana}
+                  onChange={(e) => setFormData({ ...formData, permThana: e.target.value })}
+                  disabled={formData.sameAddress}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs disabled:bg-slate-50"
+                />
+              </div>
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">District</label>
+                <input
+                  type="text"
+                  value={formData.sameAddress ? formData.currDistrict : formData.permDistrict}
+                  onChange={(e) => setFormData({ ...formData, permDistrict: e.target.value })}
+                  disabled={formData.sameAddress}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs disabled:bg-slate-50"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 6 & 7: KYC Uploads & Nominee Details */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-3">
+            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+              6. File Uploads (KYC ডকুমেন্টস)
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center">
+                <Camera className="w-6 h-6 text-slate-400 mx-auto mb-1" />
+                <label className="block font-bold text-slate-700 text-[10px] mb-1">Profile Photo (Max 100KB)</label>
+                <input type="file" accept=".jpg,.jpeg,.png" className="w-full text-[9px] text-slate-500" />
+              </div>
+              <div className="p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center">
+                <FileCheck className="w-6 h-6 text-slate-400 mx-auto mb-1" />
+                <label className="block font-bold text-slate-700 text-[10px] mb-1">Signature Card (Max 100KB)</label>
+                <input type="file" accept=".jpg,.jpeg,.png" className="w-full text-[9px] text-slate-500" />
+              </div>
+              <div className="p-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center">
+                <FileText className="w-6 h-6 text-slate-400 mx-auto mb-1" />
+                <label className="block font-bold text-slate-700 text-[10px] mb-1">NID Copy (Max 150KB)</label>
+                <input type="file" accept=".jpg,.jpeg,.png,.pdf" className="w-full text-[9px] text-slate-500" />
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-3">
+            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+              7. Nominee Information (মনোনীত ব্যক্তি)
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">Nominee Name</label>
+                <input
+                  type="text"
+                  placeholder="Nominee Name"
+                  value={formData.nomineeName}
+                  onChange={(e) => setFormData({ ...formData, nomineeName: e.target.value })}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">Relation</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Spouse / Son"
+                  value={formData.nomineeRelation}
+                  onChange={(e) => setFormData({ ...formData, nomineeRelation: e.target.value })}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block font-medium text-slate-600 mb-1">Nominee Mobile</label>
+                <input
+                  type="text"
+                  placeholder="Nominee Mobile"
+                  value={formData.nomineeMobile}
+                  onChange={(e) => setFormData({ ...formData, nomineeMobile: e.target.value })}
+                  className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
+                />
               </div>
             </div>
           </div>
@@ -474,14 +634,13 @@ export const AddMemberForm: React.FC = () => {
           <Button
             type="submit"
             size="lg"
-            className="bg-emerald-700 hover:bg-emerald-800 gap-2 shadow-md px-8 text-sm"
+            className="bg-emerald-700 hover:bg-emerald-800 gap-2 shadow-md px-8 text-sm font-bold"
           >
             <Save className="w-4 h-4" />
-            <span>সদস্য ভর্তি সংরক্ষণ করুন (Save Admission)</span>
+            <span>✓ Submit Member Admission</span>
           </Button>
         </div>
       </form>
     </div>
   );
 };
-
