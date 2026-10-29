@@ -21,7 +21,10 @@ import {
   Landmark,
   FileText,
   PieChart,
+  ArrowRight,
+  Sparkles,
 } from 'lucide-react';
+import { ORGANIZATION_PROFILE } from '@/data/constants';
 
 interface ShortcutItem {
   labelEn: string;
@@ -29,18 +32,21 @@ interface ShortcutItem {
   route: string;
   icon: React.ReactNode;
   bgGradient: string;
+  category: 'counters' | 'accounts' | 'loans' | 'finance';
 }
 
 export const ShortcutsView: React.FC = () => {
   const { language, navigateTo } = useErp();
 
   const shortcuts: ShortcutItem[] = [
+    // 1. Daily Collections
     {
       labelEn: 'Common Collection',
       labelBn: 'কমন আদায় রশিদ (একসাথে)',
       route: '/credits/common_collection',
       icon: <Banknote className="w-5 h-5 text-white" />,
       bgGradient: 'from-emerald-600 to-teal-700',
+      category: 'counters',
     },
     {
       labelEn: 'Installment Collection',
@@ -48,6 +54,7 @@ export const ShortcutsView: React.FC = () => {
       route: '/credits/installment_collection',
       icon: <Receipt className="w-5 h-5 text-white" />,
       bgGradient: 'from-sky-600 to-blue-700',
+      category: 'counters',
     },
     {
       labelEn: 'Somity Wise Batch Sheet',
@@ -55,189 +62,217 @@ export const ShortcutsView: React.FC = () => {
       route: '/credits/somity_wise_installment_collection',
       icon: <FileSpreadsheet className="w-5 h-5 text-white" />,
       bgGradient: 'from-indigo-600 to-purple-700',
+      category: 'counters',
     },
     {
       labelEn: 'General Savings Collection',
       labelBn: 'সাধারণ সঞ্চয় জমা গ্রহণ',
       route: '/credits/general_savings_collection',
       icon: <PiggyBank className="w-5 h-5 text-white" />,
-      bgGradient: 'from-teal-600 to-cyan-700',
+      bgGradient: 'from-teal-600 to-emerald-700',
+      category: 'counters',
     },
     {
-      labelEn: 'DPS Collection',
-      labelBn: 'ডিপিএস কিস্তি জমা',
+      labelEn: 'Somity Wise General Savings',
+      labelBn: 'সমিতি ভিত্তিক সঞ্চয় জমা',
+      route: '/credits/somity_wise_general_savings',
+      icon: <FileSpreadsheet className="w-5 h-5 text-white" />,
+      bgGradient: 'from-cyan-600 to-teal-700',
+      category: 'counters',
+    },
+    {
+      labelEn: 'DPS Installment Collection',
+      labelBn: 'ডিপিএস কিস্তি জমা গ্রহণ',
       route: '/credits/dps_collection',
       icon: <BadgePercent className="w-5 h-5 text-white" />,
       bgGradient: 'from-blue-600 to-indigo-700',
+      category: 'counters',
     },
+    {
+      labelEn: 'Somity Wise DPS Collection',
+      labelBn: 'সমিতি ভিত্তিক ডিপিএস আদায়',
+      route: '/credits/somity_wise_dps_collection',
+      icon: <FileSpreadsheet className="w-5 h-5 text-white" />,
+      bgGradient: 'from-violet-600 to-indigo-800',
+      category: 'counters',
+    },
+
+    // 2. Accounts & Members
     {
       labelEn: 'Add New Member',
       labelBn: 'নতুন সদস্য ভর্তি ফরম',
       route: '/accounts/add_member',
       icon: <UserPlus className="w-5 h-5 text-white" />,
       bgGradient: 'from-emerald-700 to-green-800',
+      category: 'accounts',
     },
     {
-      labelEn: 'Member List',
+      labelEn: 'Member List & Passbook',
       labelBn: 'সদস্য তালিকা ও পাসবই',
       route: '/accounts/members',
       icon: <Users className="w-5 h-5 text-white" />,
       bgGradient: 'from-slate-700 to-slate-900',
+      category: 'accounts',
     },
     {
-      labelEn: 'Disburse Loan',
-      labelBn: 'নতুন ঋণ হিসাব বিতরণ',
-      route: '/accounts/add_loan_ac',
-      icon: <TrendingUp className="w-5 h-5 text-white" />,
-      bgGradient: 'from-amber-600 to-orange-700',
-    },
-    {
-      labelEn: 'Loan Accounts List',
-      labelBn: 'ঋণ হিসাব তালিকা',
-      route: '/accounts/loan_ac_list',
-      icon: <CreditCard className="w-5 h-5 text-white" />,
-      bgGradient: 'from-orange-600 to-amber-700',
-    },
-    {
-      labelEn: 'Open DPS Account',
-      labelBn: 'নতুন ডিপিএস সঞ্চয় হিসাব',
+      labelEn: 'Add New DPS Account',
+      labelBn: 'নতুন ডিপিএস হিসাব খুলুন',
       route: '/accounts/add_dps_ac',
       icon: <BadgePercent className="w-5 h-5 text-white" />,
-      bgGradient: 'from-sky-700 to-cyan-800',
+      bgGradient: 'from-sky-700 to-blue-800',
+      category: 'accounts',
     },
     {
-      labelEn: 'Open FDR Account',
-      labelBn: 'নতুন এফডিআর মেয়াদী আমানত',
-      route: '/accounts/add_fdr_ac',
-      icon: <Landmark className="w-5 h-5 text-white" />,
-      bgGradient: 'from-violet-700 to-purple-800',
+      labelEn: 'DPS Account List',
+      labelBn: 'ডিপিএস হিসাব রেজিস্টার',
+      route: '/accounts/dps_ac_list',
+      icon: <PiggyBank className="w-5 h-5 text-white" />,
+      bgGradient: 'from-blue-700 to-slate-900',
+      category: 'accounts',
     },
     {
-      labelEn: 'Share Capital',
-      labelBn: 'শেয়ার মূলধন হিসাব',
-      route: '/accounts/share_ac_list',
-      icon: <PieChart className="w-5 h-5 text-white" />,
-      bgGradient: 'from-pink-700 to-rose-800',
+      labelEn: 'Close / Delete Account',
+      labelBn: 'সদস্য হিসাব ক্লোজ ও বাতিল',
+      route: '/accounts/delete_ac',
+      icon: <Trash2 className="w-5 h-5 text-white" />,
+      bgGradient: 'from-rose-600 to-red-800',
+      category: 'accounts',
+    },
+
+    // 3. Loans & Credit
+    {
+      labelEn: 'Add New Loan Account',
+      labelBn: 'নতুন ঋণ হিসাব বিতরণ',
+      route: '/accounts/add_loan_ac',
+      icon: <CreditCard className="w-5 h-5 text-white" />,
+      bgGradient: 'from-amber-600 to-orange-700',
+      category: 'loans',
     },
     {
-      labelEn: 'General Expense Voucher',
-      labelBn: 'সাধারণ খরচ ভাউচার',
-      route: '/voucher/general_expense',
-      icon: <Receipt className="w-5 h-5 text-white" />,
-      bgGradient: 'from-rose-600 to-red-700',
+      labelEn: 'Loan Account List',
+      labelBn: 'ঋণ হিসাব খতিয়ান রেজিস্টার',
+      route: '/accounts/loan_ac_list',
+      icon: <TrendingUp className="w-5 h-5 text-white" />,
+      bgGradient: 'from-orange-600 to-amber-800',
+      category: 'loans',
     },
     {
-      labelEn: 'General Income Voucher',
-      labelBn: 'সাধারণ আয় ভাউচার',
-      route: '/voucher/general_income',
-      icon: <Banknote className="w-5 h-5 text-white" />,
-      bgGradient: 'from-emerald-600 to-teal-700',
-    },
-    {
-      labelEn: 'Collection Report',
-      labelBn: 'তারিখভিত্তিক আদায় রিপোর্ট',
-      route: '/reports/collection_report',
-      icon: <FileText className="w-5 h-5 text-white" />,
-      bgGradient: 'from-slate-800 to-slate-950',
+      labelEn: 'Loan Close & Clearance',
+      labelBn: 'ঋণ ক্লোজ ও দায়মুক্তি সনদ',
+      route: '/credits/loan_close',
+      icon: <CalendarCheck className="w-5 h-5 text-white" />,
+      bgGradient: 'from-emerald-700 to-teal-800',
+      category: 'loans',
     },
     {
       labelEn: 'Loan Due Report',
-      labelBn: 'সামগ্রিক ঋণ বকেয়া বিবরণী',
+      labelBn: 'খেলাপী ও বকেয়া ঋণ খতিয়ান',
       route: '/reports/loan_due_report',
-      icon: <FileSpreadsheet className="w-5 h-5 text-white" />,
-      bgGradient: 'from-red-700 to-rose-900',
+      icon: <TrendingUp className="w-5 h-5 text-white" />,
+      bgGradient: 'from-rose-700 to-red-900',
+      category: 'loans',
+    },
+
+    // 4. Financial & Vouchers
+    {
+      labelEn: 'General Expense Voucher',
+      labelBn: 'সাধারণ ব্যয় ভাউচার এন্ট্রি',
+      route: '/voucher/general_expense',
+      icon: <Receipt className="w-5 h-5 text-white" />,
+      bgGradient: 'from-rose-600 to-pink-700',
+      category: 'finance',
     },
     {
-      labelEn: 'Print Collection Sheet',
-      labelBn: 'সাপ্তাহিক কালেকশন শীট প্রিন্ট',
-      route: '/sheet/collection_sheet',
+      labelEn: 'General Income Voucher',
+      labelBn: 'সাধারণ আয় ভাউচার এন্ট্রি',
+      route: '/voucher/general_income',
+      icon: <Banknote className="w-5 h-5 text-white" />,
+      bgGradient: 'from-emerald-600 to-green-700',
+      category: 'finance',
+    },
+    {
+      labelEn: 'Daily Collection Report',
+      labelBn: 'দৈনিক আদায় প্রতিবেদন',
+      route: '/reports/collection_report',
       icon: <FileText className="w-5 h-5 text-white" />,
-      bgGradient: 'from-cyan-700 to-blue-800',
+      bgGradient: 'from-emerald-800 to-slate-900',
+      category: 'finance',
     },
     {
-      labelEn: 'Send Mobile SMS',
-      labelBn: 'সদস্যদের বাল্ক এসএমএস',
-      route: '/sms/send_sms',
-      icon: <Send className="w-5 h-5 text-white" />,
-      bgGradient: 'from-violet-600 to-indigo-700',
+      labelEn: 'Balance Sheet & Cash Book',
+      labelBn: 'উদ্বৃত্তপত্র ও ক্যাশ বুক',
+      route: '/reports/balance_sheet',
+      icon: <PieChart className="w-5 h-5 text-white" />,
+      bgGradient: 'from-indigo-700 to-slate-900',
+      category: 'finance',
     },
     {
-      labelEn: 'Staff Salary Sheet',
-      labelBn: 'কর্মকর্তা বেতন বিতরণ শীট',
-      route: '/payroll/staff_salary',
-      icon: <Building className="w-5 h-5 text-white" />,
-      bgGradient: 'from-teal-700 to-emerald-800',
-    },
-    {
-      labelEn: 'Delete / Close Account',
-      labelBn: 'হিসাব বন্ধ বা মোছা',
-      route: '/accounts/delete_ac',
-      icon: <Trash2 className="w-5 h-5 text-white" />,
-      bgGradient: 'from-red-600 to-rose-700',
-    },
-    {
-      labelEn: 'Primary System Setup',
-      labelBn: 'সিস্টেম ও কেন্দ্র সেটিংস',
-      route: '/primary/settings',
-      icon: <Settings className="w-5 h-5 text-white" />,
-      bgGradient: 'from-slate-600 to-slate-800',
+      labelEn: 'Collection Sheet Print',
+      labelBn: 'মাঠ কালেকশন শীট ডাউনলোড',
+      route: '/sheet/weekly_collection_sheet',
+      icon: <FileSpreadsheet className="w-5 h-5 text-white" />,
+      bgGradient: 'from-teal-700 to-slate-800',
+      category: 'finance',
     },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Title Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 font-semibold text-xs tracking-wider uppercase">
-            <ShieldCheck className="w-4 h-4" />
-            <span>এস, এম ক্ষুদ্র সঞ্চয় ও ঋণদান সমবায় সমিতি লিঃ</span>
+      {/* Official Header Banner */}
+      <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-950 text-white rounded-2xl p-6 sm:p-7 border border-emerald-900/60 shadow-elevated relative overflow-hidden">
+        <div className="absolute right-0 top-0 bottom-0 w-96 bg-gradient-to-l from-emerald-600/10 to-transparent pointer-events-none" />
+        <div className="relative z-10 max-w-3xl space-y-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold tracking-wide">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <span>{ORGANIZATION_PROFILE.regGovt} • রেজিঃ {ORGANIZATION_PROFILE.regNumber}</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-            {language === 'bn' ? 'দ্রুত শর্টকাট মেনু (Quick Shortcuts)' : 'Quick Action Shortcuts'}
-          </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            {language === 'bn'
-              ? 'দৈনন্দিন কিস্তি আদায়, সদস্য ভর্তি, ঋণ বিতরণ ও হিসাবের প্রধান মডিউলসমূহ।'
-              : 'Direct one-click access to all primary daily microfinance workflows.'}
-          </p>
-        </div>
 
-        <button
-          onClick={() => navigateTo('/home/dashboard')}
-          className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs flex items-center gap-2"
-        >
-          <TrendingUp className="w-4 h-4 text-emerald-400" />
-          <span>{language === 'bn' ? 'মূল ড্যাশবোর্ড দেখুন' : 'Master Dashboard'}</span>
-        </button>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight">
+            {language === 'bn' ? ORGANIZATION_PROFILE.nameBn : ORGANIZATION_PROFILE.nameEn}
+          </h2>
+
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            {language === 'bn'
+              ? 'দৈনিক ও সাপ্তাহিক ক্যাশ কাউন্টার, কিস্তি আদায়, ঋণ বিতরণ ও ব্যাংকিং লেনদেনের দ্রুত কার্য পরিচালনা ড্যাশবোর্ড।'
+              : 'Direct operational dispatch portal for field officers and counter managers.'}
+          </p>
+
+          <div className="pt-2 flex items-center gap-4 text-xs text-emerald-300/90 font-medium">
+            <span>প্রধান কার্যালয়: {ORGANIZATION_PROFILE.headOffice}</span>
+            <span>•</span>
+            <span className="font-mono text-white">২১ টি দ্রুত শর্টকাট মডিউল</span>
+          </div>
+        </div>
       </div>
 
-      {/* Grid of Shortcuts */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
-        {shortcuts.map((sc, i) => (
-          <button
-            key={i}
+      {/* Shortcuts Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+        {shortcuts.map((sc, idx) => (
+          <div
+            key={idx}
             onClick={() => navigateTo(sc.route)}
-            className="group relative bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all duration-200 text-left flex flex-col justify-between h-36"
+            className="group relative bg-white rounded-2xl border border-slate-200/90 p-4 shadow-card hover:shadow-elevated hover:border-emerald-300 transition-all duration-200 cursor-pointer flex flex-col justify-between overflow-hidden"
           >
-            <div
-              className={`w-11 h-11 rounded-xl bg-gradient-to-br ${sc.bgGradient} flex items-center justify-center shadow-md group-hover:scale-105 transition-transform`}
-            >
-              {sc.icon}
+            <div className="flex items-start justify-between gap-3">
+              <div
+                className={`w-11 h-11 rounded-xl bg-gradient-to-br ${sc.bgGradient} flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0`}
+              >
+                {sc.icon}
+              </div>
+              <span className="p-1.5 rounded-lg text-slate-400 group-hover:text-emerald-700 group-hover:bg-emerald-50 transition-colors">
+                <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
+              </span>
             </div>
 
-            <div>
-              <div className="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-700 transition leading-snug line-clamp-2">
+            <div className="mt-4 space-y-1">
+              <h3 className="font-bold text-slate-900 text-xs sm:text-sm group-hover:text-emerald-800 transition-colors line-clamp-1">
                 {language === 'bn' ? sc.labelBn : sc.labelEn}
-              </div>
-              <div className="text-[10px] text-slate-400 font-mono mt-1 group-hover:text-slate-600 transition truncate">
-                {sc.route}
-              </div>
+              </h3>
+              <p className="text-[11px] text-slate-400 font-mono truncate">{sc.route}</p>
             </div>
-          </button>
+          </div>
         ))}
       </div>
     </div>
   );
 };
-

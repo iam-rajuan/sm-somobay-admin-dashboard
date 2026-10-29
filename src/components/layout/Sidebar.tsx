@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Search, ChevronDown, ChevronRight, X, Building, ShieldCheck } from 'lucide-react';
+import { Search, ChevronDown, ChevronRight, X, Building, ShieldCheck, Sparkles } from 'lucide-react';
 import { NAVIGATION_MODULES } from '@/types/navigation';
 import { useErp } from '@/context/ErpContext';
 import { ORGANIZATION_PROFILE } from '@/data/constants';
@@ -27,55 +27,56 @@ export const Sidebar: React.FC = () => {
       {/* Mobile backdrop */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-xs lg:hidden transition-opacity"
           onClick={closeSidebar}
         />
       )}
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 text-slate-200 flex flex-col border-r border-slate-800 shadow-2xl transition-transform duration-200 lg:static lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-50 w-72 bg-[#090e1a] text-slate-200 flex flex-col border-r border-slate-800/80 shadow-2xl transition-transform duration-200 lg:static lg:translate-x-0',
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
         {/* Brand Header */}
-        <div className="h-16 flex items-center justify-between px-4 border-b border-slate-800 bg-slate-950/80 gap-3">
+        <div className="h-16 flex items-center justify-between px-4 border-b border-slate-800/80 bg-slate-950/90 gap-3">
           <div
-            className="flex items-center gap-2.5 cursor-pointer"
+            className="flex items-center gap-2.5 cursor-pointer group"
             onClick={() => navigateTo('/home/dashboard')}
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-md font-bold text-xs tracking-tight shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-md font-black text-xs tracking-tight shrink-0 border border-emerald-400/30 group-hover:scale-105 transition-transform">
               এস,এম
             </div>
             <div className="min-w-0">
-              <h1 className="font-bold text-white text-xs sm:text-sm tracking-tight truncate leading-tight">
+              <h1 className="font-extrabold text-white text-xs sm:text-[13px] tracking-tight truncate leading-tight group-hover:text-emerald-400 transition-colors">
                 {language === 'bn' ? ORGANIZATION_PROFILE.shortName : 'S.M. Somobay Somity'}
               </h1>
-              <span className="text-[10px] text-emerald-400 font-semibold tracking-wider block">
+              <span className="text-[10px] text-emerald-400/90 font-medium tracking-wider block font-mono">
                 রেজিঃ {ORGANIZATION_PROFILE.regNumber}
               </span>
             </div>
           </div>
+
           <button
             onClick={closeSidebar}
-            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 lg:hidden"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 lg:hidden cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* 88 Routes Search Filter */}
-        <div className="p-3 border-b border-slate-800 bg-slate-950/40">
+        <div className="p-3 border-b border-slate-800/80 bg-slate-950/40">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
             <input
               type="text"
               placeholder={
-                language === 'bn' ? '৮৮টি রুট খুঁজুন...' : 'Filter 88 routes...'
+                language === 'bn' ? '৮৮টি রুট খুঁজুন (Search routes)...' : 'Filter 88 routes...'
               }
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
-              className="w-full bg-slate-800/90 border border-slate-700/80 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition"
+              className="w-full bg-slate-900/90 border border-slate-800 rounded-xl pl-9 pr-7 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 transition-all shadow-inner"
             />
             {filterText && (
               <button
@@ -107,20 +108,20 @@ export const Sidebar: React.FC = () => {
             return (
               <div
                 key={mod.id}
-                className="rounded-lg overflow-hidden border border-slate-800/80 bg-slate-950/50"
+                className="rounded-xl overflow-hidden border border-slate-800/70 bg-slate-950/40"
               >
                 {/* Module Header */}
                 <button
                   type="button"
                   onClick={() => toggleModule(mod.id)}
-                  className="w-full flex items-center justify-between px-3 py-2 text-left font-semibold text-slate-200 hover:bg-slate-800/60 transition"
+                  className="w-full flex items-center justify-between px-3 py-2 text-left font-bold text-slate-200 hover:bg-slate-800/60 transition cursor-pointer select-none"
                 >
-                  <span className="flex items-center gap-2">
-                    <span className="text-sm">{mod.icon}</span>
-                    <span className="truncate">{language === 'bn' ? mod.bn : mod.module}</span>
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span className="text-sm shrink-0">{mod.icon}</span>
+                    <span className="truncate text-xs font-semibold">{language === 'bn' ? mod.bn : mod.module}</span>
                   </span>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[10px] text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded-full font-mono">
+                    <span className="text-[10px] text-slate-400 bg-slate-900 border border-slate-800 px-1.5 py-0.5 rounded-full font-mono">
                       {filteredItems.length}
                     </span>
                     {isExpanded ? (
@@ -133,7 +134,7 @@ export const Sidebar: React.FC = () => {
 
                 {/* Subroutes List */}
                 {isExpanded && (
-                  <div className="bg-slate-950/80 py-1 space-y-0.5 border-t border-slate-800/40">
+                  <div className="bg-slate-950/80 py-1 space-y-0.5 border-t border-slate-800/60">
                     {filteredItems.map((it) => {
                       const isActive = it.route === currentRoute;
                       return (
@@ -142,12 +143,15 @@ export const Sidebar: React.FC = () => {
                           type="button"
                           onClick={() => navigateTo(it.route)}
                           className={cn(
-                            'w-full text-left pl-7 pr-3 py-1.5 text-[11px] flex items-center justify-between transition-colors',
+                            'w-full text-left pl-7 pr-3 py-1.5 text-[11px] flex items-center justify-between transition-all cursor-pointer relative',
                             isActive
-                              ? 'bg-emerald-600 text-white font-semibold shadow-xs'
-                              : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                              ? 'bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold shadow-xs'
+                              : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
                           )}
                         >
+                          {isActive && (
+                            <span className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-400 rounded-r" />
+                          )}
                           <span className="truncate">{language === 'bn' ? it.bn : it.label}</span>
                           {it.badge && (
                             <span className="text-[9px] bg-rose-500/20 text-rose-300 border border-rose-500/30 px-1 rounded uppercase font-semibold">
@@ -165,12 +169,12 @@ export const Sidebar: React.FC = () => {
         </div>
 
         {/* Footer info */}
-        <div className="p-3 border-t border-slate-800 bg-slate-950/90 text-[11px] text-slate-400 flex items-center justify-between">
+        <div className="p-3 border-t border-slate-800/80 bg-slate-950/90 text-[11px] text-slate-400 flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            <span>সঞ্চয় ও ঋণের পাশ বই</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-slate-300 font-medium">লাইভ সিস্টেম (Online)</span>
           </div>
-          <span className="text-slate-500 font-mono">v1.0.0</span>
+          <span className="text-slate-500 font-mono text-[10px]">v2.4.0 Prod</span>
         </div>
       </aside>
     </>

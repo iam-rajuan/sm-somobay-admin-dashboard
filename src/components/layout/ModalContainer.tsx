@@ -47,31 +47,36 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-200">
       <div
         className={cn(
-          'w-full bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all',
+          'w-full bg-white rounded-2xl shadow-dropdown border border-slate-200/90 overflow-hidden transform transition-all animate-in zoom-in-95 duration-200 my-6',
           maxWidthClasses[maxWidth]
         )}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+        {/* Top Accent Gradient Bar */}
+        <div className="h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-700 w-full" />
+
+        {/* Modal Header */}
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-100 bg-slate-50/70">
           <div>
-            <h3 className="font-bold text-slate-900 text-base">{title}</h3>
-            {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+            <h3 className="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight leading-snug">
+              {title}
+            </h3>
+            {subtitle && <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{subtitle}</p>}
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/50 transition"
+            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+            title="বন্ধ করুন (Esc)"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Content */}
-        <div className="p-6 max-h-[80vh] overflow-y-auto">{children}</div>
+        {/* Modal Content */}
+        <div className="p-5 sm:p-6 max-h-[82vh] overflow-y-auto custom-scrollbar">{children}</div>
       </div>
     </div>
   );
 };
-

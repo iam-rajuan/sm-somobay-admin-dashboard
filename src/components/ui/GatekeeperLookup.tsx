@@ -11,6 +11,9 @@ import {
   BadgePercent,
   CheckCircle2,
   Lock,
+  Unlock,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { useErp } from '@/context/ErpContext';
 import { formatBDT } from '@/lib/utils';
@@ -24,6 +27,7 @@ interface GatekeeperLookupProps {
 export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({ onMemberSelected }) => {
   const { language, members, loans, dpsList, fdrList, shareList, gatekeeperAccount, setGatekeeperAccount } = useErp();
   const [inputAccNo, setInputAccNo] = useState(gatekeeperAccount);
+  const [copied, setCopied] = useState(false);
 
   const selectedMember =
     members.find((m) => m.accountNo.toLowerCase() === inputAccNo.toLowerCase()) ||
@@ -50,8 +54,14 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({ onMemberSele
     if (onMemberSelected) onMemberSelected(inputAccNo.trim());
   };
 
+  const handleCopyAccount = (acc: string) => {
+    navigator.clipboard?.writeText(acc);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
   return (
-    <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-4 space-y-3">
+    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-card p-4 sm:p-5 space-y-4">
       {/* Search Header */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <form onSubmit={handleSearch} className="flex-1 flex items-center gap-2">
@@ -61,24 +71,28 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({ onMemberSele
               type="text"
               placeholder={
                 language === 'bn'
-                  ? 'ধাপ ১: সদস্য হিসাব নম্বর দিন (যেমন: SM-2840-001)...'
-                  : 'Step 1: Enter Member Account No (e.g. SM-2840-001)...'
+                  ? 'ধাপ ১: সদস্য হিসাব নম্বর বা মোবাইল দিন (যেমন: SM-2840-001)...'
+                  : 'Step 1: Enter Member Account No or Mobile (e.g. SM-2840-001)...'
               }
               value={inputAccNo}
               onChange={(e) => setInputAccNo(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono tracking-wide"
+              className="w-full bg-slate-50 border border-slate-200/90 rounded-xl pl-9 pr-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono tracking-wide text-slate-800 transition-all shadow-inner"
             />
           </div>
-          <Button type="submit" size="sm" className="gap-1.5 shrink-0 bg-emerald-700 hover:bg-emerald-800">
+          <Button
+            type="submit"
+            size="sm"
+            className="gap-1.5 shrink-0 bg-emerald-700 hover:bg-emerald-800 shadow-xs px-4"
+          >
             <UserCheck className="w-3.5 h-3.5" />
             <span>{language === 'bn' ? 'যাচাই করুন' : 'Verify'}</span>
           </Button>
         </form>
 
         {/* Quick member switch dropdown */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[11px] text-slate-500 hidden md:inline">
-            {language === 'bn' ? 'নমুনা সদস্য:' : 'Sample:'}
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="text-[11px] text-slate-500 hidden md:inline font-medium">
+            {language === 'bn' ? 'সদস্য তালিকা:' : 'Member Select:'}
           </span>
           <select
             value={selectedMember?.accountNo || ''}
@@ -87,7 +101,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({ onMemberSele
               setGatekeeperAccount(e.target.value);
               if (onMemberSelected) onMemberSelected(e.target.value);
             }}
-            className="text-xs bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none cursor-pointer"
+            className="text-xs bg-slate-100/90 border border-slate-200/90 rounded-xl px-3 py-2 font-medium text-slate-700 focus:outline-none cursor-pointer max-w-[200px] truncate"
           >
             {members.map((m) => (
               <option key={m.accountNo} value={m.accountNo}>
@@ -100,53 +114,109 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({ onMemberSele
 
       {/* Verified Member Status Card */}
       {selectedMember && (
-        <div className="bg-gradient-to-r from-emerald-50/70 via-slate-50 to-white rounded-lg border border-emerald-100 p-3.5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-          {/* Member Details */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
-              {selectedMember.name.slice(0, 1)}
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-bold text-slate-900 text-xs sm:text-sm">
-                  {selectedMember.name}
+        <div className="bg-gradient-to-br from-emerald-50/60 via-slate-50/80 to-white rounded-xl border border-emerald-100/80 p-4 space-y-3.5">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+            {/* Member Details */}
+            <div className="flex items-center gap-3.5">
+              <div className="relative">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white flex items-center justify-center font-bold text-base shrink-0 shadow-md border-2 border-white">
+                  {selectedMember.name.slice(0, 1)}
+                </div>
+                <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white flex items-center justify-center text-white text-[9px]">
+                  ✓
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded">
-                  {selectedMember.accountNo}
-                </span>
-                {selectedMember.generalLocked && (
-                  <Badge variant="warning" className="text-[10px] gap-1 py-0">
-                    <Lock className="w-2.5 h-2.5" /> Locked
+              </div>
+
+              <div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h4 className="font-extrabold text-slate-900 text-sm sm:text-base">
+                    {selectedMember.name}
+                  </h4>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopyAccount(selectedMember.accountNo)}
+                    className="font-mono text-xs font-bold text-emerald-800 bg-emerald-100/80 hover:bg-emerald-200/80 px-2 py-0.5 rounded-md flex items-center gap-1 transition"
+                    title="Click to copy account number"
+                  >
+                    <span>{selectedMember.accountNo}</span>
+                    {copied ? <Check className="w-3 h-3 text-emerald-700" /> : <Copy className="w-3 h-3 text-emerald-600" />}
+                  </button>
+
+                  <Badge variant={selectedMember.status === 'Active' ? 'success' : 'neutral'} dot>
+                    {selectedMember.status}
                   </Badge>
-                )}
+
+                  {selectedMember.generalLocked && (
+                    <span
+                      title="Locked for Loan Security"
+                      className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-[10px] font-bold flex items-center gap-1"
+                    >
+                      <Lock className="w-2.5 h-2.5" />
+                      <span>উত্তোলন লক (Withdraw Off)</span>
+                    </span>
+                  )}
+                </div>
+
+                <div className="text-[11px] text-slate-600 mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5">
+                  <span className="font-medium text-slate-700">
+                    কেন্দ্র: <strong className="text-slate-900">{selectedMember.somity}</strong> ({selectedMember.type})
+                  </span>
+                  {selectedMember.fatherName && (
+                    <span>পিতা/স্বামী: <strong className="text-slate-800">{selectedMember.fatherName}</strong></span>
+                  )}
+                  <span>মোবাইল: <strong className="font-mono text-slate-800">{selectedMember.mobile}</strong></span>
+                </div>
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5">
-                <span>কেন্দ্র: {selectedMember.somity}</span>
-                {selectedMember.fatherName && <span>পিতা/স্বামী: {selectedMember.fatherName}</span>}
-                <span>মোবাইল: {selectedMember.mobile}</span>
-              </div>
+            </div>
+
+            {/* Verification Seal Badge */}
+            <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/60 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span>যাচাইকৃত সক্রিয় হিসাব (2-Step Gatekeeper OK)</span>
             </div>
           </div>
 
-          {/* Quick Balance Indicators */}
-          <div className="flex items-center gap-2 sm:gap-3 flex-wrap text-right border-t md:border-t-0 pt-2 md:pt-0 w-full md:w-auto justify-end">
-            <div className="bg-white border border-slate-200/80 rounded-lg px-2.5 py-1">
-              <div className="text-[10px] text-slate-400 font-medium">সাধারণ সঞ্চয়</div>
-              <div className="text-xs font-bold text-emerald-700">{formatBDT(selectedMember.generalBalance)}</div>
+          {/* Quick Balance Indicators Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-200/70 text-xs">
+            {/* General Savings */}
+            <div className="bg-white/90 border border-slate-200/80 rounded-xl p-2.5 shadow-2xs">
+              <span className="text-[10px] text-slate-500 font-medium block">সাধারণ সঞ্চয় স্থিতি</span>
+              <span className="text-sm font-extrabold text-emerald-700 mt-0.5 block">
+                {formatBDT(selectedMember.generalBalance)}
+              </span>
+              <span className="text-[9px] text-slate-400 block">লক্ষ্য: ৳{selectedMember.generalTarget}</span>
             </div>
 
-            <div className="bg-white border border-slate-200/80 rounded-lg px-2.5 py-1">
-              <div className="text-[10px] text-slate-400 font-medium">ঋণ বকেয়া</div>
-              <div className="text-xs font-bold text-rose-600">
-                {memberLoan ? formatBDT(memberLoan.due) : '৳০'}
-              </div>
+            {/* Special Savings */}
+            <div className="bg-white/90 border border-slate-200/80 rounded-xl p-2.5 shadow-2xs">
+              <span className="text-[10px] text-slate-500 font-medium block">বিশেষ সঞ্চয় স্থিতি</span>
+              <span className="text-sm font-extrabold text-sky-700 mt-0.5 block">
+                {formatBDT(selectedMember.specialBalance)}
+              </span>
+              <span className="text-[9px] text-slate-400 block">জমা: ৳{selectedMember.specialDeposit}</span>
             </div>
 
-            <div className="bg-white border border-slate-200/80 rounded-lg px-2.5 py-1">
-              <div className="text-[10px] text-slate-400 font-medium">ডিপিএস স্থিতি</div>
-              <div className="text-xs font-bold text-sky-700">
-                {memberDps ? formatBDT(memberDps.balance) : '৳০'}
-              </div>
+            {/* Loan Due */}
+            <div className="bg-white/90 border border-slate-200/80 rounded-xl p-2.5 shadow-2xs">
+              <span className="text-[10px] text-slate-500 font-medium block">সক্রিয় ঋণ বকেয়া</span>
+              <span className="text-sm font-extrabold text-rose-700 mt-0.5 block">
+                {memberLoan ? formatBDT(memberLoan.due) : '৳ ০.০০'}
+              </span>
+              <span className="text-[9px] text-slate-400 block">
+                {memberLoan ? `${memberLoan.scheme} (@ ৳${memberLoan.installmentAmount})` : 'কোনো ঋণ নেই'}
+              </span>
+            </div>
+
+            {/* DPS & FDR */}
+            <div className="bg-white/90 border border-slate-200/80 rounded-xl p-2.5 shadow-2xs">
+              <span className="text-[10px] text-slate-500 font-medium block">ডিপিএস ও শেয়ার মূলধন</span>
+              <span className="text-sm font-extrabold text-amber-700 mt-0.5 block">
+                {formatBDT((memberDps ? memberDps.deposited : 0) + (memberShare ? memberShare.balance : 0))}
+              </span>
+              <span className="text-[9px] text-slate-400 block">
+                {memberDps ? `ডিপিএস: ৳${memberDps.deposited}` : 'নিয়মিত সঞ্চয়ী'}
+              </span>
             </div>
           </div>
         </div>

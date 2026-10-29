@@ -17,7 +17,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
   // If on login route, render standalone login without ERP frame
   if (currentRoute === '/login') {
     return (
-      <div className="min-h-screen bg-slate-900">
+      <div className="min-h-screen bg-slate-950 font-sans">
         {children}
         <Toast />
       </div>
@@ -25,7 +25,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen flex bg-slate-50 w-full">
+    <div className="min-h-screen flex bg-slate-50/80 w-full font-sans antialiased selection:bg-emerald-500 selection:text-white">
       {/* 11-Module Sidebar */}
       <Sidebar />
 
@@ -34,7 +34,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
         <Topbar />
         <CalculatorBar />
 
-        <main className="flex-1 p-3 sm:p-5 lg:p-7 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
           {children}
         </main>
       </div>
@@ -61,15 +61,17 @@ export default function RootLayout({
   const [queryClient] = useState(() => new QueryClient());
 
   return (
-    <html lang="bn">
+    <html lang="bn" className="scroll-smooth">
       <head>
-        <title>{ORGANIZATION_PROFILE.nameBn} — ERP Admin Portal</title>
+        <title>{ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal</title>
         <meta
           name="description"
-          content={`${ORGANIZATION_PROFILE.nameBn} (রেজিঃ ${ORGANIZATION_PROFILE.regNumber}) • ${ORGANIZATION_PROFILE.headOffice}`}
+          content={`${ORGANIZATION_PROFILE.nameBn} (${ORGANIZATION_PROFILE.nameEn}) • ${ORGANIZATION_PROFILE.regGovt} • রেজিঃ ${ORGANIZATION_PROFILE.regNumber} • প্রধান কার্যালয়: ${ORGANIZATION_PROFILE.headOffice}`}
         />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+        <meta name="theme-color" content="#065f46" />
       </head>
-      <body className="antialiased min-h-screen">
+      <body className="antialiased min-h-screen text-slate-900 bg-slate-50/80">
         <QueryClientProvider client={queryClient}>
           <ErpProvider>
             <AppShell>{children}</AppShell>
