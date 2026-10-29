@@ -43,6 +43,8 @@ interface ModalState {
 
 interface ErpContextType {
   // Navigation & Shell
+  theme: 'light' | 'dark';
+  toggleTheme: () => void;
   language: Language;
   toggleLanguage: () => void;
   branch: string;
@@ -109,10 +111,41 @@ interface ErpContextType {
 const ErpContext = createContext<ErpContextType | undefined>(undefined);
 
 export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [language, setLanguage] = useState<Language>('bn');
   const [branch, setBranch] = useState('MB');
   const [currentRoute, setCurrentRoute] = useState('/home/dashboard');
   const [routeHistory, setRouteHistory] = useState<string[]>([]);
+
+  // Initialize theme from storage
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('sm_somity_theme') as 'light' | 'dark' | null;
+      if (saved) {
+        setTheme(saved);
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      }
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('sm_somity_theme', next);
+        if (next === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      }
+      return next;
+    });
+  };
 
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -750,6 +783,8 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   return (
     <ErpContext.Provider
       value={{
+        theme,
+        toggleTheme,
         language,
         toggleLanguage,
         branch,

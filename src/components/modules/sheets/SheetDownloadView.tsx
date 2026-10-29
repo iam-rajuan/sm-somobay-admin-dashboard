@@ -38,14 +38,14 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
       : members.filter((m) => m.somity === selectedSomity);
 
   return (
-    <div className="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4 sm:p-5 space-y-4 text-xs">
+    <div className="bg-white dark:bg-[#0f172a] rounded-2xl shadow-xs border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 space-y-4 text-xs">
       {/* Header matching prototype line 2480 */}
-      <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100 no-print">
+      <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 no-print">
         <div>
-          <h3 className="text-sm sm:text-base font-bold text-slate-900">
+          <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
             {language === 'bn' ? 'মাঠ পর্যায়ের কালেকশন শীট' : 'Printable Field Collection Sheet'} ({activeRoute})
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             {ORGANIZATION_PROFILE.nameBn} • প্রধান কার্যালয়: {ORGANIZATION_PROFILE.headOffice}
           </p>
         </div>
@@ -54,7 +54,7 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
           <select
             value={selectedSomity}
             onChange={(e) => setSelectedSomity(e.target.value)}
-            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white font-medium"
+            className="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
           >
             <option value="ALL">সকল সমিতি (All Somities)</option>
             {SOMITY_LIST.map((s) => (
@@ -79,10 +79,10 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
           <button
             key={st.route}
             onClick={() => setActiveRoute(st.route)}
-            className={`px-3 py-1.5 rounded-xl font-semibold whitespace-nowrap transition ${
+            className={`px-3 py-1.5 rounded-xl font-semibold whitespace-nowrap transition cursor-pointer ${
               activeRoute === st.route
                 ? 'bg-emerald-700 text-white shadow-xs'
-                : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                : 'bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
             }`}
           >
             {language === 'bn' ? st.bn : st.label}
@@ -94,7 +94,7 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left">
           <thead>
-            <tr className="bg-slate-100 border-b border-slate-300 font-bold text-slate-800">
+            <tr className="bg-slate-100 dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 font-bold text-slate-800 dark:text-slate-200">
               <th className="p-2.5">SL</th>
               <th className="p-2.5">Account No</th>
               <th className="p-2.5">Customer Name</th>
@@ -105,24 +105,24 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
               <th className="p-2.5 text-center">Collector Signature</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
             {displayedMembers.map((m, idx) => (
-              <tr key={m.accountNo} className="hover:bg-slate-50 transition">
-                <td className="p-2.5 font-semibold text-slate-600">{idx + 1}</td>
-                <td className="p-2.5 font-mono font-bold text-emerald-800">{m.accountNo}</td>
-                <td className="p-2.5 font-semibold text-slate-900">{m.name}</td>
-                <td className="p-2.5 font-mono text-slate-600">{m.mobile}</td>
-                <td className="p-2.5 text-slate-700">{m.somity}</td>
-                <td className="p-2.5 text-right font-mono font-bold text-slate-900">৳ {formatBDT(m.generalTarget)}</td>
-                <td className="p-2.5 text-right font-mono font-bold text-sky-800">৳ 575.00</td>
-                <td className="p-2.5 text-center text-slate-400 font-mono">________________</td>
+              <tr key={m.accountNo} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                <td className="p-2.5 font-semibold text-slate-600 dark:text-slate-400">{idx + 1}</td>
+                <td className="p-2.5 font-mono font-bold text-emerald-800 dark:text-emerald-400">{m.accountNo}</td>
+                <td className="p-2.5 font-semibold text-slate-900 dark:text-white">{m.name}</td>
+                <td className="p-2.5 font-mono text-slate-600 dark:text-slate-400">{m.mobile}</td>
+                <td className="p-2.5 text-slate-700 dark:text-slate-300">{m.somity}</td>
+                <td className="p-2.5 text-right font-mono font-bold text-slate-900 dark:text-white">৳ {formatBDT(m.generalTarget)}</td>
+                <td className="p-2.5 text-right font-mono font-bold text-sky-800 dark:text-sky-400">৳ 575.00</td>
+                <td className="p-2.5 text-center text-slate-400 dark:text-slate-600 font-mono">________________</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <div className="pt-8 border-t flex justify-between text-xs text-slate-500 print:flex hidden">
+      <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex justify-between text-xs text-slate-500 dark:text-slate-400 print:flex hidden">
         <div>মাঠ কর্মকর্তার স্বাক্ষর: ____________________</div>
         <div>শাখা ব্যবস্থাপক: ____________________</div>
       </div>

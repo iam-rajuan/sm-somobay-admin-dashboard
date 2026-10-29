@@ -58,32 +58,32 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
     {
       key: 'shareId',
       header: 'শেয়ার আইডি',
-      render: (s) => <span className="font-mono font-bold text-slate-900 text-xs">{s.shareId}</span>,
+      render: (s) => <span className="font-mono font-bold text-slate-900 dark:text-white text-xs">{s.shareId}</span>,
     },
     {
       key: 'accountNo',
       header: 'সদস্য হিসাব নং',
-      render: (s) => <span className="font-mono font-bold text-emerald-700 text-xs">{s.accountNo}</span>,
+      render: (s) => <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 text-xs">{s.accountNo}</span>,
     },
     {
       key: 'customerName',
       header: 'সদস্যের নাম ও কেন্দ্র',
       render: (s) => (
         <div>
-          <div className="font-bold text-slate-900 text-xs">{s.customerName}</div>
-          <div className="text-[11px] text-slate-500">{s.somity}</div>
+          <div className="font-bold text-slate-900 dark:text-white text-xs">{s.customerName}</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">{s.somity}</div>
         </div>
       ),
     },
     {
       key: 'balance',
       header: 'শেয়ার মূলধন স্থিতি',
-      render: (s) => <span className="font-bold text-slate-900 text-xs">{formatBDT(s.balance)}</span>,
+      render: (s) => <span className="font-bold text-slate-900 dark:text-white text-xs">{formatBDT(s.balance)}</span>,
     },
     {
       key: 'profitGet',
       header: 'লভ্যাংশ স্থিতি',
-      render: (s) => <span className="font-mono text-emerald-700 text-xs">{formatBDT(s.profitGet)}</span>,
+      render: (s) => <span className="font-mono text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(s.profitGet)}</span>,
     },
     {
       key: 'status',
@@ -99,17 +99,17 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <div>
-          <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <PieChart className="w-4 h-4" />
             <span>শেয়ার ও মালিকানা মূলধন শাখা (Share Capital Module)</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
             {language === 'bn' ? 'শেয়ার মূলধন ও লভ্যাংশ রেজিস্টার' : 'Share Capital & Dividends'} ({route})
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            মোট শেয়ার মূলধন স্থিতি: <strong className="text-emerald-700 font-mono">{formatBDT(shareList.reduce((acc, curr) => acc + curr.balance, 0))}</strong>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            মোট শেয়ার মূলধন স্থিতি: <strong className="text-emerald-700 dark:text-emerald-400 font-mono">{formatBDT(shareList.reduce((acc, curr) => acc + curr.balance, 0))}</strong>
           </p>
         </div>
 
@@ -118,7 +118,7 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
             size="sm"
             variant={activeTab === 'list' ? 'primary' : 'outline'}
             onClick={() => setActiveTab('list')}
-            className={activeTab === 'list' ? 'bg-slate-900 text-white' : ''}
+            className={activeTab === 'list' ? 'bg-slate-900 dark:bg-slate-800 text-white' : ''}
           >
             শেয়ার তালিকা ({shareList.length})
           </Button>
@@ -138,20 +138,20 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
 
       {/* Inline Form matching /accounts/add_share_ac */}
       {activeTab === 'add' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b pb-3">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <PieChart className="w-4 h-4 text-emerald-600" />
+        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <PieChart className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>সদস্যের নতুন শেয়ার মূলধন জমা ফরম (/accounts/add_share_ac)</span>
             </h3>
-            <span className="text-[11px] font-mono text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded">
+            <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
               শেয়ার প্রতি মূল্য ৳১০০
             </span>
           </div>
 
           <form onSubmit={handleInlineSubmit} className="space-y-4 text-xs">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-2">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                 ধাপ ১: সদস্যের হিসাব নির্বাচন করুন (Gatekeeper Account Lookup) *
               </label>
               <GatekeeperLookup />
@@ -159,7 +159,7 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   শেয়ার জমা পরিমাণ (৳) *
                 </label>
                 <input
@@ -169,27 +169,27 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
                   required
                   value={inlineDeposit}
                   onChange={(e) => setInlineDeposit(Number(e.target.value))}
-                  className="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-mono font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                 />
-                <span className="text-[10px] text-slate-400 mt-1 block">
+                <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 block">
                   মোট শেয়ার সংখ্যা: {(inlineDeposit / 100).toFixed(0)} টি শেয়ার
                 </span>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                   শাখা ও ভাউচার পোস্টিং
                 </label>
                 <input
                   type="text"
                   disabled
                   value="MB - প্রধান কার্যালয় ক্যাশ কাউন্টার"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs text-slate-600"
+                  className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-2.5 text-xs text-slate-600 dark:text-slate-400"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t">
+            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"

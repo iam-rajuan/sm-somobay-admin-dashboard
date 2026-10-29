@@ -17,11 +17,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       primary:
         'bg-gradient-to-b from-emerald-600 to-emerald-700 text-white hover:from-emerald-700 hover:to-emerald-800 focus:ring-emerald-500 shadow-xs hover:shadow-sm border border-emerald-700/80',
       secondary:
-        'bg-slate-100 text-slate-800 hover:bg-slate-200/90 focus:ring-slate-400 border border-slate-200/80',
+        'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-200/90 dark:hover:bg-slate-700 focus:ring-slate-400 border border-slate-200/80 dark:border-slate-700',
       outline:
-        'border border-slate-300/90 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus:ring-emerald-500 shadow-xs',
+        'border border-slate-300/90 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-400 dark:hover:border-slate-600 focus:ring-emerald-500 shadow-xs',
       ghost:
-        'text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:ring-slate-300',
+        'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 focus:ring-slate-300',
       danger:
         'bg-gradient-to-b from-rose-600 to-rose-700 text-white hover:from-rose-700 hover:to-rose-800 focus:ring-rose-500 shadow-xs border border-rose-700/80',
       success:

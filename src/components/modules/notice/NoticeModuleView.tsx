@@ -54,15 +54,15 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
     {
       key: 'id',
       header: 'নোটিশ নং',
-      render: (n) => <span className="font-mono font-bold text-slate-800 text-xs">{n.id}</span>,
+      render: (n) => <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-xs">{n.id}</span>,
     },
     {
       key: 'title',
       header: 'শিরোনাম ও বিবরণ',
       render: (n) => (
         <div>
-          <div className="font-bold text-slate-900 text-xs">{n.title}</div>
-          <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">{n.description}</div>
+          <div className="font-bold text-slate-900 dark:text-white text-xs">{n.title}</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">{n.description}</div>
         </div>
       ),
     },
@@ -70,7 +70,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
       key: 'date',
       header: 'তারিখ',
       render: (n) => (
-        <span className="font-mono text-slate-500 text-xs flex items-center gap-1">
+        <span className="font-mono text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1">
           <Calendar className="w-3 h-3 text-slate-400" />
           {formatDate(n.date)}
         </span>
@@ -90,16 +90,16 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <div>
-          <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <Megaphone className="w-4 h-4" />
             <span>অফিসিয়াল বিজ্ঞপ্তি ও নোটিশ বোর্ড (Notice Module)</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
             {language === 'bn' ? 'সমিতির নোটিশ বোর্ড (Notice Board)' : 'Official Notice Board'}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             কর্মকর্তা ও সাধারণ সদস্যদের জন্য ঘোষিত বিজ্ঞপ্তি, জরুরি ঘোষণা ও সমবায় সভা সংক্রান্ত বার্তা।
           </p>
         </div>
@@ -109,7 +109,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
             size="sm"
             variant={activeTab === 'list' ? 'primary' : 'outline'}
             onClick={() => setActiveTab('list')}
-            className={activeTab === 'list' ? 'bg-slate-900 text-white' : ''}
+            className={activeTab === 'list' ? 'bg-slate-900 dark:bg-slate-800 text-white' : ''}
           >
             নোটিশ তালিকা ({notices.length})
           </Button>
@@ -129,18 +129,18 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
 
       {/* Inline Form matching prototype lines 2540-2544 */}
       {activeTab === 'add' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b pb-3">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <Bell className="w-4 h-4 text-emerald-600" />
+        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <Bell className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>নতুন নোটিশ প্রকাশ ফরম (/notice/add_notice)</span>
             </h3>
-            <span className="text-[11px] font-mono text-slate-400">STATUS: DRAFT</span>
+            <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500">STATUS: DRAFT</span>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                 নোটিশ শিরোনাম (Notice Title) *
               </label>
               <input
@@ -149,12 +149,12 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="যেমন: মাসিক সমবায় সভা ও হিসাব সমাপনী বিজ্ঞপ্তি"
-                className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                 বিস্তারিত বিবরণ (Notice Description / Details) *
               </label>
               <textarea
@@ -163,11 +163,11 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="বিজ্ঞপ্তির পূর্ণাঙ্গ সারসংক্ষেপ, তারিখ ও সংশ্লিষ্ট নির্দেশনা লিখুন..."
-                className="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <Button
                 type="button"
                 variant="outline"
@@ -191,21 +191,21 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
 
       {/* Notice Cards feed matching prototype line 2546 */}
       <div className="space-y-3">
-        <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">
+        <h3 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-1">
           সদ্য প্রকাশিত নোটিশসমূহ (Recent Published Notices)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {notices.map((n) => (
             <div
               key={n.id}
-              className="p-4 rounded-2xl border border-slate-200/90 bg-white shadow-2xs hover:shadow-xs transition space-y-2"
+              className="p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0f172a] shadow-2xs hover:shadow-xs transition space-y-2"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                  <span className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
                     {n.id}
                   </span>
-                  <h4 className="font-bold text-slate-900 text-xs sm:text-sm mt-1">
+                  <h4 className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm mt-1">
                     {n.title}
                   </h4>
                 </div>
@@ -214,16 +214,16 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
                 </Badge>
               </div>
 
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 {n.description}
               </p>
 
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
                 <span className="flex items-center gap-1 font-mono">
-                  <Calendar className="w-3 h-3 text-slate-400" />
+                  <Calendar className="w-3 h-3 text-slate-400 dark:text-slate-500" />
                   {formatDate(n.date)}
                 </span>
-                <span className="text-emerald-600 font-medium">এস, এম সমবায় নোটিশ বোর্ড</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-medium">এস, এম সমবায় নোটিশ বোর্ড</span>
               </div>
             </div>
           ))}

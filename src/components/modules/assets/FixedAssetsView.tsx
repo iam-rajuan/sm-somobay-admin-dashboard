@@ -67,7 +67,7 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
         className="space-y-4 text-xs"
       >
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
             স্থায়ী সম্পদের নাম ও মডেল *
           </label>
           <input
@@ -75,12 +75,12 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
             id="assetName"
             required
             placeholder="যেমন: ডেল ডেস্কটপ কম্পিউটার বা বাজাজ ডিসকভার মোটর সাইকেল"
-            className="w-full rounded-lg border border-slate-300 p-2 text-xs"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
             {type === 'damage' ? 'অবচয় বা ক্ষতির পরিমাণ (৳) *' : type === 'sale' ? 'বিক্রয়মূল্য (৳) *' : 'ক্রয়মূল্য / বাজারমূল্য (৳) *'}
           </label>
           <input
@@ -89,21 +89,21 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
             defaultValue={type === 'damage' ? 2000 : 35000}
             min="100"
             required
-            className="w-full rounded-lg border border-slate-300 p-2 text-sm font-mono font-bold"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-sm font-mono font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">বিবরণ / স্পেসিফিকেশন ও অবস্থান</label>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">বিবরণ / স্পেসিফিকেশন ও অবস্থান</label>
           <textarea
             id="assetDesc"
             rows={2}
             placeholder="মডেল নম্বর, সিরিয়াল ও অফিস রুমের অবস্থান..."
-            className="w-full rounded-lg border border-slate-300 p-2 text-xs"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
 
-        <div className="flex justify-end gap-2 pt-2 border-t">
+        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
           <Button variant="outline" size="sm" type="button" onClick={closeModal}>বাতিল</Button>
           <Button type="submit" size="sm" className="bg-emerald-700 hover:bg-emerald-800">
             সংরক্ষণ ও অনুমোদন
@@ -122,38 +122,38 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
     {
       key: 'id',
       header: 'সম্পদ কোড',
-      render: (a) => <span className="font-mono font-bold text-slate-800 text-xs">{a.id}</span>,
+      render: (a) => <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-xs">{a.id}</span>,
     },
     {
       key: 'name',
       header: 'সম্পদের নাম ও বিবরণ',
       render: (a) => (
         <div>
-          <div className="font-bold text-slate-900 text-xs">{a.name}</div>
-          <div className="text-slate-500 text-[11px] truncate max-w-xs">{a.description}</div>
+          <div className="font-bold text-slate-900 dark:text-white text-xs">{a.name}</div>
+          <div className="text-slate-500 dark:text-slate-400 text-[11px] truncate max-w-xs">{a.description}</div>
         </div>
       ),
     },
     {
       key: 'purchase',
       header: 'মোট ক্রয়মূল্য',
-      render: (a) => <span className="font-mono font-semibold text-slate-800 text-xs">{formatBDT(a.purchase)}</span>,
+      render: (a) => <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 text-xs">{formatBDT(a.purchase)}</span>,
     },
     {
       key: 'sale',
       header: 'বিক্রয় / আদায়',
-      render: (a) => <span className="font-mono text-emerald-700 text-xs">{formatBDT(a.sale)}</span>,
+      render: (a) => <span className="font-mono text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(a.sale)}</span>,
     },
     {
       key: 'damage',
       header: 'অবচয় / ক্ষয়ক্ষতি',
-      render: (a) => <span className="font-mono text-rose-600 text-xs">{formatBDT(a.damage)}</span>,
+      render: (a) => <span className="font-mono text-rose-600 dark:text-rose-400 text-xs">{formatBDT(a.damage)}</span>,
     },
     {
       key: 'balance',
       header: 'বর্তমান বাজারমূল্য (Valuation)',
       render: (a) => (
-        <span className="font-mono font-black text-emerald-800 text-xs">
+        <span className="font-mono font-black text-emerald-800 dark:text-emerald-400 text-xs">
           {formatBDT(a.balance)}
         </span>
       ),
@@ -163,16 +163,16 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <div>
-          <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <Building className="w-4 h-4" />
             <span>{ORGANIZATION_PROFILE.nameBn}</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
             স্থায়ী সম্পদ ও অফিস সরঞ্জামাদি রেজিস্টার (Fixed Assets)
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             সমিতির অফিস ফার্নিচার, মোটরসাইকেল, কম্পিউটার ও স্থায়ী সম্পত্তির তালিকা এবং অবচয় হিসাব।
           </p>
         </div>
@@ -200,42 +200,42 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
       </div>
 
       {/* Valuation Metrics Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs">
-        <div className="p-3 bg-slate-50 rounded-xl border">
-          <div className="text-xs text-slate-500">মোট ক্রয়মূল্য (BDT)</div>
-          <div className="text-lg font-black text-slate-900 mt-0.5">{formatBDT(totalPurchase)}</div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white dark:bg-[#0f172a] p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+        <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+          <div className="text-xs text-slate-500 dark:text-slate-400">মোট ক্রয়মূল্য (BDT)</div>
+          <div className="text-lg font-black text-slate-900 dark:text-white mt-0.5">{formatBDT(totalPurchase)}</div>
         </div>
-        <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
-          <div className="text-xs text-emerald-700">বিক্রয় আদায় (BDT)</div>
-          <div className="text-lg font-black text-emerald-800 mt-0.5">{formatBDT(totalSale)}</div>
+        <div className="p-3 bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl border border-emerald-100 dark:border-emerald-900/50">
+          <div className="text-xs text-emerald-700 dark:text-emerald-400">বিক্রয় আদায় (BDT)</div>
+          <div className="text-lg font-black text-emerald-800 dark:text-emerald-300 mt-0.5">{formatBDT(totalSale)}</div>
         </div>
-        <div className="p-3 bg-rose-50 rounded-xl border border-rose-100">
-          <div className="text-xs text-rose-700">অবচয় ও ক্ষতি (BDT)</div>
-          <div className="text-lg font-black text-rose-800 mt-0.5">{formatBDT(totalDamage)}</div>
+        <div className="p-3 bg-rose-50/70 dark:bg-rose-950/30 rounded-xl border border-rose-100 dark:border-rose-900/50">
+          <div className="text-xs text-rose-700 dark:text-rose-400">অবচয় ও ক্ষতি (BDT)</div>
+          <div className="text-lg font-black text-rose-800 dark:text-rose-300 mt-0.5">{formatBDT(totalDamage)}</div>
         </div>
-        <div className="p-3 bg-teal-50 rounded-xl border border-teal-100">
-          <div className="text-xs text-teal-800 font-bold">নিট সম্পদ মূল্যায়ন</div>
-          <div className="text-lg font-black text-teal-900 mt-0.5">{formatBDT(totalValuation)}</div>
+        <div className="p-3 bg-teal-50/70 dark:bg-teal-950/30 rounded-xl border border-teal-100 dark:border-teal-900/50">
+          <div className="text-xs text-teal-800 dark:text-teal-300 font-bold">নিট সম্পদ মূল্যায়ন</div>
+          <div className="text-lg font-black text-teal-900 dark:text-teal-200 mt-0.5">{formatBDT(totalValuation)}</div>
         </div>
       </div>
 
       {/* Action Shortcut Pills */}
-      <div className="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-2 overflow-x-auto text-xs font-semibold custom-scrollbar">
+      <div className="bg-white dark:bg-[#0f172a] p-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center gap-2 overflow-x-auto text-xs font-semibold custom-scrollbar">
         <button
           onClick={() => handleOpenAssetModal('purchase')}
-          className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 whitespace-nowrap transition"
+          className="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 whitespace-nowrap transition cursor-pointer border border-slate-200/80 dark:border-slate-700"
         >
           + সম্পদ ক্রয় এন্ট্রি
         </button>
         <button
           onClick={() => handleOpenAssetModal('sale')}
-          className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 whitespace-nowrap transition"
+          className="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 whitespace-nowrap transition cursor-pointer border border-slate-200/80 dark:border-slate-700"
         >
           + সম্পদ বিক্রয় এন্ট্রি
         </button>
         <button
           onClick={() => handleOpenAssetModal('damage')}
-          className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 whitespace-nowrap transition"
+          className="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 whitespace-nowrap transition cursor-pointer border border-slate-200/80 dark:border-slate-700"
         >
           + অবচয় ও ক্ষয়ক্ষতি
         </button>

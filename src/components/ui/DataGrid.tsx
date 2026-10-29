@@ -81,12 +81,12 @@ export function DataGrid<T extends { id?: string | number }>({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/90 shadow-card overflow-hidden">
+    <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-card overflow-hidden transition-colors">
       {/* Table Header Controls */}
-      <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50/70 via-white to-slate-50/40">
+      <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50/70 via-white to-slate-50/40 dark:from-slate-900/90 dark:via-slate-900 dark:to-slate-900/90">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           {title && (
-            <h3 className="font-extrabold text-slate-900 text-sm tracking-tight flex items-center gap-2">
+            <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-sm tracking-tight flex items-center gap-2">
               <span className="w-1.5 h-4 bg-emerald-600 rounded-full inline-block" />
               <span>{title}</span>
             </h3>
@@ -102,7 +102,7 @@ export function DataGrid<T extends { id?: string | number }>({
                 setSearchTerm(e.target.value);
                 setCurrentPage(1);
               }}
-              className="bg-white border border-slate-200/90 rounded-lg pl-8.5 pr-8 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 w-full sm:w-64 transition-all"
+              className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 rounded-lg pl-8.5 pr-8 py-1.5 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 w-full sm:w-64 transition-all"
             />
             {searchTerm && (
               <button
@@ -111,7 +111,7 @@ export function DataGrid<T extends { id?: string | number }>({
                   setSearchTerm('');
                   setCurrentPage(1);
                 }}
-                className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-xs"
+                className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 text-xs"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -125,10 +125,10 @@ export function DataGrid<T extends { id?: string | number }>({
             variant="outline"
             size="sm"
             onClick={handleExportCsv}
-            className="gap-1.5 text-slate-700 hover:text-emerald-700 hover:border-emerald-300"
+            className="gap-1.5 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-400 hover:border-emerald-300 dark:hover:border-emerald-600"
             title="Download CSV Spreadsheet"
           >
-            <Download className="w-3.5 h-3.5 text-emerald-600" />
+            <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>Export CSV</span>
           </Button>
 
@@ -138,8 +138,8 @@ export function DataGrid<T extends { id?: string | number }>({
 
       {/* Table View */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs text-slate-700 border-collapse">
-          <thead className="bg-slate-100/80 text-slate-700 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200">
+        <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300 border-collapse">
+          <thead className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-700">
             <tr>
               {columns.map((col, idx) => (
                 <th key={idx} className="px-4 py-3 whitespace-nowrap">
@@ -151,12 +151,12 @@ export function DataGrid<T extends { id?: string | number }>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 font-sans">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-sans">
             {paginatedData.length > 0 ? (
               paginatedData.map((row, rowIdx) => (
                 <tr
                   key={row.id ?? rowIdx}
-                  className="even:bg-slate-50/40 hover:bg-emerald-50/40 transition-colors duration-150"
+                  className="even:bg-slate-50/40 dark:even:bg-slate-800/30 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors duration-150"
                 >
                   {columns.map((col, colIdx) => (
                     <td key={colIdx} className="px-4 py-3 align-middle">
@@ -170,7 +170,7 @@ export function DataGrid<T extends { id?: string | number }>({
             ) : (
               <tr>
                 <td colSpan={columns.length} className="px-4 py-12 text-center text-slate-400 space-y-2">
-                  <FileSpreadsheet className="w-8 h-8 text-slate-300 mx-auto stroke-1" />
+                  <FileSpreadsheet className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto stroke-1" />
                   <p className="text-xs font-medium">কোনো তথ্য পাওয়া যায়নি (No matching records found)</p>
                 </td>
               </tr>
@@ -181,31 +181,31 @@ export function DataGrid<T extends { id?: string | number }>({
       </div>
 
       {/* Pagination Footer */}
-      <div className="px-4 py-3.5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 bg-slate-50/50">
+      <div className="px-4 py-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 bg-slate-50/50 dark:bg-slate-900/60">
         <div>
-          দেখানো হচ্ছে <span className="font-semibold text-slate-800">{paginatedData.length ? startIndex + 1 : 0}</span> হতে{' '}
-          <span className="font-semibold text-slate-800">{Math.min(startIndex + pageSize, filteredData.length)}</span> (সর্বমোট{' '}
-          <span className="font-semibold text-slate-800">{filteredData.length}</span> টি রেকর্ড)
+          দেখানো হচ্ছে <span className="font-semibold text-slate-800 dark:text-slate-200">{paginatedData.length ? startIndex + 1 : 0}</span> হতে{' '}
+          <span className="font-semibold text-slate-800 dark:text-slate-200">{Math.min(startIndex + pageSize, filteredData.length)}</span> (সর্বমোট{' '}
+          <span className="font-semibold text-slate-800 dark:text-slate-200">{filteredData.length}</span> টি রেকর্ড)
         </div>
 
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             disabled={currentPage === 1}
-            className="p-1.5 rounded-lg border border-slate-200/90 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 transition-colors"
+            className="p-1.5 rounded-lg border border-slate-200/90 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-300"
             title="আগের পৃষ্ঠা"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
-          <span className="px-3 py-1 bg-white border border-slate-200 rounded-lg text-slate-700 font-semibold text-xs shadow-2xs">
+          <span className="px-3 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-200 font-semibold text-xs shadow-2xs">
             {currentPage} / {totalPages}
           </span>
 
           <button
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
             disabled={currentPage === totalPages}
-            className="p-1.5 rounded-lg border border-slate-200/90 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 transition-colors"
+            className="p-1.5 rounded-lg border border-slate-200/90 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-300"
             title="পরের পৃষ্ঠা"
           >
             <ChevronRight className="w-4 h-4" />

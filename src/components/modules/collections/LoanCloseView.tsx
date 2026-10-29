@@ -63,61 +63,61 @@ export const LoanCloseView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
-      <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
-        <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
+    <div className="space-y-6 max-w-5xl mx-auto">
+      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           <CheckCircle2 className="w-4 h-4" />
           <span>ঋণ হিসাব পূর্ণ ক্লোজ ও দায়মুক্তি</span>
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
           {language === 'bn' ? 'ঋণ হিসাব ক্লোজ ও নিষ্পত্তি (Loan Settlement)' : 'Loan Settlement & Closing Form'}
         </h2>
-        <p className="text-xs text-slate-500 mt-0.5">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
           ঋণ হিসাবের অবশিষ্ট বকেয়া এককালীন পরিশোধ, মওকুফ (Rebate) প্রদান ও দায়মুক্তি সনদ।
         </p>
       </div>
 
       <div>
-        <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+        <h3 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
           ধাপ ১: ঋণ গ্রহীতা সদস্য নির্বাচন
         </h3>
         <GatekeeperLookup />
       </div>
 
       {memberLoan ? (
-        <form onSubmit={handleClose} className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4">
-          <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
-            <h3 className="font-bold text-slate-900 text-sm">ধাপ ২: ক্লোজিং অংক ও মওকুফ বিবরণ</h3>
-            <span className="font-mono text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+        <form onSubmit={handleClose} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
+          <div className="border-b border-slate-100 dark:border-slate-800/80 pb-3 flex items-center justify-between">
+            <h3 className="font-bold text-slate-900 dark:text-white text-sm">ধাপ ২: ক্লোজিং অংক ও মওকুফ বিবরণ</h3>
+            <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
               ঋণ আইডি: {memberLoan.id}
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-slate-50 p-3 rounded-lg border">
-              <span className="text-[10px] text-slate-500 block">বর্তমান বকেয়া (Total Due)</span>
-              <span className="text-base font-bold text-rose-700">{formatBDT(totalDue)}</span>
+            <div className="bg-slate-50 dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">বর্তমান বকেয়া (Total Due)</span>
+              <span className="text-base font-bold text-rose-700 dark:text-rose-400">{formatBDT(totalDue)}</span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">মওকুফ / ডিসকাউন্ট (Rebate ৳)</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">মওকুফ / ডিসকাউন্ট (Rebate ৳)</label>
               <input
                 type="number"
                 value={rebate}
                 onChange={(e) => setRebate(Number(e.target.value))}
-                className="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono font-bold text-amber-700"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs font-mono font-bold text-amber-700 dark:text-amber-400 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 min="0"
                 max={totalDue}
               />
             </div>
 
-            <div className="bg-emerald-900 text-white p-3 rounded-lg">
+            <div className="bg-emerald-900 dark:bg-emerald-950/80 border border-emerald-800 text-white p-3 rounded-lg">
               <span className="text-[10px] text-emerald-300 block font-semibold">মোট প্রদেয় টাকা (Net Payable)</span>
               <span className="text-lg font-black text-white">{formatBDT(netPayable)}</span>
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex justify-end gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
             <Button variant="outline" onClick={() => navigateTo('/accounts/loan_ac_list')}>বাতিল</Button>
             <Button type="submit" size="lg" className="bg-emerald-700 hover:bg-emerald-800 gap-2">
               <Save className="w-4 h-4" />
@@ -126,7 +126,7 @@ export const LoanCloseView: React.FC = () => {
           </div>
         </form>
       ) : (
-        <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 dark:text-slate-400 text-sm">
           এই সদস্যের কোনো সক্রিয় ঋণ হিসাব পাওয়া যায়নি।
         </div>
       )}

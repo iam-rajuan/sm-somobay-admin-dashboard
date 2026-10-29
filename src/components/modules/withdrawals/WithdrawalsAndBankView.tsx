@@ -194,17 +194,17 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
   };
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
+    <div className="space-y-6 max-w-5xl mx-auto">
       {/* View Header */}
-      <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
-        <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
-          {isBankDeposit || isBankWithdraw ? <Landmark className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4 text-rose-600" />}
+      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+          {isBankDeposit || isBankWithdraw ? <Landmark className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4 text-rose-600 dark:text-rose-400" />}
           <span>{ORGANIZATION_PROFILE.nameBn}</span>
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
           {getPageTitle()}
         </h2>
-        <p className="text-xs text-slate-500 mt-0.5">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
           {isBankDeposit || isBankWithdraw
             ? 'সমিতির বাণিজ্যিক ব্যাংক অ্যাকাউন্টের সাথে নগদ অর্থ সমন্বয় ও লেনদেন ভাউচার।'
             : 'সদস্যের হিসাব হতে অর্থ প্রদান ও লেজার ব্যালেন্স সমন্বয়।'}
@@ -213,30 +213,30 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
 
       {/* BANK TRANSACTION FORM */}
       {(isBankDeposit || isBankWithdraw) && (
-        <form onSubmit={handleBankSubmit} className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4">
-          <h3 className="font-bold text-slate-900 text-sm border-b border-slate-100 pb-3 flex items-center justify-between">
+        <form onSubmit={handleBankSubmit} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800/80 pb-3 flex items-center justify-between">
             <span>ব্যাংক হিসাব ও নগদ লেনদেন তথ্য</span>
-            <code className="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-mono">{route}</code>
+            <code className="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 font-mono">{route}</code>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">তারিখ (Date) *</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">তারিখ (Date) *</label>
               <input
                 type="date"
                 value={bankDate}
                 onChange={(e) => setBankDate(e.target.value)}
                 required
-                className="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-mono bg-white"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">বাণিজ্যিক ব্যাংক ও শাখা *</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">বাণিজ্যিক ব্যাংক ও শাখা *</label>
               <select
                 value={bankName}
                 onChange={(e) => setBankName(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 p-2.5 text-xs bg-white font-medium"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
                 <option value="Islami Bank Bangladesh PLC (A/C 2050112)">Islami Bank Bangladesh PLC (A/C 2050112) - এলেঙ্গা শাখা</option>
                 <option value="Dutch-Bangla Bank PLC (A/C 1102938)">Dutch-Bangla Bank PLC (A/C 1102938) - কালিহাতী শাখা</option>
@@ -245,18 +245,18 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">চেক নং / ডিপোজিট স্লিপ নং</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">চেক নং / ডিপোজিট স্লিপ নং</label>
               <input
                 type="text"
                 value={bankCheque}
                 onChange={(e) => setBankCheque(e.target.value)}
                 placeholder="যেমন: CQ-892019"
-                className="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-mono"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 {isBankWithdraw ? 'উত্তোলনকৃত টাকার পরিমাণ (৳) *' : 'জমার টাকার পরিমাণ (৳) *'}
               </label>
               <input
@@ -265,23 +265,23 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
                 onChange={(e) => setBankAmount(Number(e.target.value))}
                 min="10"
                 required
-                className="w-full rounded-xl border border-slate-300 p-2.5 text-base font-mono font-bold text-slate-900"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-base font-mono font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">লেনদেনের নোট / বিবরণ</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">লেনদেনের নোট / বিবরণ</label>
             <input
               type="text"
               value={bankNote}
               onChange={(e) => setBankNote(e.target.value)}
               placeholder="ব্যাংক লেনদেনের কারণ..."
-              className="w-full rounded-xl border border-slate-300 p-2.5 text-xs"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
-          <div className="flex justify-end gap-3 pt-3 border-t border-slate-100">
+          <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
             <Button variant="outline" type="button" onClick={() => navigateTo('/home/dashboard')}>
               বাতিল
             </Button>
@@ -297,39 +297,39 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
       {!isBankDeposit && !isBankWithdraw && (
         <div className="space-y-5">
           <div>
-            <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <h3 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
               ধাপ ১: উত্তোলনকারী সদস্য যাচাই ও লেজার অনুসন্ধান
             </h3>
             <GatekeeperLookup />
           </div>
 
-          <form onSubmit={handleMemberWithdrawSubmit} className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-5">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="font-bold text-slate-900 text-sm">
+          <form onSubmit={handleMemberWithdrawSubmit} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-5">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3">
+              <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                 ধাপ ২: {accountLabel} হতে উত্তোলনের বিবরণ
               </h3>
-              <code className="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-600 font-mono">{route}</code>
+              <code className="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 font-mono">{route}</code>
             </div>
 
             {/* Account Status Card */}
-            <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="bg-slate-50 dark:bg-slate-900/60 rounded-xl p-4 border border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <span className="text-slate-500 text-xs block">হিসাব খাত:</span>
-                <span className="font-bold text-slate-800 text-xs">{accountLabel}</span>
+                <span className="text-slate-500 dark:text-slate-400 text-xs block">হিসাব খাত:</span>
+                <span className="font-bold text-slate-800 dark:text-slate-200 text-xs">{accountLabel}</span>
               </div>
               <div>
-                <span className="text-slate-500 text-xs block">উত্তোলনযোগ্য সর্বোচ্চ স্থিতি:</span>
-                <span className="font-mono font-black text-emerald-700 text-base">{formatBDT(maxBalance)}</span>
+                <span className="text-slate-500 dark:text-slate-400 text-xs block">উত্তোলনযোগ্য সর্বোচ্চ স্থিতি:</span>
+                <span className="font-mono font-black text-emerald-700 dark:text-emerald-400 text-base">{formatBDT(maxBalance)}</span>
               </div>
               <div>
-                <span className="text-slate-500 text-xs block">উত্তোলন অনুমতি স্থিতি:</span>
+                <span className="text-slate-500 dark:text-slate-400 text-xs block">উত্তোলন অনুমতি স্থিতি:</span>
                 {gatekeeperMember?.generalLocked && !isSpecialWithdraw ? (
-                  <span className="inline-flex items-center gap-1 font-bold text-rose-700 text-xs bg-rose-100 px-2 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 font-bold text-rose-700 dark:text-rose-400 text-xs bg-rose-100 dark:bg-rose-950/60 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-900/60">
                     <Lock className="w-3.5 h-3.5" />
                     <span>উত্তোলন লক (Withdraw Off)</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 font-bold text-emerald-700 text-xs bg-emerald-100 px-2 py-0.5 rounded">
+                  <span className="inline-flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400 text-xs bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-900/60">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>উত্তোলন সচল (Withdraw On)</span>
                   </span>
@@ -338,15 +338,15 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
             </div>
 
             {gatekeeperMember?.generalLocked && !isSpecialWithdraw && (
-              <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-800 text-xs flex items-center gap-2 font-medium">
-                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+              <div className="p-3 bg-amber-50 dark:bg-amber-950/40 rounded-xl border border-amber-200 dark:border-amber-900/60 text-amber-800 dark:text-amber-300 text-xs flex items-center gap-2 font-medium">
+                <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>সতর্কতা: এই সদস্যের সাধারণ সঞ্চয় হিসাবটি লক করা আছে। সাধারণ সঞ্চয় তালিকা থেকে আনলক করুন।</span>
               </div>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   উত্তোলনকৃত টাকার পরিমাণ (৳) <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -356,15 +356,15 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
                   min="10"
                   max={maxBalance}
                   required
-                  className="w-full rounded-xl border border-slate-300 p-2.5 text-base font-mono font-bold text-slate-900 focus:ring-2 focus:ring-rose-500"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-base font-mono font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rose-500"
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">
                   সর্বোচ্চ উত্তোলনযোগ্য: {formatBDT(maxBalance)}
                 </span>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   ভাউচার নোট বা কারণ
                 </label>
                 <input
@@ -372,12 +372,12 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
                   value={withdrawNote}
                   onChange={(e) => setWithdrawNote(e.target.value)}
                   placeholder="উত্তোলনের কারণ বা বিবরণ..."
-                  className="w-full rounded-xl border border-slate-300 p-2.5 text-xs"
+                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100">
+            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
               <Button variant="outline" type="button" onClick={() => navigateTo('/home/dashboard')}>
                 বাতিল
               </Button>

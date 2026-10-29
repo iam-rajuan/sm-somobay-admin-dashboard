@@ -69,19 +69,19 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
       'নতুন সমিতি / কেন্দ্র যোগ (Add Somity Center)',
       <div className="space-y-4 text-xs">
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">কেন্দ্রের নাম *</label>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">কেন্দ্রের নাম *</label>
           <input
             type="text"
             id="newCenterName"
             placeholder="যেমন: এলেঙ্গা পূর্ব পাড়া সমিতি"
-            className="w-full rounded-lg border border-slate-300 p-2 text-xs"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">মিটিং বার (Day)</label>
-            <select id="newCenterDay" className="w-full rounded-lg border border-slate-300 p-2 text-xs bg-white">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">মিটিং বার (Day)</label>
+            <select id="newCenterDay" className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
               <option value="Saturday">শনিবার (Saturday)</option>
               <option value="Sunday">রবিবার (Sunday)</option>
               <option value="Monday">সোমবার (Monday)</option>
@@ -92,17 +92,17 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">ফিল্ড অফিসার</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ফিল্ড অফিসার</label>
             <input
               type="text"
               id="newCenterOfficer"
               defaultValue="মোঃ আনিসুর রহমান"
-              className="w-full rounded-lg border border-slate-300 p-2 text-xs"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
         </div>
 
-        <div className="flex justify-end gap-2 pt-2 border-t">
+        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
           <Button variant="outline" size="sm" onClick={closeModal}>বাতিল</Button>
           <Button
             size="sm"
@@ -139,16 +139,16 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <div>
-          <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <Settings className="w-4 h-4" />
             <span>সফটওয়্যার প্রাথমিক কনফিগারেশন শাখা (Primary Setup)</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
             মাস্টার সেটআপ ও প্রাথমিক কনফিগারেশন ({route})
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             শাখা, কেন্দ্র/সমিতি, কর্মকর্তা, ব্যাংক হিসাব, ঋণ/সঞ্চয় স্কিম ও এসএমএস এপিআই কনফিগারেশন।
           </p>
         </div>
@@ -164,21 +164,21 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
       </div>
 
       {/* Tabs */}
-      <div className="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-2 overflow-x-auto text-xs font-semibold custom-scrollbar">
+      <div className="bg-white dark:bg-[#0f172a] p-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center gap-2 overflow-x-auto text-xs font-semibold custom-scrollbar">
         {tabs.map((t) => (
           <button
             key={t.id}
             onClick={() => setActiveTab(t.id)}
-            className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
               activeTab === t.id
                 ? 'bg-emerald-700 text-white shadow-xs font-bold'
-                : 'text-slate-600 hover:bg-slate-100'
+                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80'
             }`}
           >
             <span>{t.label}</span>
             <span
               className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                activeTab === t.id ? 'bg-emerald-800 text-emerald-100' : 'bg-slate-200 text-slate-700'
+                activeTab === t.id ? 'bg-emerald-800 text-emerald-100' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
               }`}
             >
               {t.count}
@@ -189,16 +189,16 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 1. Somity Centers (/primary/somity_list) */}
       {activeTab === 'somity' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-          <div className="p-4 bg-slate-50 border-b flex items-center justify-between">
-            <h3 className="font-bold text-slate-900 text-xs sm:text-sm">
+        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div className="p-4 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <h3 className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
               নিবন্ধিত সমিতি / কেন্দ্র তালিকা (/primary/somity_list)
             </h3>
-            <span className="text-xs text-emerald-700 font-bold">মোট কেন্দ্র: {SOMITY_CENTERS.length} টি</span>
+            <span className="text-xs text-emerald-700 dark:text-emerald-400 font-bold">মোট কেন্দ্র: {SOMITY_CENTERS.length} টি</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-900 text-white font-bold">
+              <thead className="bg-slate-900 dark:bg-slate-800 text-white font-bold">
                 <tr>
                   <th className="p-3">কেন্দ্র নং</th>
                   <th className="p-3">কেন্দ্রের নাম</th>
@@ -209,17 +209,17 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
                   <th className="p-3">স্ট্যাটাস</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {SOMITY_CENTERS.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-50 transition">
-                    <td className="p-3 font-mono font-bold text-emerald-800">{c.centerNo} ({c.id})</td>
-                    <td className="p-3 font-semibold text-slate-900">{c.name}</td>
-                    <td className="p-3 font-medium text-slate-700">{c.meetingDay}</td>
-                    <td className="p-3 text-slate-600">{c.fieldOfficer}</td>
-                    <td className="p-3 font-bold text-slate-800">{c.totalMembers} জন</td>
-                    <td className="p-3 font-mono text-slate-500">MB</td>
+                  <tr key={c.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                    <td className="p-3 font-mono font-bold text-emerald-800 dark:text-emerald-400">{c.centerNo} ({c.id})</td>
+                    <td className="p-3 font-semibold text-slate-900 dark:text-white">{c.name}</td>
+                    <td className="p-3 font-medium text-slate-700 dark:text-slate-300">{c.meetingDay}</td>
+                    <td className="p-3 text-slate-600 dark:text-slate-400">{c.fieldOfficer}</td>
+                    <td className="p-3 font-bold text-slate-800 dark:text-slate-200">{c.totalMembers} জন</td>
+                    <td className="p-3 font-mono text-slate-500 dark:text-slate-400">MB</td>
                     <td className="p-3">
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">
                         সক্রিয়
                       </span>
                     </td>
@@ -235,21 +235,21 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
       {activeTab === 'branch' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {BRANCHES.map((b) => (
-            <div key={b.code} className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs space-y-3">
+            <div key={b.code} className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono font-bold text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">
+                <span className="font-mono font-bold text-xs bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
                   শাখা কোড: {b.code}
                 </span>
-                <span className="text-[11px] text-emerald-600 font-bold flex items-center gap-1">
+                <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" /> সক্রিয় অনলাইন
                 </span>
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 text-base">{b.name}</h4>
-                <p className="text-xs text-slate-500 mt-1">{b.address}</p>
-                <p className="text-xs font-mono text-slate-600 mt-0.5">মোবাইল: {b.phone}</p>
+                <h4 className="font-bold text-slate-900 dark:text-white text-base">{b.name}</h4>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{b.address}</p>
+                <p className="text-xs font-mono text-slate-600 dark:text-slate-400 mt-0.5">মোবাইল: {b.phone}</p>
               </div>
-              <div className="pt-2 border-t text-[11px] text-slate-400">
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-400 dark:text-slate-500">
                 শাখা ব্যবস্থাপক: মোঃ কামরুল হাসান
               </div>
             </div>
@@ -259,108 +259,126 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 3. Staff (/primary/staff_list) */}
       {activeTab === 'staff' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-          <div className="p-4 bg-slate-50 border-b flex items-center justify-between">
-            <h3 className="font-bold text-slate-900 text-xs sm:text-sm">
+        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div className="p-4 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <h3 className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
               কর্মকর্তা ও মাঠ কর্মী তালিকা (/primary/staff_list)
             </h3>
-            <span className="text-xs text-slate-500 font-medium">দায়িত্ব ও কেন্দ্র বণ্টন</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">দায়িত্ব ও কেন্দ্র বণ্টন</span>
           </div>
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-900 text-white font-bold">
-              <tr>
-                <th className="p-3">কর্মকর্তার নাম</th>
-                <th className="p-3">পদবি</th>
-                <th className="p-3">শাখা</th>
-                <th className="p-3">মোবাইল</th>
-                <th className="p-3">নিযুক্ত কেন্দ্রসমূহ</th>
-                <th className="p-3">স্ট্যাটাস</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200">
-              <tr className="hover:bg-slate-50">
-                <td className="p-3 font-bold text-slate-900">মোঃ আনিসুর রহমান</td>
-                <td className="p-3 text-slate-700">সিনিয়র ফিল্ড অফিসার</td>
-                <td className="p-3">এলেঙ্গা প্রধান শাখা</td>
-                <td className="p-3 font-mono">01712-345678</td>
-                <td className="p-3 text-slate-600">এলেঙ্গা ১, ২ ও পৌজান কেন্দ্র</td>
-                <td className="p-3"><span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">কর্মরত</span></td>
-              </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3 font-bold text-slate-900">মোঃ জসিম উদ্দিন</td>
-                <td className="p-3 text-slate-700">ফিল্ড অফিসার</td>
-                <td className="p-3">এলেঙ্গা প্রধান শাখা</td>
-                <td className="p-3 font-mono">01823-456789</td>
-                <td className="p-3 text-slate-600">এলেঙ্গা বাজার সমিতি</td>
-                <td className="p-3"><span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">কর্মরত</span></td>
-              </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3 font-bold text-slate-900">কামাল হোসেন</td>
-                <td className="p-3 text-slate-700">মাঠ সহকারী</td>
-                <td className="p-3">এলেঙ্গা প্রধান শাখা</td>
-                <td className="p-3 font-mono">01799-887766</td>
-                <td className="p-3 text-slate-600">নারান্দিয়া কৃষক সমবায়</td>
-                <td className="p-3"><span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">কর্মরত</span></td>
-              </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3 font-bold text-slate-900">মোছাঃ ফাতেমা খাতুন</td>
-                <td className="p-3 text-slate-700">হিসাবরক্ষক (Accountant)</td>
-                <td className="p-3">এলেঙ্গা প্রধান শাখা</td>
-                <td className="p-3 font-mono">01934-567890</td>
-                <td className="p-3 text-slate-600">ক্যাশ কাউন্টার ও লেজার হিসাব</td>
-                <td className="p-3"><span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">কর্মরত</span></td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-900 dark:bg-slate-800 text-white font-bold">
+                <tr>
+                  <th className="p-3">কর্মকর্তার নাম</th>
+                  <th className="p-3">পদবি</th>
+                  <th className="p-3">শাখা</th>
+                  <th className="p-3">মোবাইল</th>
+                  <th className="p-3">নিযুক্ত কেন্দ্রসমূহ</th>
+                  <th className="p-3">স্ট্যাটাস</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                  <td className="p-3 font-bold text-slate-900 dark:text-white">মোঃ আনিসুর রহমান</td>
+                  <td className="p-3 text-slate-700 dark:text-slate-300">সিনিয়র ফিল্ড অফিসার</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">এলেঙ্গা প্রধান শাখা</td>
+                  <td className="p-3 font-mono text-slate-700 dark:text-slate-300">01712-345678</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">এলেঙ্গা ১, ২ ও পৌজান কেন্দ্র</td>
+                  <td className="p-3">
+                    <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">
+                      কর্মরত
+                    </span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                  <td className="p-3 font-bold text-slate-900 dark:text-white">মোঃ জসিম উদ্দিন</td>
+                  <td className="p-3 text-slate-700 dark:text-slate-300">ফিল্ড অফিসার</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">এলেঙ্গা প্রধান শাখা</td>
+                  <td className="p-3 font-mono text-slate-700 dark:text-slate-300">01823-456789</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">এলেঙ্গা বাজার সমিতি</td>
+                  <td className="p-3">
+                    <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">
+                      কর্মরত
+                    </span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                  <td className="p-3 font-bold text-slate-900 dark:text-white">কামাল হোসেন</td>
+                  <td className="p-3 text-slate-700 dark:text-slate-300">মাঠ সহকারী</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">এলেঙ্গা প্রধান শাখা</td>
+                  <td className="p-3 font-mono text-slate-700 dark:text-slate-300">01799-887766</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">নারান্দিয়া কৃষক সমবায়</td>
+                  <td className="p-3">
+                    <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">
+                      কর্মরত
+                    </span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                  <td className="p-3 font-bold text-slate-900 dark:text-white">মোছাঃ ফাতেমা খাতুন</td>
+                  <td className="p-3 text-slate-700 dark:text-slate-300">হিসাবরক্ষক (Accountant)</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">এলেঙ্গা প্রধান শাখা</td>
+                  <td className="p-3 font-mono text-slate-700 dark:text-slate-300">01934-567890</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">ক্যাশ কাউন্টার ও লেজার হিসাব</td>
+                  <td className="p-3">
+                    <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">
+                      কর্মরত
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
       {/* 4. Commercial Banks (/primary/bank_list) */}
       {activeTab === 'bank' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs space-y-2">
-            <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase">
+          <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-2">
+            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs uppercase">
               <Landmark className="w-4 h-4" />
               <span>বাণিজ্যিক ব্যাংক হিসাব ১ (/primary/bank_list)</span>
             </div>
-            <h4 className="font-bold text-slate-900 text-base">Islami Bank Bangladesh PLC</h4>
-            <p className="text-xs text-slate-600 font-mono">হিসাব নম্বর: 20501129482019 • এলেঙ্গা শাখা, কালিহাতী</p>
-            <div className="pt-2 text-xs text-slate-500">অনলাইন সিডি হিসাব • চেকবুক ও আরটিজিএস সুবিধা সংযুক্ত</div>
+            <h4 className="font-bold text-slate-900 dark:text-white text-base">Islami Bank Bangladesh PLC</h4>
+            <p className="text-xs text-slate-600 dark:text-slate-400 font-mono">হিসাব নম্বর: 20501129482019 • এলেঙ্গা শাখা, কালিহাতী</p>
+            <div className="pt-2 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">অনলাইন সিডি হিসাব • চেকবুক ও আরটিজিএস সুবিধা সংযুক্ত</div>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs space-y-2">
-            <div className="flex items-center gap-2 text-sky-700 font-bold text-xs uppercase">
+          <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-2">
+            <div className="flex items-center gap-2 text-sky-700 dark:text-sky-400 font-bold text-xs uppercase">
               <Landmark className="w-4 h-4" />
               <span>বাণিজ্যিক ব্যাংক হিসাব ২ (/primary/bank_list)</span>
             </div>
-            <h4 className="font-bold text-slate-900 text-base">Dutch-Bangla Bank PLC</h4>
-            <p className="text-xs text-slate-600 font-mono">হিসাব নম্বর: 1102938491028 • টাঙ্গাইল কর্পোরেট শাখা</p>
-            <div className="pt-2 text-xs text-slate-500">চলতি হিসাব • নগদ ডিপোজিট ও স্থানান্তর</div>
+            <h4 className="font-bold text-slate-900 dark:text-white text-base">Dutch-Bangla Bank PLC</h4>
+            <p className="text-xs text-slate-600 dark:text-slate-400 font-mono">হিসাব নম্বর: 1102938491028 • টাঙ্গাইল কর্পোরেট শাখা</p>
+            <div className="pt-2 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">চলতি হিসাব • নগদ ডিপোজিট ও স্থানান্তর</div>
           </div>
         </div>
       )}
 
       {/* 5. Directors (/primary/director_list) */}
       {activeTab === 'director' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
-          <h3 className="font-bold text-slate-900 text-sm border-b pb-2">
+        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 space-y-4">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             নির্বাহী পরিচালনা পর্ষদ তালিকা (/primary/director_list)
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3 bg-slate-50 rounded-xl border">
-              <div className="font-bold text-slate-900 text-xs">আলহাজ মোঃ নজরুল ইসলাম</div>
-              <div className="text-[11px] text-emerald-700 font-semibold">সভাপতি (President)</div>
-              <div className="text-[10px] text-slate-500 mt-1">শেয়ার মূলধন: ৳২,০০,০০০</div>
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+              <div className="font-bold text-slate-900 dark:text-white text-xs">আলহাজ মোঃ নজরুল ইসলাম</div>
+              <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">সভাপতি (President)</div>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">শেয়ার মূলধন: ৳২,০০,০০০</div>
             </div>
-            <div className="p-3 bg-slate-50 rounded-xl border">
-              <div className="font-bold text-slate-900 text-xs">মোঃ কামরুল হাসান</div>
-              <div className="text-[11px] text-sky-700 font-semibold">সাধারণ সম্পাদক (Secretary)</div>
-              <div className="text-[10px] text-slate-500 mt-1">শেয়ার মূলধন: ৳১,৫০,০০০</div>
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+              <div className="font-bold text-slate-900 dark:text-white text-xs">মোঃ কামরুল হাসান</div>
+              <div className="text-[11px] text-sky-700 dark:text-sky-400 font-semibold">সাধারণ সম্পাদক (Secretary)</div>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">শেয়ার মূলধন: ৳১,৫০,০০০</div>
             </div>
-            <div className="p-3 bg-slate-50 rounded-xl border">
-              <div className="font-bold text-slate-900 text-xs">মোঃ শহিদুল ইসলাম</div>
-              <div className="text-[11px] text-amber-700 font-semibold">কোষাধ্যক্ষ (Treasurer)</div>
-              <div className="text-[10px] text-slate-500 mt-1">শেয়ার মূলধন: ৳১,০০,০০০</div>
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+              <div className="font-bold text-slate-900 dark:text-white text-xs">মোঃ শহিদুল ইসলাম</div>
+              <div className="text-[11px] text-amber-700 dark:text-amber-400 font-semibold">কোষাধ্যক্ষ (Treasurer)</div>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">শেয়ার মূলধন: ৳১,০০,০০০</div>
             </div>
           </div>
         </div>
@@ -368,18 +386,18 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 6. Loan Categories (/primary/loan_category) */}
       {activeTab === 'loan_category' && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs space-y-3">
-          <h3 className="font-bold text-slate-900 text-sm border-b pb-2">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             অনুমোদিত ঋণ ক্যাটাগরি কনফিগারেশন (/primary/loan_category)
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {LOAN_CATEGORIES.map((cat, idx) => (
-              <div key={idx} className="p-3 rounded-xl border bg-slate-50 flex items-center justify-between">
+              <div key={idx} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between">
                 <div>
-                  <div className="font-bold text-slate-800 text-xs">{idx + 1}. {cat}</div>
-                  <div className="text-[10px] text-slate-500">অনুমোদিত মেয়াদ: ৪৬ সপ্তাহ / ১২ মাস • মুনাফা হার: ১২-১৫%</div>
+                  <div className="font-bold text-slate-800 dark:text-slate-200 text-xs">{idx + 1}. {cat}</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">অনুমোদিত মেয়াদ: ৪৬ সপ্তাহ / ১২ মাস • মুনাফা হার: ১২-১৫%</div>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800/60">
                   সক্রিয়
                 </span>
               </div>
@@ -390,18 +408,18 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 7. DPS Schemes (/primary/dps_scheme) */}
       {activeTab === 'dps_scheme' && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs space-y-3">
-          <h3 className="font-bold text-slate-900 text-sm border-b pb-2">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             ডিপিএস স্কিম ও মুনাফা তালিকা (/primary/dps_scheme)
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {DPS_SCHEMES.map((scheme, idx) => (
-              <div key={idx} className="p-3 rounded-xl border bg-slate-50 flex items-center justify-between">
+              <div key={idx} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between">
                 <div>
-                  <div className="font-bold text-slate-800 text-xs">{scheme}</div>
-                  <div className="text-[10px] text-slate-500">মেয়াদ: ৩/৫/১০ বছর • প্রক্ষেপিত চক্রবৃদ্ধি মুনাফা হার: ১০-১২%</div>
+                  <div className="font-bold text-slate-800 dark:text-slate-200 text-xs">{scheme}</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">মেয়াদ: ৩/৫/১০ বছর • প্রক্ষেপিত চক্রবৃদ্ধি মুনাফা হার: ১০-১২%</div>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-400 text-[10px] font-bold border border-blue-200 dark:border-blue-850">
                   স্ট্যান্ডার্ড
                 </span>
               </div>
@@ -412,18 +430,18 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 8. FDR Schemes (/primary/fdr_scheme) */}
       {activeTab === 'fdr_scheme' && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs space-y-3">
-          <h3 className="font-bold text-slate-900 text-sm border-b pb-2">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             এফডিআর স্থায়ী আমানত স্কিম (/primary/fdr_scheme)
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {FDR_SCHEMES.map((scheme, idx) => (
-              <div key={idx} className="p-3 rounded-xl border bg-slate-50 flex items-center justify-between">
+              <div key={idx} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between">
                 <div>
-                  <div className="font-bold text-slate-800 text-xs">{scheme}</div>
-                  <div className="text-[10px] text-slate-500">ন্যূনতম জমার পরিমাণ: ৫০,০০০ টাকা • মুনাফা: প্রতি মাসে অথবা মেয়াদান্তে</div>
+                  <div className="font-bold text-slate-800 dark:text-slate-200 text-xs">{scheme}</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">ন্যূনতম জমার পরিমাণ: ৫০,০০০ টাকা • মুনাফা: প্রতি মাসে অথবা মেয়াদান্তে</div>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-400 text-[10px] font-bold border border-purple-200 dark:border-purple-850">
                   স্থায়ী আমানত
                 </span>
               </div>
@@ -434,15 +452,15 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 9. Voucher Categories (/primary/voucher_category) */}
       {activeTab === 'voucher_category' && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs space-y-3">
-          <h3 className="font-bold text-slate-900 text-sm border-b pb-2">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             ভাউচার ও খতিয়ান ক্যাটাগরি (/primary/voucher_category)
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {VOUCHER_CATEGORIES.map((vc, idx) => (
-              <div key={idx} className="p-2.5 rounded-xl border bg-slate-50 text-xs font-medium text-slate-800 flex items-center justify-between">
+              <div key={idx} className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center justify-between">
                 <span>{vc}</span>
-                <span className="text-[10px] font-mono text-slate-400">#GL-{100 + idx}</span>
+                <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500">#GL-{100 + idx}</span>
               </div>
             ))}
           </div>
@@ -451,26 +469,26 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 10. Out Loans (/primary/out_loan) */}
       {activeTab === 'out_loan' && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs space-y-3">
-          <h3 className="font-bold text-slate-900 text-sm border-b pb-2">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             বহিঃঋণ ব্যাংক ও প্রাতিষ্ঠানিক ফান্ডিং সেটআপ (/primary/out_loan)
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 bg-slate-50 rounded-xl border space-y-2">
+            <div className="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-900 text-xs">PKSF (পল্লী কর্ম-সহায়ক ফাউন্ডেশন)</span>
-                <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">অনুমোদিত</span>
+                <span className="font-bold text-slate-900 dark:text-white text-xs">PKSF (পল্লী কর্ম-সহায়ক ফাউন্ডেশন)</span>
+                <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800/60">অনুমোদিত</span>
               </div>
-              <p className="text-xs text-slate-600">রেভলভিং রিফাইন্যান্স লাইন • বাৎসরিক সার্ভিস চার্জ: ৪.৫%</p>
-              <div className="text-[11px] font-mono text-slate-500">স্বাক্ষরিত সীমা: ৫০,০০,০০০ টাকা</div>
+              <p className="text-xs text-slate-600 dark:text-slate-400">রেভলভিং রিফাইন্যান্স লাইন • বাৎসরিক সার্ভিস চার্জ: ৪.৫%</p>
+              <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">স্বাক্ষরিত সীমা: ৫০,০০,০০০ টাকা</div>
             </div>
-            <div className="p-4 bg-slate-50 rounded-xl border space-y-2">
+            <div className="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-900 text-xs">Sonali Bank PLC (SME Credit Line)</span>
-                <span className="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">সক্রিয়</span>
+                <span className="font-bold text-slate-900 dark:text-white text-xs">Sonali Bank PLC (SME Credit Line)</span>
+                <span className="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-400 text-[10px] font-bold border border-sky-200 dark:border-sky-800/60">সক্রিয়</span>
               </div>
-              <p className="text-xs text-slate-600">প্রাতিষ্ঠানিক ঋণ সীমা • বাৎসরিক সুদ: ৮%</p>
-              <div className="text-[11px] font-mono text-slate-500">স্বাক্ষরিত সীমা: ৩০,০০,০০০ টাকা</div>
+              <p className="text-xs text-slate-600 dark:text-slate-400">প্রাতিষ্ঠানিক ঋণ সীমা • বাৎসরিক সুদ: ৮%</p>
+              <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">স্বাক্ষরিত সীমা: ৩০,০০,০০০ টাকা</div>
             </div>
           </div>
         </div>
@@ -478,84 +496,86 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 11. Holiday List (/primary/holiday_list) */}
       {activeTab === 'holidays' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-          <div className="p-4 bg-slate-50 border-b flex items-center justify-between">
-            <h3 className="font-bold text-slate-900 text-xs sm:text-sm">
+        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div className="p-4 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <h3 className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
               সরকারী ও সমবায় ছুটির বার্ষিক ক্যালেন্ডার (/primary/holiday_list)
             </h3>
-            <span className="text-xs text-slate-500">সাপ্তাহিক ছুটি: শুক্রবার</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">সাপ্তাহিক ছুটি: শুক্রবার</span>
           </div>
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-900 text-white font-bold">
-              <tr>
-                <th className="p-3">ছুটির নাম</th>
-                <th className="p-3">তারিখ</th>
-                <th className="p-3">দিন</th>
-                <th className="p-3">ধরণ</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200">
-              <tr className="hover:bg-slate-50">
-                <td className="p-3 font-semibold text-slate-900">আন্তর্জাতিক মাতৃভাষা দিবস</td>
-                <td className="p-3 font-mono text-slate-600">21 Feb 2026</td>
-                <td className="p-3 text-slate-600">শনিবার</td>
-                <td className="p-3"><span className="px-2 py-0.5 rounded bg-slate-100 font-bold text-[10px]">জাতীয় ছুটি</span></td>
-              </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3 font-semibold text-slate-900">স্বাধীনতা ও জাতীয় দিবস</td>
-                <td className="p-3 font-mono text-slate-600">26 Mar 2026</td>
-                <td className="p-3 text-slate-600">বৃহস্পতিবার</td>
-                <td className="p-3"><span className="px-2 py-0.5 rounded bg-slate-100 font-bold text-[10px]">জাতীয় ছুটি</span></td>
-              </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3 font-semibold text-slate-900">পবিত্র ঈদুল ফিতর</td>
-                <td className="p-3 font-mono text-slate-600">20-22 Mar 2026</td>
-                <td className="p-3 text-slate-600">শুক্রবার-রবিবার</td>
-                <td className="p-3"><span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">ধর্মীয় ছুটি</span></td>
-              </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3 font-semibold text-slate-900">জাতীয় সমবায় দিবস</td>
-                <td className="p-3 font-mono text-slate-600">07 Nov 2026</td>
-                <td className="p-3 text-slate-600">শনিবার</td>
-                <td className="p-3"><span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">সমবায় দিবস</span></td>
-              </tr>
-              <tr className="hover:bg-slate-50">
-                <td className="p-3 font-semibold text-slate-900">বিজয় দিবস</td>
-                <td className="p-3 font-mono text-slate-600">16 Dec 2026</td>
-                <td className="p-3 text-slate-600">বুধবার</td>
-                <td className="p-3"><span className="px-2 py-0.5 rounded bg-slate-100 font-bold text-[10px]">জাতীয় ছুটি</span></td>
-              </tr>
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-900 dark:bg-slate-800 text-white font-bold">
+                <tr>
+                  <th className="p-3">ছুটির নাম</th>
+                  <th className="p-3">তারিখ</th>
+                  <th className="p-3">দিন</th>
+                  <th className="p-3">ধরণ</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                  <td className="p-3 font-semibold text-slate-900 dark:text-white">আন্তর্জাতিক মাতৃভাষা দিবস</td>
+                  <td className="p-3 font-mono text-slate-600 dark:text-slate-400">21 Feb 2026</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">শনিবার</td>
+                  <td className="p-3"><span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 font-bold text-[10px]">জাতীয় ছুটি</span></td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                  <td className="p-3 font-semibold text-slate-900 dark:text-white">স্বাধীনতা ও জাতীয় দিবস</td>
+                  <td className="p-3 font-mono text-slate-600 dark:text-slate-400">26 Mar 2026</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">বৃহস্পতিবার</td>
+                  <td className="p-3"><span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 font-bold text-[10px]">জাতীয় ছুটি</span></td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                  <td className="p-3 font-semibold text-slate-900 dark:text-white">পবিত্র ঈদুল ফিতর</td>
+                  <td className="p-3 font-mono text-slate-600 dark:text-slate-400">20-22 Mar 2026</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">শুক্রবার-রবিবার</td>
+                  <td className="p-3"><span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 font-bold text-[10px]">ধর্মীয় ছুটি</span></td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                  <td className="p-3 font-semibold text-slate-900 dark:text-white">জাতীয় সমবায় দিবস</td>
+                  <td className="p-3 font-mono text-slate-600 dark:text-slate-400">07 Nov 2026</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">শনিবার</td>
+                  <td className="p-3"><span className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-400 font-bold text-[10px]">সমবায় দিবস</span></td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                  <td className="p-3 font-semibold text-slate-900 dark:text-white">বিজয় দিবস</td>
+                  <td className="p-3 font-mono text-slate-600 dark:text-slate-400">16 Dec 2026</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">বুধবার</td>
+                  <td className="p-3"><span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300 font-bold text-[10px]">জাতীয় ছুটি</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
       {/* 12. User Types & Permissions (/primary/user_type) */}
       {activeTab === 'user_type' && (
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs space-y-4">
-          <h3 className="font-bold text-slate-900 text-sm border-b pb-2">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             ব্যবহারকারী পদবি ও পারমিশন ম্যাট্রিক্স (/primary/user_type)
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-            <div className="p-3 bg-slate-50 rounded-xl border space-y-1.5">
-              <div className="font-bold text-slate-900 text-xs">Super Admin</div>
-              <div className="text-[10px] text-slate-500">পূর্ণাঙ্গ সফটওয়্যার নিয়ন্ত্রণ, অডিট ও ব্যাকআপ সুবিধা</div>
-              <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[10px] inline-block">সম্পূর্ণ অ্যাক্সেস</span>
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div className="font-bold text-slate-900 dark:text-white text-xs">Super Admin</div>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400">পূর্ণাঙ্গ সফটওয়্যার নিয়ন্ত্রণ, অডিট ও ব্যাকআপ সুবিধা</div>
+              <span className="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-400 font-bold text-[10px] inline-block border border-rose-200 dark:border-rose-900/60">সম্পূর্ণ অ্যাক্সেস</span>
             </div>
-            <div className="p-3 bg-slate-50 rounded-xl border space-y-1.5">
-              <div className="font-bold text-slate-900 text-xs">Manager / সচিব</div>
-              <div className="text-[10px] text-slate-500">ঋণ অনুমোদন, ভাউচার যাচাই ও লাভ বণ্টন এক্সেস</div>
-              <span className="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-[10px] inline-block">ম্যানেজারিয়াল</span>
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div className="font-bold text-slate-900 dark:text-white text-xs">Manager / সচিব</div>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400">ঋণ অনুমোদন, ভাউচার যাচাই ও লাভ বণ্টন এক্সেস</div>
+              <span className="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-400 font-bold text-[10px] inline-block border border-sky-200 dark:border-sky-900/60">ম্যানেজারিয়াল</span>
             </div>
-            <div className="p-3 bg-slate-50 rounded-xl border space-y-1.5">
-              <div className="font-bold text-slate-900 text-xs">Accountant / ক্যাশিয়ার</div>
-              <div className="text-[10px] text-slate-500">দৈনিক কালেকশন, উত্তোলন ও ক্যাশ বই এন্ট্রি</div>
-              <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px] inline-block">লেনদেন এন্ট্রি</span>
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div className="font-bold text-slate-900 dark:text-white text-xs">Accountant / ক্যাশিয়ার</div>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400">দৈনিক কালেকশন, উত্তোলন ও ক্যাশ বই এন্ট্রি</div>
+              <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 font-bold text-[10px] inline-block border border-emerald-200 dark:border-emerald-900/60">লেনদেন এন্ট্রি</span>
             </div>
-            <div className="p-3 bg-slate-50 rounded-xl border space-y-1.5">
-              <div className="font-bold text-slate-900 text-xs">Field Officer</div>
-              <div className="text-[10px] text-slate-500">মাঠ কালেকশন শীট, কিস্তি আদায় ও নোটিশ দেখা</div>
-              <span className="px-2 py-0.5 rounded bg-slate-200 text-slate-800 font-bold text-[10px] inline-block">মাঠ পর্যায়</span>
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div className="font-bold text-slate-900 dark:text-white text-xs">Field Officer</div>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400">মাঠ কালেকশন শীট, কিস্তি আদায় ও নোটিশ দেখা</div>
+              <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-300 font-bold text-[10px] inline-block border border-slate-300 dark:border-slate-700">মাঠ পর্যায়</span>
             </div>
           </div>
         </div>
@@ -563,21 +583,21 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 13. SMS Settings (/primary/sms_settings) */}
       {activeTab === 'sms_settings' && (
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-4 text-xs">
-          <div className="flex items-center justify-between border-b pb-3">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-emerald-600" />
+        <div className="bg-white dark:bg-[#0f172a] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4 text-xs">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <MessageSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>এসএমএস এপিআই ও গেটওয়ে কনফিগারেশন (/primary/sms_settings)</span>
             </h3>
-            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">
+            <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">
               গেটওয়ে সক্রিয়
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">এসএমএস গেটওয়ে প্রোভাইডার</label>
-              <select className="w-full rounded-xl border border-slate-300 p-2 text-xs bg-white">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">এসএমএস গেটওয়ে প্রোভাইডার</label>
+              <select className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 <option value="mimsms">MiMSMS Bangladesh (Masking & Non-masking)</option>
                 <option value="greenweb">Greenweb SMS Gateway</option>
                 <option value="onnorokom">Onnorokom SMS Gateway</option>
@@ -585,26 +605,26 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">অফিসিয়াল সেন্ডার আইডি (Sender ID / Masking)</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">অফিসিয়াল সেন্ডার আইডি (Sender ID / Masking)</label>
               <input
                 type="text"
                 defaultValue="SMSOMOBAY"
-                className="w-full rounded-xl border border-slate-300 p-2 text-xs font-mono text-slate-800"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2 text-xs font-mono text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">API Key / Secret Token</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">API Key / Secret Token</label>
               <input
                 type="password"
                 defaultValue="sms_live_key_98234823498234"
-                className="w-full rounded-xl border border-slate-300 p-2 text-xs font-mono text-slate-800"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2 text-xs font-mono text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">বর্তমান এসএমএস ব্যালেন্স</label>
-              <div className="p-2 bg-slate-50 border rounded-xl font-bold font-mono text-emerald-700 text-sm">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">বর্তমান এসএমএস ব্যালেন্স</label>
+              <div className="p-2 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl font-bold font-mono text-emerald-700 dark:text-emerald-400 text-sm">
                 ২,৪৫০ টি অবশিষ্ট (ট্যারিফ: ৳০.৩৫ / এসএমএস)
               </div>
             </div>
@@ -624,34 +644,34 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 14. Organization Settings (/primary/settings) */}
       {activeTab === 'org' && (
-        <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-4 text-xs">
-          <h3 className="font-bold text-slate-900 text-base border-b pb-2">
+        <div className="bg-white dark:bg-[#0f172a] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-4 text-xs">
+          <h3 className="font-bold text-slate-900 dark:text-white text-base border-b border-slate-100 dark:border-slate-800 pb-2">
             সমিতির প্রাতিষ্ঠানিক তথ্য ও লাইসেন্স প্রোফাইল (/primary/settings)
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <span className="text-slate-500 block">সংগঠনের নাম (বাংলা):</span>
-              <strong className="text-sm text-slate-900">{ORGANIZATION_PROFILE.nameBn}</strong>
+              <span className="text-slate-500 dark:text-slate-400 block">সংগঠনের নাম (বাংলা):</span>
+              <strong className="text-sm text-slate-900 dark:text-white">{ORGANIZATION_PROFILE.nameBn}</strong>
             </div>
             <div>
-              <span className="text-slate-500 block">Organization Name (English):</span>
-              <strong className="text-sm text-slate-900">{ORGANIZATION_PROFILE.nameEn}</strong>
+              <span className="text-slate-500 dark:text-slate-400 block">Organization Name (English):</span>
+              <strong className="text-sm text-slate-900 dark:text-white">{ORGANIZATION_PROFILE.nameEn}</strong>
             </div>
             <div>
-              <span className="text-slate-500 block">সরকারী নিবন্ধন নম্বর:</span>
-              <strong className="text-sm font-mono text-emerald-800">{ORGANIZATION_PROFILE.regNumber} ({ORGANIZATION_PROFILE.regGovt})</strong>
+              <span className="text-slate-500 dark:text-slate-400 block">সরকারী নিবন্ধন নম্বর:</span>
+              <strong className="text-sm font-mono text-emerald-800 dark:text-emerald-400">{ORGANIZATION_PROFILE.regNumber} ({ORGANIZATION_PROFILE.regGovt})</strong>
             </div>
             <div>
-              <span className="text-slate-500 block">অনুমোদনকারী কর্তৃপক্ষ:</span>
-              <strong className="text-sm text-slate-900">{ORGANIZATION_PROFILE.regGovt}</strong>
+              <span className="text-slate-500 dark:text-slate-400 block">অনুমোদনকারী কর্তৃপক্ষ:</span>
+              <strong className="text-sm text-slate-900 dark:text-white">{ORGANIZATION_PROFILE.regGovt}</strong>
             </div>
             <div>
-              <span className="text-slate-500 block">প্রধান কার্যালয়:</span>
-              <strong className="text-sm text-slate-900">{ORGANIZATION_PROFILE.headOffice}</strong>
+              <span className="text-slate-500 dark:text-slate-400 block">প্রধান কার্যালয়:</span>
+              <strong className="text-sm text-slate-900 dark:text-white">{ORGANIZATION_PROFILE.headOffice}</strong>
             </div>
             <div>
-              <span className="text-slate-500 block">পাসবই অফিশিয়াল শিরোনাম:</span>
-              <strong className="text-sm text-emerald-700">{ORGANIZATION_PROFILE.passbookTitle}</strong>
+              <span className="text-slate-500 dark:text-slate-400 block">পাসবই অফিশিয়াল শিরোনাম:</span>
+              <strong className="text-sm text-emerald-700 dark:text-emerald-400">{ORGANIZATION_PROFILE.passbookTitle}</strong>
             </div>
           </div>
         </div>

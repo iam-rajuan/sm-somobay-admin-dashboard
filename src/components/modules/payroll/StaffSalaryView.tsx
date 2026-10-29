@@ -19,37 +19,37 @@ export const StaffSalaryView: React.FC = () => {
     {
       key: 'id',
       header: 'বেতন ভাউচার নং',
-      render: (s) => <span className="font-mono font-bold text-slate-900 text-xs">{s.id}</span>,
+      render: (s) => <span className="font-mono font-bold text-slate-900 dark:text-white text-xs">{s.id}</span>,
     },
     {
       key: 'staffName',
       header: 'কর্মকর্তা / স্টাফের নাম',
       render: (s) => (
         <div>
-          <div className="font-bold text-slate-900 text-xs">{s.staffName}</div>
-          <div className="text-[10px] text-slate-400 font-mono">{s.month} {s.year}</div>
+          <div className="font-bold text-slate-900 dark:text-white text-xs">{s.staffName}</div>
+          <div className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">{s.month} {s.year}</div>
         </div>
       ),
     },
     {
       key: 'basic',
       header: 'মূল বেতন (Basic)',
-      render: (s) => <span className="font-mono text-slate-700 text-xs">{formatBDT(s.basic)}</span>,
+      render: (s) => <span className="font-mono text-slate-700 dark:text-slate-300 text-xs">{formatBDT(s.basic)}</span>,
     },
     {
       key: 'others',
       header: 'ভাতা ও অন্যান্য',
-      render: (s) => <span className="font-mono text-emerald-700 text-xs">+{formatBDT(s.others)}</span>,
+      render: (s) => <span className="font-mono text-emerald-700 dark:text-emerald-400 text-xs">+{formatBDT(s.others)}</span>,
     },
     {
       key: 'pf',
       header: 'পিএফ ও কর্তন (PF)',
-      render: (s) => <span className="font-mono text-rose-700 text-xs">-{formatBDT(s.pf + s.deduction)}</span>,
+      render: (s) => <span className="font-mono text-rose-700 dark:text-rose-400 text-xs">-{formatBDT(s.pf + s.deduction)}</span>,
     },
     {
       key: 'payable',
       header: 'নিট প্রদেয় বেতন',
-      render: (s) => <span className="font-bold text-slate-900 font-mono text-xs">{formatBDT(s.payable)}</span>,
+      render: (s) => <span className="font-bold text-slate-900 dark:text-white font-mono text-xs">{formatBDT(s.payable)}</span>,
     },
     {
       key: 'status',
@@ -68,7 +68,7 @@ export const StaffSalaryView: React.FC = () => {
           {s.status !== 'PAID' && (
             <button
               onClick={() => disburseSalary(s.id)}
-              className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition"
             >
               বিতরণ করুন
             </button>
@@ -80,16 +80,16 @@ export const StaffSalaryView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <div>
-          <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <Building className="w-4 h-4" />
             <span>এইচআর ও পেরোল ব্যবস্থাপনা</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
             {language === 'bn' ? 'কর্মকর্তা বেতন বিতরণ বিবরণী (Staff Salary Sheet)' : 'Staff Payroll Ledger'}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             মোট প্রদেয় বেতন তহবিল: {formatBDT(totalPayable)}
           </p>
         </div>

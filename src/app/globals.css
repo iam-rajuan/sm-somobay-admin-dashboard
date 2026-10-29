@@ -10,6 +10,13 @@
   --background-end-rgb: 248, 250, 252;
 }
 
+html.dark {
+  --foreground-rgb: 248, 250, 252;
+  --background-start-rgb: 6, 9, 17;
+  --background-end-rgb: 6, 9, 17;
+  color-scheme: dark;
+}
+
 body {
   color: rgb(var(--foreground-rgb));
   background: #f8fafc;
@@ -17,6 +24,11 @@ body {
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark body {
+  background: #060911;
+  color: #f8fafc;
 }
 
 /* Tabular figures for financial numbers & currencies */
@@ -46,7 +58,19 @@ th {
   background: #94a3b8;
 }
 
-/* Sidebar scrollbar (dark mode) */
+html.dark ::-webkit-scrollbar-track {
+  background: #090e1a;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Sidebar scrollbar */
 .custom-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: #334155 #090e1a;
@@ -70,7 +94,7 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
 }
 
 /* Print layout optimizations for official banking slips & passbooks */
@@ -98,6 +122,6 @@ textarea:focus {
     display: block !important;
   }
   .page-break {
-    page-break-before: always;
+    page-break-after: always;
   }
 }

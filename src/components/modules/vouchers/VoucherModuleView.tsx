@@ -108,11 +108,11 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">ভাউচার খাত / ক্যাটাগরি *</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ভাউচার খাত / ক্যাটাগরি *</label>
             <select
               defaultValue={defaultCat}
               id="vchCategory"
-              className="w-full rounded-lg border border-slate-300 p-2 text-xs bg-white font-medium"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               {isDirector ? (
                 <>
@@ -140,10 +140,10 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">কেন্দ্র / সমিতি নির্বাচন</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">কেন্দ্র / সমিতি নির্বাচন</label>
             <select
               id="vchSomity"
-              className="w-full rounded-lg border border-slate-300 p-2 text-xs bg-white"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               <option value="General Office">প্রধান কার্যালয় (General Office)</option>
               {SOMITY_LIST.map((s) => (
@@ -155,24 +155,24 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">প্রাপক / প্রদানকারী ব্যক্তি বা সদস্য</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">প্রাপক / প্রদানকারী ব্যক্তি বা সদস্য</label>
             <input
               type="text"
               id="vchCustomer"
               defaultValue={defaultCustomer}
               placeholder="ব্যক্তির নাম..."
-              className="w-full rounded-lg border border-slate-300 p-2 text-xs"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">টাকার পরিমাণ (৳) *</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">টাকার পরিমাণ (৳) *</label>
             <input
               type="number"
               defaultValue={defaultAmount}
               id="vchAmount"
               required
-              className="w-full rounded-lg border border-slate-300 p-2 text-base font-mono font-bold text-slate-900"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-base font-mono font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               min="1"
             />
           </div>
@@ -180,37 +180,37 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">অনুমোদনকারী কর্মকর্তা (Actor)</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">অনুমোদনকারী কর্মকর্তা (Actor)</label>
             <input
               type="text"
               id="vchActor"
               defaultValue="admin"
-              className="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">তারিখ (Date)</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">তারিখ (Date)</label>
             <input
               type="date"
               id="vchDate"
               defaultValue={new Date().toISOString().split('T')[0]}
-              className="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">মন্তব্য বা বিল ভাউচার বিবরণ</label>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">মন্তব্য বা বিল ভাউচার বিবরণ</label>
           <textarea
             id="vchNote"
             rows={2}
             placeholder="ভাউচারের কারণ বা বিল রেফারেন্স..."
-            className="w-full rounded-lg border border-slate-300 p-2 text-xs"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
           <Button variant="outline" size="sm" type="button" onClick={closeModal}>বাতিল</Button>
           <Button
             type="submit"
@@ -240,33 +240,33 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
     {
       key: 'id',
       header: 'ভাউচার আইডি',
-      render: (v) => <span className="font-mono font-bold text-slate-900 text-xs">{v.id}</span>,
+      render: (v) => <span className="font-mono font-bold text-slate-900 dark:text-white text-xs">{v.id}</span>,
     },
     {
       key: 'date',
       header: 'তারিখ',
-      render: (v) => <span className="text-slate-600 font-mono text-xs">{formatDate(v.date)}</span>,
+      render: (v) => <span className="text-slate-600 dark:text-slate-400 font-mono text-xs">{formatDate(v.date)}</span>,
     },
     {
       key: 'category',
       header: 'খাত / হেড',
-      render: (v) => <span className="font-semibold text-slate-800 text-xs">{v.category}</span>,
+      render: (v) => <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">{v.category}</span>,
     },
     {
       key: 'customer',
       header: 'প্রাপক / প্রদানকারী',
-      render: (v) => <span className="text-slate-700 text-xs">{v.customer}</span>,
+      render: (v) => <span className="text-slate-700 dark:text-slate-300 text-xs">{v.customer}</span>,
     },
     {
       key: 'somity',
       header: 'সমিতি / শাখা',
-      render: (v) => <span className="text-slate-500 text-xs">{v.somity}</span>,
+      render: (v) => <span className="text-slate-500 dark:text-slate-400 text-xs">{v.somity}</span>,
     },
     {
       key: 'amount',
       header: 'টাকার পরিমাণ',
       render: (v) => (
-        <span className={`font-mono font-bold text-xs ${v.type === 'INCOME' ? 'text-emerald-700' : 'text-rose-700'}`}>
+        <span className={`font-mono font-bold text-xs ${v.type === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
           {formatBDT(v.amount)}
         </span>
       ),
@@ -283,7 +283,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
     {
       key: 'actor',
       header: 'অপারেটর',
-      render: (v) => <span className="text-slate-500 font-mono text-xs">{v.actor}</span>,
+      render: (v) => <span className="text-slate-500 dark:text-slate-400 font-mono text-xs">{v.actor}</span>,
     },
   ];
 
@@ -302,16 +302,16 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <div>
-          <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
             <Receipt className="w-4 h-4" />
             <span>{ORGANIZATION_PROFILE.nameBn}</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
             {getPageTitle()}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             সমিতির দৈনন্দিন সকল অভ্যন্তরীণ ও বহিঃস্থ দ্বৈত-দাখিলা নগদ লেনদেন ভাউচার।
           </p>
         </div>
@@ -339,20 +339,20 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
       </div>
 
       {/* Summary KPI Banner */}
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 flex items-center justify-between flex-wrap gap-3">
+      <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-3">
-          <span className="p-2.5 rounded-xl bg-slate-100 text-slate-700">
+          <span className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
             <Receipt className="w-5 h-5" />
           </span>
           <div>
-            <div className="text-xs text-slate-500 font-medium">নিবন্ধিত ভাউচার সংখ্যা:</div>
-            <div className="text-lg font-bold text-slate-900">{filteredVouchers.length} টি</div>
+            <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">নিবন্ধিত ভাউচার সংখ্যা:</div>
+            <div className="text-xl font-bold text-slate-900 dark:text-white">{filteredVouchers.length} টি</div>
           </div>
         </div>
 
         <div>
-          <div className="text-xs text-slate-500 font-medium text-right">মোট ভাউচার অংক:</div>
-          <div className={`text-xl font-black font-mono ${defaultType === 'INCOME' ? 'text-emerald-700' : 'text-rose-700'}`}>
+          <div className="text-xs text-slate-500 dark:text-slate-400 font-medium text-right">মোট ভাউচার অংক:</div>
+          <div className={`text-2xl font-black font-mono ${defaultType === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
             {formatBDT(totalAmount)}
           </div>
         </div>

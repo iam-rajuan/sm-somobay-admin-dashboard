@@ -18,7 +18,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
   // If on login route, render standalone login without ERP frame
   if (currentRoute === '/login') {
     return (
-      <div className="min-h-screen bg-slate-950 font-sans">
+      <div className="min-h-screen bg-slate-950 font-sans text-slate-100">
         {children}
         <Toast />
       </div>
@@ -26,7 +26,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen flex bg-slate-50/80 w-full font-sans antialiased selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen flex bg-slate-50/90 dark:bg-[#060911] text-slate-900 dark:text-slate-100 w-full font-sans antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-200">
       {/* 11-Module Sidebar */}
       <Sidebar />
 
@@ -35,7 +35,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
         <Topbar />
         <CalculatorBar />
 
-        <main className="flex-1 min-w-0 w-full p-3 sm:p-5 lg:p-7 max-w-7xl mx-auto space-y-6">
+        <main className="flex-1 min-w-0 w-full p-4 sm:p-6 lg:p-8 max-w-[1600px] mx-auto space-y-6 sm:space-y-8">
           <RouteHeaderBanner />
           {children}
         </main>
@@ -63,7 +63,7 @@ export default function RootLayout({
   const [queryClient] = useState(() => new QueryClient());
 
   return (
-    <html lang="bn" className="scroll-smooth">
+    <html lang="bn" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <title>{ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal</title>
         <meta
@@ -79,7 +79,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased min-h-screen text-slate-900 bg-slate-50/80">
+      <body
+        suppressHydrationWarning
+        className="antialiased min-h-screen text-slate-900 dark:text-slate-100 bg-slate-50/90 dark:bg-[#060911] transition-colors duration-200"
+      >
         <QueryClientProvider client={queryClient}>
           <ErpProvider>
             <AppShell>{children}</AppShell>
