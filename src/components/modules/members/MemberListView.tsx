@@ -21,10 +21,11 @@ import {
   Search,
   RotateCcw,
   Download,
+  X,
 } from 'lucide-react';
 
 export const MemberListView: React.FC = () => {
-  const { language, members, updateMember, navigateTo, openModal, closeModal, showToast } = useErp();
+  const { language, members, updateMember, navigateTo, openModal, closeModal, showToast, t, formatMoney, formatNum, formatDt } = useErp();
 
   // Filter states
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
@@ -74,9 +75,9 @@ export const MemberListView: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               সদস্যের নাম <span className="text-rose-500">*</span>
             </label>
             <input
@@ -86,12 +87,12 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editName = e.target.value;
               }}
-              className="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-medium bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
             />
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               মোবাইল নম্বর <span className="text-rose-500">*</span>
             </label>
             <input
@@ -101,12 +102,12 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editMobile = e.target.value;
               }}
-              className="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
             />
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">পিতা / স্বামীর নাম</label>
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">পিতা / স্বামীর নাম</label>
             <input
               type="text"
               defaultValue={editFather}
@@ -114,19 +115,19 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editFather = e.target.value;
               }}
-              className="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs font-medium"
             />
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">সমিতি / কেন্দ্র</label>
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">সমিতি / কেন্দ্র</label>
             <select
               defaultValue={editSomity}
               id="editMemSomity"
               onChange={(e) => {
                 editSomity = e.target.value;
               }}
-              className="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs font-semibold"
             >
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>
@@ -137,7 +138,7 @@ export const MemberListView: React.FC = () => {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">সদস্যের ধরণ (কিস্তি)</label>
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">সদস্যের ধরণ (কিস্তি)</label>
             <select
               defaultValue={editType}
               id="editMemType"
@@ -256,96 +257,100 @@ export const MemberListView: React.FC = () => {
   const columns: Column<Member>[] = [
     {
       key: 'accountNo',
-      header: 'হিসাব নম্বর',
+      header: t('members.col_account_no'),
       render: (m) => (
-        <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
+        <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-[13px]">
           {m.accountNo}
         </span>
       ),
     },
     {
       key: 'actions' as any,
-      header: 'অ্যাকশন',
+      header: t('common.actions'),
       align: 'center',
       render: (m) => (
-        <div className="flex items-center justify-center gap-1">
+        <div className="flex items-center justify-center gap-1.5">
           <button
             onClick={() => handleEditMemberModal(m)}
-            className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-emerald-800 transition"
-            title="তথ্য এডিট করুন"
+            className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-emerald-800 transition cursor-pointer"
+            title={t('members.action_kyc')}
           >
-            <Edit3 className="w-3.5 h-3.5" />
+            <Edit3 className="w-4 h-4" />
           </button>
           <button
             onClick={() => handlePrintIdCard(m)}
-            className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-emerald-800 transition"
-            title="আইডি কার্ড"
+            className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-emerald-800 transition cursor-pointer"
+            title={t('members.action_id_card')}
           >
-            <CreditCard className="w-3.5 h-3.5" />
+            <CreditCard className="w-4 h-4" />
           </button>
         </div>
       ),
     },
     {
       key: 'name',
-      header: 'সদস্যের নাম',
+      header: t('members.col_member_details'),
       render: (m) => (
         <div>
-          <div className="font-bold text-slate-900 dark:text-slate-100 text-xs">{m.name}</div>
-          <div className="text-[10px] text-slate-400">
-            {m.fatherName ? `পিতা/স্বামী: ${m.fatherName}` : m.profession}
+          <div className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-[13.5px]">{m.name}</div>
+          <div className="text-[11px] text-slate-400 mt-0.5">
+            {m.fatherName ? `${t('members.father_husband_label')} ${m.fatherName}` : m.profession}
           </div>
         </div>
       ),
     },
     {
       key: 'mobile',
-      header: 'মোবাইল নম্বর',
-      render: (m) => <span className="font-mono text-slate-700 dark:text-slate-300 text-xs">{m.mobile}</span>,
+      header: t('common.phone'),
+      render: (m) => <span className="font-mono text-slate-700 dark:text-slate-300 text-xs sm:text-[13px]">{m.mobile}</span>,
     },
     {
       key: 'somity',
-      header: 'সমিতি / কেন্দ্র',
+      header: t('members.col_somity'),
       render: (m) => (
         <div>
-          <div className="font-medium text-slate-800 dark:text-slate-200 text-xs">{m.somity}</div>
-          <div className="text-[10px] text-slate-400">{m.type} কিস্তি</div>
+          <div className="font-medium text-slate-800 dark:text-slate-200 text-xs sm:text-[13px]">{m.somity}</div>
+          <div className="text-[11px] text-slate-400">{m.type}</div>
         </div>
       ),
     },
     {
       key: 'joiningDate',
-      header: 'ভর্তির তারিখ',
+      header: t('members.admission_date_label'),
       align: 'center',
-      render: (m) => <span className="text-slate-500 font-mono text-xs">{formatDate(m.joiningDate)}</span>,
+      render: (m) => <span className="text-slate-500 font-mono text-xs sm:text-[13px]">{formatDt(m.joiningDate)}</span>,
     },
     {
       key: 'generalBalance',
-      header: 'সাধারণ সঞ্চয়',
+      header: t('members.col_general_savings'),
       align: 'right',
       render: (m) => (
         <div className="text-right">
-          <div className="font-bold font-mono text-emerald-800 dark:text-emerald-400 text-xs">{formatBDT(m.generalBalance)}</div>
-          <div className="text-[10px] text-slate-400 font-mono">টার্গেট: ৳{m.generalTarget}</div>
+          <div className="font-bold font-financial text-emerald-800 dark:text-emerald-400 text-xs sm:text-sm">{formatMoney(m.generalBalance)}</div>
+          <div className="text-[11px] text-slate-400 font-financial">{t('gatekeeper.target_prefix')} {formatMoney(m.generalTarget)}</div>
         </div>
       ),
     },
     {
       key: 'specialBalance',
-      header: 'বিশেষ সঞ্চয়',
+      header: t('members.col_special_savings'),
       align: 'right',
-      render: (m) => <span className="font-semibold font-mono text-slate-800 dark:text-slate-200 text-xs">{formatBDT(m.specialBalance)}</span>,
+      render: (m) => <span className="font-semibold font-financial text-slate-800 dark:text-slate-200 text-xs sm:text-sm">{formatMoney(m.specialBalance)}</span>,
     },
     {
       key: 'status',
-      header: 'অবস্থা',
+      header: t('members.col_status'),
       align: 'center',
       render: (m) => (
         <div className="flex items-center justify-center gap-1">
-          <Badge variant={m.status === 'Active' ? 'success' : 'neutral'}>{m.status}</Badge>
+          <Badge variant={m.status === 'Active' ? 'success' : 'neutral'}>
+            {m.status === 'Active'
+              ? (language === 'bn' ? 'সক্রিয়' : 'Active')
+              : (language === 'bn' ? 'স্থগিত' : 'Inactive')}
+          </Badge>
           {m.generalLocked && (
             <span title="Locked for Loan Security" className="p-0.5 rounded text-amber-700 dark:text-amber-400">
-              <Lock className="w-3 h-3" />
+              <Lock className="w-3.5 h-3.5" />
             </span>
           )}
         </div>
@@ -354,31 +359,31 @@ export const MemberListView: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Integrated Banking Ledger Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3 shadow-2xs space-y-2">
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs space-y-3.5">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Quick Search */}
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
             <input
               type="text"
-              placeholder="হিসাব নং, নাম বা মোবাইল দিয়ে খুঁজুন..."
+              placeholder={t('members.search_placeholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded pl-8 pr-3 py-1 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
             />
           </div>
 
           {/* Filters & Actions */}
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2.5 flex-wrap">
             {/* Somity Dropdown */}
             <select
               value={somityFilter}
               onChange={(e) => setSomityFilter(e.target.value)}
-              className="text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2 py-1 font-medium text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer max-w-[150px] truncate"
+              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer max-w-[170px] truncate shadow-2xs"
             >
-              <option value="ALL">সকল কেন্দ্র (All)</option>
+              <option value="ALL">{t('common.all_centers')}</option>
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>
                   {s}
@@ -390,9 +395,9 @@ export const MemberListView: React.FC = () => {
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2 py-1 font-medium text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer"
+              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer shadow-2xs"
             >
-              <option value="ALL">সকল কিস্তি</option>
+              <option value="ALL">{t('common.all_types')}</option>
               {CUSTOMER_TYPES.map((t) => (
                 <option key={t} value={t}>
                   {t}
@@ -404,11 +409,11 @@ export const MemberListView: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2 py-1 font-medium text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer"
+              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer shadow-2xs"
             >
-              <option value="ALL">সকল অবস্থা</option>
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
+              <option value="ALL">{t('common.all_statuses')}</option>
+              <option value="Active">{language === 'bn' ? 'সক্রিয় (Active)' : 'Active'}</option>
+              <option value="Inactive">{language === 'bn' ? 'স্থগিত (Inactive)' : 'Inactive'}</option>
             </select>
 
             {/* Reset Button */}
@@ -416,10 +421,10 @@ export const MemberListView: React.FC = () => {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                title="ফিল্টার রিসেট"
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                title={t('common.reset')}
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <X className="w-4 h-4" />
               </button>
             )}
 
@@ -429,7 +434,9 @@ export const MemberListView: React.FC = () => {
               variant="outline"
               size="sm"
               onClick={() => {
-                const headers = ['হিসাব নম্বর', 'সদস্যের নাম', 'মোবাইল', 'সমিতি', 'কিস্তির ধরণ', 'ভর্তির তারিখ', 'সাধারণ সঞ্চয়', 'বিশেষ সঞ্চয়', 'অবস্থা'];
+                const headers = language === 'bn' 
+                  ? ['হিসাব নম্বর', 'সদস্যের নাম', 'মোবাইল', 'সমিতি', 'কিস্তির ধরণ', 'ভর্তির তারিখ', 'সাধারণ সঞ্চয়', 'বিশেষ সঞ্চয়', 'অবস্থা']
+                  : ['Account No', 'Member Name', 'Mobile', 'Somity', 'Installment Type', 'Joining Date', 'General Savings', 'Special Savings', 'Status'];
                 const rows = filteredMembers.map(m => [
                   `"${m.accountNo}"`,
                   `"${m.name}"`,
@@ -449,29 +456,46 @@ export const MemberListView: React.FC = () => {
                 link.click();
                 document.body.removeChild(link);
               }}
-              className="gap-1 text-slate-700 dark:text-slate-300 text-xs h-7.5 px-2.5"
-              title="Download CSV"
+              className="gap-1.5 text-slate-700 dark:text-slate-300 text-xs sm:text-[13px] h-10 px-4 font-semibold"
+              title={language === 'bn' ? 'সিএসভি ডাউনলোড করুন' : 'Export CSV'}
             >
-              <Download className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
-              <span>Export</span>
+              <Download className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+              <span>{t('common.export_csv')}</span>
             </Button>
 
-            {/* Add Member Primary Action */}
             <Button
               size="sm"
               onClick={() => navigateTo('/accounts/add_member')}
-              className="gap-1 bg-emerald-800 hover:bg-emerald-900 text-white font-bold px-3 py-1 text-xs shadow-xs"
+              className="gap-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold h-10 px-4.5 text-xs sm:text-[13px] shadow-xs"
             >
-              <UserPlus className="w-3.5 h-3.5" />
-              <span>+ নতুন সদস্য</span>
+              <UserPlus className="w-4 h-4" />
+              <span>+ {t('members.btn_add_member')}</span>
             </Button>
           </div>
         </div>
 
-        {/* Status Strip */}
-        <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
-          <span>মোট সদস্য: <strong className="text-slate-800 dark:text-slate-200">{filteredMembers.length} জন</strong> (ফিল্টারকৃত)</span>
-          <span className="font-mono">সক্রিয়: {filteredMembers.filter(m => m.status === 'Active').length} জন</span>
+        {/* Aggregate Metrics Bar */}
+        <div className="flex items-center justify-between text-xs sm:text-[13px] text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <span>
+            {t('members.total_members_badge')}{' '}
+            <strong className="text-slate-800 dark:text-slate-200 font-bold">
+              {formatNum(filteredMembers.length)} {language === 'bn' ? 'জন' : 'Members'}
+            </strong>
+          </span>
+          <div className="flex items-center gap-4">
+            <span>
+              {language === 'bn' ? 'সক্রিয়:' : 'Active:'}{' '}
+              <strong className="text-emerald-800 dark:text-emerald-400 font-bold">
+                {formatNum(filteredMembers.filter((m) => m.status === 'Active').length)} {language === 'bn' ? 'জন' : 'Members'}
+              </strong>
+            </span>
+            <span>
+              {language === 'bn' ? 'স্থগিত:' : 'Inactive:'}{' '}
+              <strong className="text-rose-600 dark:text-rose-400 font-bold">
+                {formatNum(filteredMembers.filter((m) => m.status === 'Inactive').length)} {language === 'bn' ? 'জন' : 'Members'}
+              </strong>
+            </span>
+          </div>
         </div>
       </div>
 

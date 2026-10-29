@@ -51,36 +51,36 @@ export const CalculatorBar: React.FC = () => {
   });
 
   return (
-    <div className="bg-slate-900 text-white border-b border-slate-700 px-4 py-3 sm:px-6 shadow-2xl transition-all animate-in slide-in-from-top-2 duration-200">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
+    <div className="bg-slate-900 text-white border-b border-slate-700/80 px-4 py-3.5 sm:px-6 shadow-2xl transition-all animate-in slide-in-from-top-2 duration-200">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs sm:text-[13px]">
         {/* Left: Tab Switcher & Title */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-md">
-            <Calculator className="w-4 h-4" />
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-md">
+            <Calculator className="w-4.5 h-4.5" />
           </div>
 
-          <div className="flex rounded-lg bg-slate-800 p-0.5 border border-slate-700">
+          <div className="flex rounded-xl bg-slate-800/90 p-1 border border-slate-700">
             <button
               onClick={() => setActiveTab('quick')}
-              className={`px-3 py-1 rounded-md font-semibold text-xs transition flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-[13px] transition flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'quick'
                   ? 'bg-amber-500 text-slate-950 shadow-xs'
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              <Zap className="w-3.5 h-3.5" />
+              <Zap className="w-4 h-4" />
               <span>{language === 'bn' ? 'কুইক ক্যালকুলেটর' : 'Quick Calculator'}</span>
             </button>
 
             <button
               onClick={() => setActiveTab('amortization')}
-              className={`px-3 py-1 rounded-md font-semibold text-xs transition flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-[13px] transition flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'amortization'
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              <TrendingUp className="w-3.5 h-3.5" />
+              <TrendingUp className="w-4 h-4" />
               <span>{language === 'bn' ? 'ঋণ ও কিস্তি ইঞ্জিন' : 'Amortization Engine'}</span>
             </button>
           </div>
@@ -88,9 +88,9 @@ export const CalculatorBar: React.FC = () => {
 
         {/* Center: Dynamic Mode View */}
         {activeTab === 'quick' ? (
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-1 max-w-2xl w-full">
-            <span className="font-bold text-amber-400 shrink-0 hidden sm:inline">
-              ⚡ এক্সপ্রেশন:
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 flex-1 max-w-2xl w-full">
+            <span className="font-bold text-amber-400 shrink-0 hidden sm:inline text-xs sm:text-[13px]">
+              ⚡ {language === 'bn' ? 'এক্সপ্রেশন:' : 'Expression:'}
             </span>
             <input
               type="text"
@@ -100,69 +100,69 @@ export const CalculatorBar: React.FC = () => {
                 if (e.key === 'Enter') handleEvaluate();
               }}
               placeholder="e.g. 50000 * 1.15 / 45"
-              className="flex-1 min-w-[140px] rounded-lg bg-slate-800 border border-slate-600 px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-amber-400"
+              className="flex-1 min-w-[150px] h-10 rounded-lg bg-slate-800/90 border border-slate-600 px-3.5 py-2 text-sm text-white font-mono focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
             />
             <button
               type="button"
               onClick={() => handleEvaluate()}
-              className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold flex items-center gap-1 shrink-0"
+              className="h-10 px-4 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold flex items-center gap-1.5 shrink-0 cursor-pointer text-xs sm:text-[13px] shadow-xs"
             >
-              <Equal className="w-3.5 h-3.5" />
-              <span>Calculate</span>
+              <Equal className="w-4 h-4" />
+              <span>{language === 'bn' ? 'হিসাব করুন' : 'Calculate'}</span>
             </button>
-            <span className="text-xs font-mono font-bold text-emerald-400 bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700 shrink-0">
+            <span className="h-10 flex items-center text-xs sm:text-[13px] font-financial tabular-nums font-bold text-emerald-400 bg-slate-800/95 px-3.5 rounded-lg border border-slate-700 shrink-0">
               {evalResult}
             </span>
           </div>
         ) : (
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 flex-1 max-w-3xl w-full justify-between sm:justify-start">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 flex-1 max-w-3xl w-full justify-between sm:justify-start">
             {/* Inputs */}
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <div>
-                <span className="text-[10px] text-slate-400 block font-semibold">আসল (৳)</span>
+                <span className="text-[11px] text-slate-300 block font-semibold mb-0.5">{language === 'bn' ? 'আসল (৳)' : 'Principal (৳)'}</span>
                 <input
                   type="number"
                   value={principal}
                   onChange={(e) => setPrincipal(Number(e.target.value))}
-                  className="w-20 sm:w-24 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs font-mono"
+                  className="h-9 sm:h-10 w-24 sm:w-28 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <span className="text-[10px] text-slate-400 block font-semibold">লাভ %</span>
+                <span className="text-[11px] text-slate-300 block font-semibold mb-0.5">{language === 'bn' ? 'লাভ %' : 'Profit %'}</span>
                 <input
                   type="number"
                   value={profitRate}
                   onChange={(e) => setProfitRate(Number(e.target.value))}
-                  className="w-14 sm:w-16 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs font-mono"
+                  className="h-9 sm:h-10 w-16 sm:w-20 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div>
-                <span className="text-[10px] text-slate-400 block font-semibold">কিস্তি</span>
+                <span className="text-[11px] text-slate-300 block font-semibold mb-0.5">{language === 'bn' ? 'কিস্তি' : 'Tenure'}</span>
                 <input
                   type="number"
                   value={installments}
                   onChange={(e) => setInstallments(Number(e.target.value))}
-                  className="w-14 sm:w-16 bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs font-mono"
+                  className="h-9 sm:h-10 w-16 sm:w-20 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
             </div>
 
             {/* Results */}
-            <div className="flex items-center gap-2.5 bg-slate-800 px-3 py-1 rounded-lg border border-slate-700 text-[11px] shrink-0">
+            <div className="flex items-center gap-3 bg-slate-800/90 px-3.5 py-1.5 rounded-lg border border-slate-700 text-xs sm:text-[13px] shrink-0">
               <div>
-                <span className="text-[9px] text-slate-400 block">মোট ঋণ</span>
-                <span className="font-bold text-emerald-400">{formatBDT(amortResult.totalAmount)}</span>
+                <span className="text-[10px] text-slate-400 block font-semibold uppercase">{language === 'bn' ? 'মোট ঋণ' : 'Total'}</span>
+                <span className="font-extrabold font-financial tabular-nums text-emerald-400 text-xs sm:text-sm">{formatBDT(amortResult.totalAmount)}</span>
               </div>
-              <div className="h-4 w-px bg-slate-700" />
+              <div className="h-5 w-px bg-slate-700" />
               <div>
-                <span className="text-[9px] text-slate-400 block">প্রতি কিস্তি</span>
-                <span className="font-bold text-sky-400">{formatBDT(amortResult.installmentAmount)}</span>
+                <span className="text-[10px] text-slate-400 block font-semibold uppercase">{language === 'bn' ? 'প্রতি কিস্তি' : 'Per Inst'}</span>
+                <span className="font-extrabold font-financial tabular-nums text-sky-400 text-xs sm:text-sm">{formatBDT(amortResult.installmentAmount)}</span>
               </div>
             </div>
 
-            <span className="text-[10px] font-mono text-slate-400 truncate hidden 2xl:inline">
+            <span className="text-xs font-financial tabular-nums text-slate-400 truncate hidden 2xl:inline">
               {amortResult.installmentSequence}
             </span>
           </div>
@@ -171,10 +171,10 @@ export const CalculatorBar: React.FC = () => {
         {/* Right: Close button */}
         <button
           onClick={toggleCalculator}
-          className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 shrink-0"
-          title="ক্যালকুলেটর বন্ধ করুন"
+          className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 shrink-0 cursor-pointer transition-colors"
+          title={language === 'bn' ? 'ক্যালকুলেটর বন্ধ করুন' : 'Close Calculator'}
         >
-          <X className="w-4 h-4" />
+          <X className="w-5 h-5" />
         </button>
       </div>
     </div>

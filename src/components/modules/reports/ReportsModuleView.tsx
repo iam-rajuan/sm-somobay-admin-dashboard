@@ -3,19 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { useErp } from '@/context/ErpContext';
 import { DataGrid, Column } from '@/components/ui/DataGrid';
-import { formatBDT, formatDate } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
-import {
-  FileSpreadsheet,
-  Printer,
-  Filter,
-  ShieldCheck,
-  Download,
-  Calendar,
-  Layers,
-  Scale,
-  TrendingUp,
-} from 'lucide-react';
+import { Printer } from 'lucide-react';
 import { SOMITY_LIST, ORGANIZATION_PROFILE } from '@/data/constants';
 
 interface ReportsModuleViewProps {
@@ -25,7 +14,8 @@ interface ReportsModuleViewProps {
 export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
   route = '/reports/collection_report',
 }) => {
-  const { language, metrics, loans, members, vouchers, dpsList, fdrList } = useErp();
+  const { language, metrics, loans, members, vouchers, dpsList, fdrList, formatMoney, formatNum, formatDt } = useErp();
+  const isBn = language === 'bn';
 
   const [selectedReport, setSelectedReport] = useState<string>(route);
   const [selectedSomity, setSelectedSomity] = useState<string>('ALL');
@@ -40,18 +30,18 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
   }, [route]);
 
   const reportPills = [
-    { label: 'দৈনিক আদায় রিপোর্ট', route: '/reports/collection_report' },
-    { label: 'ঋণ বকেয়া ও খেলাপী তালিকা', route: '/reports/loan_due_report' },
-    { label: 'আজকের ঋণ খেলাপী', route: '/reports/daily_due_loan_report' },
-    { label: 'সাপ্তাহিক বকেয়া কিস্তি', route: '/reports/weekly_due_loan_report' },
-    { label: 'ঋণ আদায় হার শতকরা (KPI)', route: '/reports/loan_recovery_percentage_report' },
-    { label: 'উদ্বৃত্তপত্র (Balance Sheet)', route: '/reports/balance_sheet' },
-    { label: 'লাভ-লোকসান বিবরণী', route: '/reports/today_profit_loss' },
-    { label: 'রোকড় বহি (Cash Book)', route: '/reports/cash_book' },
-    { label: 'রেওয়ামিল (Trial Balance)', route: '/reports/trial_balance' },
-    { label: 'ব্যাংক হিসাব বিবরণী', route: '/reports/bank_statement' },
-    { label: 'সদস্য ব্যালেন্স লেজার', route: '/reports/member_balance' },
-    { label: 'সাধারণ খতিয়ান (General Ledger)', route: '/reports/general_ledger' },
+    { labelBn: 'দৈনিক আদায় রিপোর্ট', labelEn: 'Daily Collection Report', route: '/reports/collection_report' },
+    { labelBn: 'ঋণ বকেয়া ও খেলাপী তালিকা', labelEn: 'Loan Arrears & Default List', route: '/reports/loan_due_report' },
+    { labelBn: 'আজকের ঋণ খেলাপী', labelEn: 'Today Overdue Loans', route: '/reports/daily_due_loan_report' },
+    { labelBn: 'সাপ্তাহিক বকেয়া কিস্তি', labelEn: 'Weekly Overdue Installments', route: '/reports/weekly_due_loan_report' },
+    { labelBn: 'ঋণ আদায় হার শতকরা (KPI)', labelEn: 'Recovery Rate % (KPI)', route: '/reports/loan_recovery_percentage_report' },
+    { labelBn: 'উদ্বৃত্তপত্র (Balance Sheet)', labelEn: 'Balance Sheet Statement', route: '/reports/balance_sheet' },
+    { labelBn: 'লাভ-লোকসান বিবরণী', labelEn: 'Profit & Loss Statement', route: '/reports/today_profit_loss' },
+    { labelBn: 'রোকড় বহি (Cash Book)', labelEn: 'Daily Cash Book Ledger', route: '/reports/cash_book' },
+    { labelBn: 'রেওয়ামিল (Trial Balance)', labelEn: 'Trial Balance Statement', route: '/reports/trial_balance' },
+    { labelBn: 'ব্যাংক হিসাব বিবরণী', labelEn: 'Bank Account Statement', route: '/reports/bank_statement' },
+    { labelBn: 'সদস্য ব্যালেন্স লেজার', labelEn: 'Member Balance Ledger', route: '/reports/member_balance' },
+    { labelBn: 'সাধারণ খতিয়ান (General Ledger)', labelEn: 'General Ledger Report', route: '/reports/general_ledger' },
   ];
 
   const isFinancialStatement =
@@ -61,8 +51,6 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
     selectedReport === '/reports/cash_book' ||
     selectedReport === '/reports/general_ledger';
 
-  const currentReportTitle = reportPills.find((rp) => rp.route === selectedReport)?.label || 'আর্থিক খতিয়ান ও অডিট প্রতিবেদন';
-
   // Filter loans for due reports
   const activeLoans =
     selectedSomity === 'ALL' ? loans : loans.filter((l) => l.somity === selectedSomity);
@@ -70,93 +58,93 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
   const dueLoanColumns: Column<any>[] = [
     {
       key: 'id',
-      header: 'ঋণ আইডি / হিসাব নং',
-      render: (l) => <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-xs">{l.id}</span>,
+      header: isBn ? 'ঋণ আইডি / হিসাব নং' : 'Loan ID / Account No',
+      render: (l) => <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-[13px]">{l.id}</span>,
     },
     {
       key: 'customerName',
-      header: 'সদস্যের নাম',
-      render: (l) => <span className="font-bold text-slate-900 dark:text-white text-xs">{l.customerName}</span>,
+      header: isBn ? 'সদস্যের নাম' : 'Member Name',
+      render: (l) => <span className="font-bold text-slate-900 dark:text-white text-xs sm:text-[13.5px]">{l.customerName}</span>,
     },
     {
       key: 'somity',
-      header: 'কেন্দ্র ও সমিতি',
-      render: (l) => <span className="text-slate-600 dark:text-slate-400 text-xs">{l.somity}</span>,
+      header: isBn ? 'কেন্দ্র ও সমিতি' : 'Center / Group',
+      render: (l) => <span className="text-slate-600 dark:text-slate-400 text-xs sm:text-[13px]">{l.somity}</span>,
     },
     {
       key: 'scheme',
-      header: 'স্কিম',
-      render: (l) => <span className="text-slate-700 dark:text-slate-300 text-xs">{l.scheme}</span>,
+      header: isBn ? 'স্কিম' : 'Scheme',
+      render: (l) => <span className="text-slate-700 dark:text-slate-300 text-xs sm:text-[13px]">{l.scheme}</span>,
     },
     {
       key: 'totalLoan',
-      header: 'মোট বিতরণ ঋণ',
+      header: isBn ? 'মোট বিতরণ ঋণ' : 'Disbursed Loan',
       align: 'right',
-      render: (l) => <span className="font-mono text-slate-800 dark:text-slate-200 text-xs">{formatBDT(l.totalLoan)}</span>,
+      render: (l) => <span className="font-financial text-slate-800 dark:text-slate-200 text-xs sm:text-sm">{formatMoney(l.totalLoan)}</span>,
     },
     {
       key: 'installmentAmount',
-      header: 'কিস্তি অংক',
+      header: isBn ? 'কিস্তি অংক' : 'Installment Target',
       align: 'right',
-      render: (l) => <span className="font-mono text-slate-700 dark:text-slate-300 text-xs">{formatBDT(l.installmentAmount)}</span>,
+      render: (l) => <span className="font-financial text-slate-700 dark:text-slate-300 text-xs sm:text-sm">{formatMoney(l.installmentAmount)}</span>,
     },
     {
       key: 'totalPaid',
-      header: 'আদায়কৃত জমা',
+      header: isBn ? 'আদায়কৃত জমা' : 'Collected Amount',
       align: 'right',
-      render: (l) => <span className="font-mono text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(l.totalPaid)}</span>,
+      render: (l) => <span className="font-financial text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm">{formatMoney(l.totalPaid)}</span>,
     },
     {
       key: 'due',
-      header: 'বকেয়া পরিমাণ (Due)',
+      header: isBn ? 'বকেয়া পরিমাণ (Due)' : 'Outstanding Due',
       align: 'right',
-      render: (l) => <span className="font-mono font-bold text-rose-600 dark:text-rose-400 text-xs">{formatBDT(l.due)}</span>,
+      render: (l) => <span className="font-financial font-black text-rose-600 dark:text-rose-400 text-xs sm:text-sm">{formatMoney(l.due)}</span>,
     },
     {
       key: 'recoveryRate',
-      header: 'আদায় হার %',
+      header: isBn ? 'আদায় হার %' : 'Recovery %',
       align: 'center',
       render: (l) => (
-        <span className="font-bold text-xs text-emerald-700 dark:text-emerald-400 font-mono">
-          {Math.round((l.totalPaid / l.totalLoan) * 100)}%
+        <span className="font-bold text-xs sm:text-[13px] text-emerald-700 dark:text-emerald-400 font-financial">
+          {formatNum(Math.round((l.totalPaid / l.totalLoan) * 100))}%
         </span>
       ),
     },
   ];
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Filter Bar */}
-      <div className="bg-white dark:bg-[#0b1324] p-2.5 sm:p-3 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-2.5 no-print">
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-slate-500 font-semibold">হতে:</span>
+      <div className="bg-white dark:bg-[#0b1324] p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-3 no-print">
+        <div className="flex items-center gap-3.5 flex-wrap">
+          <div className="flex items-center gap-2 text-xs sm:text-[13px]">
+            <span className="text-slate-500 font-bold">{isBn ? 'হতে:' : 'From:'}</span>
             <input
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="rounded border border-slate-300 dark:border-slate-700 px-2 py-1 font-mono text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+              className="h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
             />
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-slate-500 font-semibold">পর্যন্ত:</span>
+          <div className="flex items-center gap-2 text-xs sm:text-[13px]">
+            <span className="text-slate-500 font-bold">{isBn ? 'পর্যন্ত:' : 'To:'}</span>
             <input
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="rounded border border-slate-300 dark:border-slate-700 px-2 py-1 font-mono text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+              className="h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
             />
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-slate-500 font-semibold">সমিতি / কেন্দ্র:</span>
+          <div className="flex items-center gap-2 text-xs sm:text-[13px]">
+            <span className="text-slate-500 font-bold">{isBn ? 'সমিতি / কেন্দ্র:' : 'Center:'}</span>
             <select
               value={selectedSomity}
               onChange={(e) => setSelectedSomity(e.target.value)}
-              className="rounded border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none cursor-pointer"
+              className="h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-bold focus:outline-none cursor-pointer shadow-2xs"
             >
-              <option value="ALL">সকল কেন্দ্র (All)</option>
+              <option value="ALL">{isBn ? 'সকল কেন্দ্র (All)' : 'All Centers'}</option>
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
@@ -164,101 +152,117 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <Button
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="gap-1 text-xs h-7.5 px-2.5"
+            className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl gap-2 cursor-pointer"
           >
-            <Printer className="w-3.5 h-3.5" />
-            <span>প্রিন্ট স্টেটমেন্ট</span>
+            <Printer className="w-4 h-4" />
+            <span>{isBn ? 'প্রিন্ট স্টেটমেন্ট' : 'Print Statement'}</span>
           </Button>
         </div>
       </div>
 
       {/* Report Switcher Pills */}
-      <div className="bg-white dark:bg-[#0b1324] p-2 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-wrap gap-1.5 no-print">
+      <div className="bg-white dark:bg-[#0b1324] p-3 sm:p-3.5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap gap-2 no-print">
         {reportPills.map((rp) => (
           <button
             key={rp.route}
             onClick={() => setSelectedReport(rp.route)}
-            className={`px-2.5 py-1 rounded text-xs font-semibold transition cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-bold transition cursor-pointer ${
               selectedReport === rp.route
                 ? 'bg-emerald-800 text-white shadow-2xs'
-                : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
             }`}
           >
-            {rp.label}
+            {isBn ? rp.labelBn : rp.labelEn}
           </button>
         ))}
       </div>
 
-      {/* RENDER 1: DOUBLE-ENTRY BALANCE SHEET & AUDIT STATEMENT (Prototype lines 2382-2419) */}
+      {/* RENDER 1: DOUBLE-ENTRY BALANCE SHEET & AUDIT STATEMENT */}
       {isFinancialStatement ? (
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-6 space-y-6">
+        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-6 sm:p-7 space-y-6">
           <div className="text-center border-b border-slate-100 dark:border-slate-800 pb-4">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">{ORGANIZATION_PROFILE.nameBn}</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              রেজিঃ {ORGANIZATION_PROFILE.regNumber} • {ORGANIZATION_PROFILE.headOffice}
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              {isBn ? ORGANIZATION_PROFILE.nameBn : ORGANIZATION_PROFILE.nameEn}
+            </h3>
+            <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
+              {isBn ? 'রেজিঃ' : 'Reg:'} {ORGANIZATION_PROFILE.regNumber} • {isBn ? ORGANIZATION_PROFILE.headOffice : 'Tangail'}
             </p>
-            <h4 className="text-sm font-bold text-emerald-800 dark:text-emerald-400 underline mt-1">
+            <h4 className="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-400 underline mt-1.5">
               {selectedReport === '/reports/balance_sheet'
-                ? 'আর্থিক স্থিতিপত্র ও উদ্বৃত্তপত্র (Balance Sheet)'
+                ? (isBn ? 'আর্থিক স্থিতিপত্র ও উদ্বৃত্তপত্র (Balance Sheet)' : 'Balance Sheet & Financial Position Statement')
                 : selectedReport === '/reports/trial_balance'
-                ? 'রেওয়ামিল বিবরণী (Trial Balance Statement)'
+                ? (isBn ? 'রেওয়ামিল বিবরণী (Trial Balance Statement)' : 'Trial Balance Statement')
                 : selectedReport === '/reports/cash_book'
-                ? 'দৈনিক রোকড় বহি (Cash Book Ledger)'
-                : 'লাভ-লোকসান হিসাব (Profit & Loss Statement)'}
+                ? (isBn ? 'দৈনিক রোকড় বহি (Cash Book Ledger)' : 'Daily Cash Book Ledger')
+                : (isBn ? 'লাভ-লোকসান হিসাব (Profit & Loss Statement)' : 'Statement of Profit & Loss')}
             </h4>
-            <div className="text-[11px] font-mono text-slate-400 dark:text-slate-500 mt-0.5">
-              হিসাবকাল: {fromDate} হতে {toDate} পর্যন্ত
+            <div className="text-xs font-mono text-slate-400 dark:text-slate-500 mt-1">
+              {isBn ? 'হিসাবকাল:' : 'Period:'} {formatDt(fromDate)} {isBn ? 'হতে' : 'to'} {formatDt(toDate)}
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Assets / Debits */}
-            <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-              <div className="bg-slate-900 dark:bg-slate-800 text-white font-bold p-3 text-xs flex justify-between">
-                <span>সম্পদ ও ডেবিট খাতসমূহ (Assets & Inflows)</span>
-                <span>পরিমাণ (BDT)</span>
+            <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs">
+              <div className="bg-slate-900 dark:bg-slate-800 text-white font-bold px-4 py-3 text-xs sm:text-[13px] flex justify-between">
+                <span>{isBn ? 'সম্পদ ও ডেবিট খাতসমূহ' : 'Assets & Inflows'}</span>
+                <span>{isBn ? 'পরিমাণ (BDT)' : 'Amount (BDT)'}</span>
               </div>
-              <table className="w-full text-xs">
+              <table className="w-full text-xs sm:text-[13.5px]">
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">নগদ তহবিল (ভল্ট ক্যাশ)</td>
-                    <td className="p-3 text-right font-mono font-bold dark:text-slate-100">{formatBDT(metrics.cashInHand)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'নগদ তহবিল (ভল্ট ক্যাশ)' : 'Cash in Hand (Vault)'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial font-bold dark:text-slate-100">{formatMoney(metrics.cashInHand)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">সক্রিয় ঋণ পোর্টফোলিও প্রাপ্যতা</td>
-                    <td className="p-3 text-right font-mono dark:text-slate-100">{formatBDT(metrics.loanBalance)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'সক্রিয় ঋণ পোর্টফোলিও প্রাপ্যতা' : 'Active Micro-Loan Portfolio'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial dark:text-slate-100">{formatMoney(metrics.loanBalance)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">সিসি ঋণ পোর্টফোলিও (CC Loans)</td>
-                    <td className="p-3 text-right font-mono dark:text-slate-100">{formatBDT(metrics.ccLoanAmount)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'সিসি ঋণ পোর্টফোলিও' : 'CC Loan Portfolio'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial dark:text-slate-100">{formatMoney(metrics.ccLoanAmount)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">বাণিজ্যিক ব্যাংক নগদ স্থিতি</td>
-                    <td className="p-3 text-right font-mono dark:text-slate-100">৳ ১,২৫,০০০.০০</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'বাণিজ্যিক ব্যাংক নগদ স্থিতি' : 'Commercial Bank Balance'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial dark:text-slate-100">{formatMoney(125000)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">স্থায়ী সম্পত্তি মূল্যায়ন (Fixed Assets)</td>
-                    <td className="p-3 text-right font-mono dark:text-slate-100">৳ ২,১৫,০০০.০০</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'স্থায়ী সম্পত্তি মূল্যায়ন' : 'Fixed Assets Valuation'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial dark:text-slate-100">{formatMoney(215000)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">বিতরণকৃত এফডিআর মুনাফা সমন্বয়</td>
-                    <td className="p-3 text-right font-mono dark:text-slate-100">{formatBDT(metrics.distributedFdrProfit)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'বিতরণকৃত এফডিআর মুনাফা সমন্বয়' : 'Disbursed FDR Profit'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial dark:text-slate-100">{formatMoney(metrics.distributedFdrProfit)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">সাধারণ পরিচালনা ব্যয় (Expenses)</td>
-                    <td className="p-3 text-right font-mono text-rose-600 dark:text-rose-400">{formatBDT(metrics.generalExpense)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'সাধারণ পরিচালনা ব্যয়' : 'Operating Expenses'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial text-rose-600 dark:text-rose-400 font-bold">{formatMoney(metrics.generalExpense)}</td>
                   </tr>
                 </tbody>
                 <tfoot className="bg-slate-100 dark:bg-slate-800/80 font-bold border-t border-slate-200 dark:border-slate-700">
                   <tr>
-                    <td className="p-3 text-slate-900 dark:text-white">সর্বমোট সম্পদ ও খরচ:</td>
-                    <td className="p-3 text-right font-mono text-emerald-800 dark:text-emerald-400 text-sm">
-                      {formatBDT(
+                    <td className="px-4 py-3.5 text-slate-900 dark:text-white font-bold">{isBn ? 'সর্বমোট সম্পদ ও খরচ:' : 'Total Assets & Debits:'}</td>
+                    <td className="px-4 py-3.5 text-right font-financial text-emerald-800 dark:text-emerald-400 text-sm sm:text-base font-black">
+                      {formatMoney(
                         metrics.cashInHand +
                           metrics.loanBalance +
                           metrics.ccLoanAmount +
@@ -274,47 +278,61 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
             </div>
 
             {/* Liabilities / Credits */}
-            <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-              <div className="bg-slate-900 dark:bg-slate-800 text-white font-bold p-3 text-xs flex justify-between">
-                <span>দায় ও ক্রেডিট খাতসমূহ (Liabilities & Credits)</span>
-                <span>পরিমাণ (BDT)</span>
+            <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs">
+              <div className="bg-slate-900 dark:bg-slate-800 text-white font-bold px-4 py-3 text-xs sm:text-[13px] flex justify-between">
+                <span>{isBn ? 'দায় ও ক্রেডিট খাতসমূহ' : 'Liabilities & Funds'}</span>
+                <span>{isBn ? 'পরিমাণ (BDT)' : 'Amount (BDT)'}</span>
               </div>
-              <table className="w-full text-xs">
+              <table className="w-full text-xs sm:text-[13.5px]">
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">এফডিআর মেয়াদী আমানত দায় (FDR Principal)</td>
-                    <td className="p-3 text-right font-mono font-bold dark:text-slate-100">{formatBDT(metrics.fdrDeposited)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'এফডিআর মেয়াদী আমানত দায়' : 'FDR Fixed Deposit Principal'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial font-bold dark:text-slate-100">{formatMoney(metrics.fdrDeposited)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">সাধারণ সঞ্চয় হিসাব দায় (General Savings)</td>
-                    <td className="p-3 text-right font-mono dark:text-slate-100">{formatBDT(metrics.generalSavings)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'সাধারণ সঞ্চয় হিসাব দায়' : 'General Savings Liability'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial dark:text-slate-100">{formatMoney(metrics.generalSavings)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">বিশেষ সঞ্চয় স্থিতি (Special Savings)</td>
-                    <td className="p-3 text-right font-mono dark:text-slate-100">{formatBDT(metrics.specialSavings)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'বিশেষ সঞ্চয় স্থিতি' : 'Special Savings Balance'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial dark:text-slate-100">{formatMoney(metrics.specialSavings)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">ডিপিএস আমানত দায় (DPS Pool)</td>
-                    <td className="p-3 text-right font-mono dark:text-slate-100">{formatBDT(metrics.dpsBalance)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'ডিপিএস আমানত দায়' : 'DPS Savings Liability'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial dark:text-slate-100">{formatMoney(metrics.dpsBalance)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">সদস্য শেয়ার মূলধন (Equity Capital)</td>
-                    <td className="p-3 text-right font-mono dark:text-slate-100">{formatBDT(metrics.shareBalance)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'সদস্য শেয়ার মূলধন' : 'Member Share Capital'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial dark:text-slate-100">{formatMoney(metrics.shareBalance)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">কল্যাণ ও বিমা তহবিল সংস্থান</td>
-                    <td className="p-3 text-right font-mono dark:text-slate-100">{formatBDT(metrics.insuranceCollection)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'কল্যাণ ও বিমা তহবিল সংস্থান' : 'Insurance & Welfare Fund'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial dark:text-slate-100">{formatMoney(metrics.insuranceCollection)}</td>
                   </tr>
                   <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">ঋণ হতে অর্জিত নিট মুনাফা (Profit on Loan)</td>
-                    <td className="p-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-bold">{formatBDT(metrics.profitOnLoan)}</td>
+                    <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                      {isBn ? 'ঋণ হতে অর্জিত নিট মুনাফা' : 'Interest Earned on Loans'}
+                    </td>
+                    <td className="px-4 py-3 text-right font-financial text-emerald-700 dark:text-emerald-400 font-bold">{formatMoney(metrics.profitOnLoan)}</td>
                   </tr>
                 </tbody>
                 <tfoot className="bg-slate-100 dark:bg-slate-800/80 font-bold border-t border-slate-200 dark:border-slate-700">
                   <tr>
-                    <td className="p-3 text-slate-900 dark:text-white">সর্বমোট দায় ও তহবিল:</td>
-                    <td className="p-3 text-right font-mono text-emerald-800 dark:text-emerald-400 text-sm">
-                      {formatBDT(
+                    <td className="px-4 py-3.5 text-slate-900 dark:text-white font-bold">{isBn ? 'সর্বমোট দায় ও তহবিল:' : 'Total Liabilities & Funds:'}</td>
+                    <td className="px-4 py-3.5 text-right font-financial text-emerald-800 dark:text-emerald-400 text-sm sm:text-base font-black">
+                      {formatMoney(
                         metrics.fdrDeposited +
                           metrics.generalSavings +
                           metrics.specialSavings +
@@ -331,9 +349,9 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
           </div>
 
           <div className="pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span>প্রস্তুতকারীর স্বাক্ষর</span>
-            <span>হিসাবরক্ষক (Accountant)</span>
-            <span>ব্যবস্থাপক ও নিরীক্ষক (Auditor Seal)</span>
+            <span>{isBn ? 'প্রস্তুতকারীর স্বাক্ষর' : 'Prepared By'}</span>
+            <span>{isBn ? 'হিসাবরক্ষক (Accountant)' : 'Accountant'}</span>
+            <span>{isBn ? 'ব্যবস্থাপক ও নিরীক্ষক (Auditor Seal)' : 'Manager / Auditor'}</span>
           </div>
         </div>
       ) : (
@@ -341,7 +359,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
         <DataGrid
           data={activeLoans}
           columns={dueLoanColumns}
-          searchPlaceholder="ঋণ হিসাব নং বা সদস্যের নাম দিয়ে খুঁজুন..."
+          searchPlaceholder={isBn ? 'ঋণ হিসাব নং বা সদস্যের নাম দিয়ে খুঁজুন...' : 'Search loan ID or customer...'}
           exportFilename={`due_loans_report_${selectedSomity}`}
         />
       )}

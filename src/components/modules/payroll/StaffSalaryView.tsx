@@ -6,79 +6,84 @@ import { SalaryRecord } from '@/types';
 import { DataGrid, Column } from '@/components/ui/DataGrid';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { formatBDT } from '@/lib/utils';
-import { Building, CheckCircle2, Printer, ShieldCheck } from 'lucide-react';
-import { ORGANIZATION_PROFILE } from '@/data/constants';
+import { Printer } from 'lucide-react';
 
 export const StaffSalaryView: React.FC = () => {
-  const { language, salaries, disburseSalary } = useErp();
+  const { language, salaries, disburseSalary, formatMoney, showToast } = useErp();
+  const isBn = language === 'bn';
 
   const totalPayable = salaries.reduce((acc, curr) => acc + curr.payable, 0);
 
   const columns: Column<SalaryRecord>[] = [
     {
       key: 'id',
-      header: 'বেতন ভাউচার নং',
+      header: isBn ? 'বেতন ভাউচার নং' : 'Voucher No.',
       render: (s) => <span className="font-mono font-bold text-slate-900 dark:text-white text-xs">{s.id}</span>,
     },
     {
       key: 'staffName',
-      header: 'কর্মকর্তা / স্টাফের নাম',
+      header: isBn ? 'কর্মকর্তা / স্টাফের নাম' : 'Employee Name',
       render: (s) => (
         <div>
-          <div className="font-bold text-slate-900 dark:text-white text-xs">{s.staffName}</div>
-          <div className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">{s.month} {s.year}</div>
+          <div className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">{s.staffName}</div>
+          <div className="text-xs text-slate-400 dark:text-slate-500 font-mono">{s.month} {s.year}</div>
         </div>
       ),
     },
     {
       key: 'basic',
-      header: 'মূল বেতন (Basic)',
+      header: isBn ? 'মূল বেতন (Basic)' : 'Basic Salary',
       align: 'right',
-      render: (s) => <span className="font-mono text-slate-700 dark:text-slate-300 text-xs">{formatBDT(s.basic)}</span>,
+      render: (s) => <span className="font-financial tabular-nums text-slate-700 dark:text-slate-300 text-xs sm:text-sm">{formatMoney(s.basic)}</span>,
     },
     {
       key: 'others',
-      header: 'ভাতা ও অন্যান্য',
+      header: isBn ? 'ভাতা ও অন্যান্য' : 'Allowances',
       align: 'right',
-      render: (s) => <span className="font-mono text-emerald-700 dark:text-emerald-400 text-xs">+{formatBDT(s.others)}</span>,
+      render: (s) => <span className="font-financial tabular-nums text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-semibold">+{formatMoney(s.others)}</span>,
     },
     {
       key: 'pf',
-      header: 'পিএফ ও কর্তন (PF)',
+      header: isBn ? 'পিএফ ও কর্তন (PF)' : 'Deductions (PF)',
       align: 'right',
-      render: (s) => <span className="font-mono text-rose-600 dark:text-rose-400 text-xs">-{formatBDT(s.pf + s.deduction)}</span>,
+      render: (s) => <span className="font-financial tabular-nums text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-semibold">-{formatMoney(s.pf + s.deduction)}</span>,
     },
     {
       key: 'payable',
-      header: 'নিট প্রদেয় বেতন',
+      header: isBn ? 'নিট প্রদেয় বেতন' : 'Net Payable',
       align: 'right',
-      render: (s) => <span className="font-bold text-slate-900 dark:text-white font-mono text-xs">{formatBDT(s.payable)}</span>,
+      render: (s) => <span className="font-bold text-slate-900 dark:text-white font-financial tabular-nums text-xs sm:text-sm">{formatMoney(s.payable)}</span>,
     },
     {
       key: 'status',
-      header: 'পরিশোধ অবস্থা',
+      header: isBn ? 'পরিশোধ অবস্থা' : 'Payment Status',
       align: 'center',
       render: (s) => (
         <div className="flex justify-center">
           <Badge variant={s.status === 'PAID' ? 'success' : 'warning'}>
-            {s.status === 'PAID' ? 'পরিশোধিত' : 'বকেয়া'}
+            {isBn ? (s.status === 'PAID' ? 'পরিশোধিত' : 'বকেয়া') : s.status}
           </Badge>
         </div>
       ),
     },
     {
       key: 'actions' as any,
-      header: 'অ্যাকশন',
+      header: isBn ? 'অ্যাকশন' : 'Actions',
       align: 'center',
       render: (s) => (
         <div className="flex justify-center">
           {s.status !== 'PAID' && (
             <button
-              onClick={() => disburseSalary(s.id)}
-              className="px-2.5 py-1 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer transition shadow-2xs"
+              onClick={() => {
+                disburseSalary(s.id);
+                showToast(
+                  isBn ? `${s.staffName}-এর বেতন বিতরণ সম্পন্ন হয়েছে!` : `Salary disbursed for ${s.staffName}!`,
+                  'success'
+                );
+              }}
+              className="h-8.5 px-3.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-[13px] font-bold cursor-pointer transition shadow-2xs"
             >
-              বিতরণ করুন
+              {isBn ? 'বিতরণ করুন' : 'Disburse'}
             </button>
           )}
         </div>
@@ -87,32 +92,33 @@ export const StaffSalaryView: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Integrated Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3 shadow-2xs flex items-center justify-between gap-2.5 text-xs">
+      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs flex items-center justify-between gap-3 text-xs sm:text-sm">
         <div>
-          <span className="text-slate-500 text-[10px] uppercase font-semibold block">মোট প্রদেয় বেতন তহবিল:</span>
-          <span className="text-sm font-mono font-bold text-slate-900 dark:text-white">{formatBDT(totalPayable)}</span>
+          <span className="text-slate-500 text-xs uppercase font-bold block mb-0.5">
+            {isBn ? 'মোট প্রদেয় বেতন তহবিল:' : 'Total Payable Payroll Fund:'}
+          </span>
+          <span className="text-base sm:text-lg font-financial tabular-nums font-black text-slate-900 dark:text-white">{formatMoney(totalPayable)}</span>
         </div>
 
         <Button
           variant="outline"
           size="sm"
           onClick={() => window.print()}
-          className="gap-1 text-xs h-7.5 px-2.5"
+          className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl gap-2 cursor-pointer"
         >
-          <Printer className="w-3.5 h-3.5" />
-          <span>প্রিন্ট পেরোল শীট</span>
+          <Printer className="w-4 h-4" />
+          <span>{isBn ? 'প্রিন্ট পেরোল শীট' : 'Print Payroll Sheet'}</span>
         </Button>
       </div>
 
       <DataGrid
-        title="চলতি মাসের কর্মকর্তা ও কর্মচারীদের বেতন শীট"
+        title={isBn ? 'চলতি মাসের কর্মকর্তা ও কর্মচারীদের বেতন শীট' : 'Monthly Staff Salary & Payroll Sheet'}
         data={salaries}
         columns={columns}
-        searchPlaceholder="স্টাফের নাম দিয়ে খুঁজুন..."
+        searchPlaceholder={isBn ? 'স্টাফের নাম দিয়ে খুঁজুন...' : 'Search by employee name...'}
       />
     </div>
   );
 };
-

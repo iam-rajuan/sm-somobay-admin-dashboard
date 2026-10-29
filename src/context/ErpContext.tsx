@@ -30,6 +30,13 @@ import {
   INITIAL_SMS_LOGS,
 } from '@/data/mockData';
 import { splitInstallmentCollection } from '@/lib/calculations';
+import { ORGANIZATION_PROFILE } from '@/data/constants';
+import {
+  t as translateHelper,
+  formatNumber,
+  formatCurrency,
+  formatDate as formatLocalizedDate,
+} from '@/lib/localization';
 
 interface ToastState {
   message: string;
@@ -47,7 +54,12 @@ interface ErpContextType {
   theme: 'light' | 'dark';
   toggleTheme: () => void;
   language: Language;
+  setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
+  t: (key: string, params?: Record<string, string | number>) => string;
+  formatNum: (val: number | string, options?: { decimals?: number; useGrouping?: boolean }) => string;
+  formatMoney: (val: number | string, options?: { showSymbol?: boolean; decimals?: number }) => string;
+  formatDt: (date: string | Date, options?: { format?: 'short' | 'medium' | 'long' }) => string;
   branch: string;
   setBranch: (branch: string) => void;
   currentRoute: string;
@@ -135,17 +147,38 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Initialize theme from storage
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sm_somity_theme') as 'light' | 'dark' | null;
-      if (saved) {
-        setTheme(saved);
-        if (saved === 'dark') {
+      const savedTheme = localStorage.getItem('sm_somity_theme') as 'light' | 'dark' | null;
+      if (savedTheme) {
+        setTheme(savedTheme);
+        if (savedTheme === 'dark') {
           document.documentElement.classList.add('dark');
         } else {
           document.documentElement.classList.remove('dark');
         }
       }
+      const savedLang = localStorage.getItem('sm_somity_lang') as Language | null;
+      if (savedLang === 'bn' || savedLang === 'en') {
+        setLanguage(savedLang);
+        document.documentElement.lang = savedLang;
+        document.documentElement.setAttribute('data-lang', savedLang);
+      } else {
+        document.documentElement.lang = 'bn';
+        document.documentElement.setAttribute('data-lang', 'bn');
+      }
     }
   }, []);
+
+  // Dynamic Browser Tab Title and Language HTML attribute sync
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language;
+      document.documentElement.setAttribute('data-lang', language);
+      document.title =
+        language === 'en'
+          ? 'S.M. Khudra Sanchay O Rindan Samabay Samity Limited'
+          : `${ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal`;
+    }
+  }, [language]);
 
   const toggleTheme = () => {
     setTheme((prev) => {
@@ -185,9 +218,35 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const gatekeeperMember = members.find((m) => m.accountNo.toLowerCase() === gatekeeperAccount.toLowerCase()) || members[0] || null;
 
-  const toggleLanguage = () => {
-    setLanguage((prev) => (prev === 'en' ? 'bn' : 'en'));
+  const setLanguageAndStore = (newLang: Language) => {
+    setLanguage(newLang);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('sm_somity_lang', newLang);
+      document.documentElement.lang = newLang;
+      document.documentElement.setAttribute('data-lang', newLang);
+    }
   };
+
+  const toggleLanguage = () => {
+    setLanguage((prev) => {
+      const next = prev === 'en' ? 'bn' : 'en';
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('sm_somity_lang', next);
+        document.documentElement.lang = next;
+        document.documentElement.setAttribute('data-lang', next);
+      }
+      return next;
+    });
+  };
+
+  const t = (key: string, params?: Record<string, string | number>) =>
+    translateHelper(key, language, params);
+  const formatNum = (val: number | string, options?: { decimals?: number; useGrouping?: boolean }) =>
+    formatNumber(val, language, options);
+  const formatMoney = (val: number | string, options?: { showSymbol?: boolean; decimals?: number }) =>
+    formatCurrency(val, language, options);
+  const formatDt = (date: string | Date, options?: { format?: 'short' | 'medium' | 'long' }) =>
+    formatLocalizedDate(date, language, options);
 
   const toggleCalculator = () => setIsCalculatorOpen((prev) => !prev);
   const toggleSidebar = () => setIsSidebarOpen((prev) => !prev);
@@ -776,7 +835,12 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         theme,
         toggleTheme,
         language,
+        setLanguage: setLanguageAndStore,
         toggleLanguage,
+        t,
+        formatNum,
+        formatMoney,
+        formatDt,
         branch,
         setBranch,
         currentRoute,

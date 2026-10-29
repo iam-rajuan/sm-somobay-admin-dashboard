@@ -28,13 +28,13 @@ export function Badge({ className, variant = 'default', dot = false, children, .
   return (
     <div
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide border shadow-2xs transition-colors',
+        'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide border shadow-2xs transition-colors',
         variants[variant],
         className
       )}
       {...props}
     >
-      {dot && <span className={cn('w-1.5 h-1.5 rounded-full inline-block mr-1.5 shrink-0', dotColors[variant])} />}
+      {dot && <span className={cn('w-2 h-2 rounded-full inline-block mr-1.5 shrink-0', dotColors[variant])} />}
       {children}
     </div>
   );

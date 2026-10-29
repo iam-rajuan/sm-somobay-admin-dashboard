@@ -31,10 +31,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const sizes = {
-      xs: 'h-7 px-2.5 text-[11px] gap-1',
-      sm: 'h-8 px-3 text-xs gap-1.5',
-      md: 'h-9 px-4 text-xs gap-2',
-      lg: 'h-11 px-6 text-sm gap-2.5 rounded-xl font-bold',
+      xs: 'h-8 px-3 text-xs gap-1.5 rounded-md font-semibold',
+      sm: 'h-9 px-3.5 text-xs sm:text-[13px] gap-1.5 rounded-lg font-semibold',
+      md: 'h-10 px-4.5 text-[13.5px] sm:text-sm gap-2 rounded-lg font-semibold',
+      lg: 'h-12 px-6.5 text-sm sm:text-base gap-2.5 rounded-xl font-bold',
     };
 
     return (

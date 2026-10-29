@@ -1,23 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { useErp } from '@/context/ErpContext';
 import { Voucher } from '@/types';
-import { VOUCHER_CATEGORIES, SOMITY_LIST, BRANCHES, ORGANIZATION_PROFILE } from '@/data/constants';
+import { VOUCHER_CATEGORIES, SOMITY_LIST } from '@/data/constants';
 import { DataGrid, Column } from '@/components/ui/DataGrid';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { formatBDT, formatDate } from '@/lib/utils';
+import { normalizeNumericInput } from '@/lib/localization';
 import {
-  Receipt,
   PlusCircle,
-  ArrowUpRight,
-  ArrowDownLeft,
   Printer,
-  ShieldCheck,
-  UserCheck,
-  Building,
-  Calendar,
 } from 'lucide-react';
 
 interface VoucherModuleViewProps {
@@ -27,7 +20,8 @@ interface VoucherModuleViewProps {
 export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
   route = '/voucher/general_expense',
 }) => {
-  const { language, vouchers, addVoucher, openModal, closeModal, showToast } = useErp();
+  const { language, vouchers, addVoucher, openModal, closeModal, showToast, formatMoney, formatNum, formatDt, t } = useErp();
+  const isBn = language === 'bn';
 
   const isIncome =
     route === '/voucher/general_income' ||
@@ -47,45 +41,48 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
   // Modal open for creating voucher
   const handleCreateVoucherModal = () => {
     let defaultCat = VOUCHER_CATEGORIES[0];
-    let defaultCustomer = 'General';
+    let defaultCustomer = isBn ? 'সাধারণ' : 'General';
     let defaultAmount = 1500;
 
     if (isPassbook) {
-      defaultCat = 'Member Admission & Passbook Fee';
+      defaultCat = isBn ? 'সদস্য ভর্তি ও পাসবই ফি' : 'Member Admission & Passbook Fee';
       defaultAmount = 50;
     } else if (isDirector) {
-      defaultCat = isIncome ? 'Director Equity Deposit' : 'Director Fund Withdrawal';
-      defaultCustomer = 'Alhaj Md. Nazrul Islam (Director)';
+      defaultCat = isIncome ? (isBn ? 'পরিচালক তহবিল জমা' : 'Director Equity Deposit') : (isBn ? 'পরিচালক তহবিল উত্তোলন' : 'Director Fund Withdrawal');
+      defaultCustomer = isBn ? 'আলহাজ্ব মো: নজরুল ইসলাম (পরিচালক)' : 'Alhaj Md. Nazrul Islam (Director)';
       defaultAmount = 50000;
     } else if (isOutLoan) {
-      defaultCat = isIncome ? 'External Borrowing (Out Loan)' : 'Repayment of External Loan';
-      defaultCustomer = 'Grameen Bank / Institutional Lender';
+      defaultCat = isIncome ? (isBn ? 'বহিঃস্থ ঋণ গ্রহণ' : 'External Borrowing (Out Loan)') : (isBn ? 'বহিঃস্থ ঋণ পরিশোধ' : 'Repayment of External Loan');
+      defaultCustomer = isBn ? 'গ্রামীণ ব্যাংক / প্রাতিষ্ঠানিক ঋণদাতা' : 'Grameen Bank / Institutional Lender';
       defaultAmount = 100000;
     } else if (isStaffSecurity) {
-      defaultCat = isIncome ? 'Staff Security Money Deposit' : 'Staff Security Money Refund';
-      defaultCustomer = 'Md. Tariqul Islam (Field Officer)';
+      defaultCat = isIncome ? (isBn ? 'কর্মকর্তা জামানত জমা' : 'Staff Security Money Deposit') : (isBn ? 'কর্মকর্তা জামানত ফেরত' : 'Staff Security Money Refund');
+      defaultCustomer = isBn ? 'মো: তারিকুল ইসলাম (মাঠ কর্মকর্তা)' : 'Md. Tariqul Islam (Field Officer)';
       defaultAmount = 20000;
     } else if (isProvidentFund) {
-      defaultCat = 'Staff Provident Fund Contribution';
-      defaultCustomer = 'Provident Fund Trust';
+      defaultCat = isBn ? 'কর্মকর্তা প্রভিডেন্ট ফান্ড' : 'Staff Provident Fund Contribution';
+      defaultCustomer = isBn ? 'প্রভিডেন্ট ফান্ড ট্রাস্ট' : 'Provident Fund Trust';
       defaultAmount = 12000;
     }
 
     openModal(
-      `নতুন ${defaultType === 'INCOME' ? 'আয় (Income)' : 'ব্যয় (Expense)'} ভাউচার এন্ট্রি`,
+      isBn
+        ? `নতুন ${defaultType === 'INCOME' ? 'আয় (Income)' : 'ব্যয় (Expense)'} ভাউচার এন্ট্রি`
+        : `New ${defaultType === 'INCOME' ? 'Income' : 'Expense'} Voucher Entry`,
       <form
         onSubmit={(e) => {
           e.preventDefault();
           const cat = (document.getElementById('vchCategory') as HTMLSelectElement)?.value || defaultCat;
           const cust = (document.getElementById('vchCustomer') as HTMLInputElement)?.value || defaultCustomer;
           const somity = (document.getElementById('vchSomity') as HTMLSelectElement)?.value || SOMITY_LIST[0];
-          const amt = Number((document.getElementById('vchAmount') as HTMLInputElement)?.value || 0);
+          const rawAmt = (document.getElementById('vchAmount') as HTMLInputElement)?.value || '0';
+          const amt = parseFloat(normalizeNumericInput(rawAmt)) || 0;
           const actor = (document.getElementById('vchActor') as HTMLInputElement)?.value || 'admin';
           const dt = (document.getElementById('vchDate') as HTMLInputElement)?.value || new Date().toISOString().split('T')[0];
           const nt = (document.getElementById('vchNote') as HTMLTextAreaElement)?.value || '';
 
           if (amt <= 0) {
-            showToast('ভাউচারের টাকার পরিমাণ ০ এর বেশি হতে হবে', 'warning');
+            showToast(isBn ? 'ভাউচারের টাকার পরিমাণ ০ এর বেশি হতে হবে' : 'Voucher amount must be greater than 0', 'warning');
             return;
           }
 
@@ -102,35 +99,42 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
           });
 
           closeModal();
-          showToast(`ভাউচার সফলভাবে সংরক্ষণ করা হয়েছে! পরিমাণ: ৳${amt.toLocaleString()}`, 'success');
+          showToast(
+            isBn
+              ? `ভাউচার সফলভাবে সংরক্ষণ করা হয়েছে! পরিমাণ: ${formatMoney(amt)}`
+              : `Voucher saved successfully! Amount: ${formatMoney(amt)}`,
+            'success'
+          );
         }}
-        className="space-y-4 text-xs"
+        className="space-y-4 sm:space-y-5 text-xs sm:text-[13px] font-sans dark:text-slate-200"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ভাউচার খাত / ক্যাটাগরি *</label>
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              {isBn ? 'ভাউচার খাত / ক্যাটাগরি *' : 'Voucher Category *'}
+            </label>
             <select
               defaultValue={defaultCat}
               id="vchCategory"
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             >
               {isDirector ? (
                 <>
-                  <option value="Director Equity Deposit">Director Equity Deposit</option>
-                  <option value="Director Fund Withdrawal">Director Fund Withdrawal</option>
+                  <option value="Director Equity Deposit">{isBn ? 'পরিচালক তহবিল জমা' : 'Director Equity Deposit'}</option>
+                  <option value="Director Fund Withdrawal">{isBn ? 'পরিচালক তহবিল উত্তোলন' : 'Director Fund Withdrawal'}</option>
                 </>
               ) : isOutLoan ? (
                 <>
-                  <option value="External Borrowing (Out Loan)">External Borrowing (Out Loan)</option>
-                  <option value="Repayment of External Loan">Repayment of External Loan</option>
+                  <option value="External Borrowing (Out Loan)">{isBn ? 'বহিঃস্থ ঋণ গ্রহণ' : 'External Borrowing (Out Loan)'}</option>
+                  <option value="Repayment of External Loan">{isBn ? 'বহিঃস্থ ঋণ পরিশোধ' : 'Repayment of External Loan'}</option>
                 </>
               ) : isStaffSecurity ? (
                 <>
-                  <option value="Staff Security Money Deposit">Staff Security Money Deposit</option>
-                  <option value="Staff Security Money Refund">Staff Security Money Refund</option>
+                  <option value="Staff Security Money Deposit">{isBn ? 'কর্মকর্তা জামানত জমা' : 'Staff Security Money Deposit'}</option>
+                  <option value="Staff Security Money Refund">{isBn ? 'কর্মকর্তা জামানত ফেরত' : 'Staff Security Money Refund'}</option>
                 </>
               ) : isProvidentFund ? (
-                <option value="Staff Provident Fund Contribution">Staff Provident Fund Contribution</option>
+                <option value="Staff Provident Fund Contribution">{isBn ? 'কর্মকর্তা প্রভিডেন্ট ফান্ড' : 'Staff Provident Fund Contribution'}</option>
               ) : (
                 VOUCHER_CATEGORIES.map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -140,12 +144,14 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">কেন্দ্র / সমিতি নির্বাচন</label>
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              {isBn ? 'কেন্দ্র / সমিতি নির্বাচন' : 'Center / Group Selection'}
+            </label>
             <select
               id="vchSomity"
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             >
-              <option value="General Office">প্রধান কার্যালয় (General Office)</option>
+              <option value="General Office">{isBn ? 'প্রধান কার্যালয় (General Office)' : 'Head Office'}</option>
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
@@ -153,71 +159,83 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">প্রাপক / প্রদানকারী ব্যক্তি বা সদস্য</label>
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              {isBn ? 'প্রাপক / প্রদানকারী ব্যক্তি বা সদস্য' : 'Recipient / Payee'}
+            </label>
             <input
               type="text"
               id="vchCustomer"
               defaultValue={defaultCustomer}
-              placeholder="ব্যক্তির নাম..."
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              placeholder={isBn ? 'ব্যক্তির নাম...' : 'Payee name...'}
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">টাকার পরিমাণ (৳) *</label>
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              {isBn ? 'টাকার পরিমাণ (৳) *' : 'Amount (৳) *'}
+            </label>
             <input
-              type="number"
+              type="text"
+              inputMode="numeric"
               defaultValue={defaultAmount}
               id="vchAmount"
               required
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-base font-mono font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              min="1"
+              className="w-full h-11 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-lg font-mono font-black text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">অনুমোদনকারী কর্মকর্তা (Actor)</label>
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              {isBn ? 'অনুমোদনকারী কর্মকর্তা' : 'Authorized Officer'}
+            </label>
             <input
               type="text"
               id="vchActor"
               defaultValue="admin"
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">তারিখ (Date)</label>
+            <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              {isBn ? 'তারিখ' : 'Date'}
+            </label>
             <input
               type="date"
               id="vchDate"
               defaultValue={new Date().toISOString().split('T')[0]}
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">মন্তব্য বা বিল ভাউচার বিবরণ</label>
+          <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+            {isBn ? 'মন্তব্য বা বিল ভাউচার বিবরণ' : 'Note / Reference Description'}
+          </label>
           <textarea
             id="vchNote"
             rows={2}
-            placeholder="ভাউচারের কারণ বা বিল রেফারেন্স..."
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            placeholder={isBn ? 'ভাউচারের কারণ বা বিল রেফারেন্স...' : 'Transaction particulars...'}
+            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
           />
         </div>
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <Button variant="outline" size="sm" type="button" onClick={closeModal}>বাতিল</Button>
+        <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <Button variant="outline" size="sm" type="button" onClick={closeModal} className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl">
+            {isBn ? 'বাতিল' : 'Cancel'}
+          </Button>
           <Button
             type="submit"
             size="sm"
-            className={defaultType === 'INCOME' ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-rose-700 hover:bg-rose-800'}
+            className={`h-10 px-6 rounded-xl font-bold text-xs sm:text-[13px] cursor-pointer shadow-xs ${defaultType === 'INCOME' ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-rose-700 hover:bg-rose-800 text-white'}`}
           >
-            ভাউচার অনুমোদন ও সেভ করুন
+            {isBn ? '✓ ভাউচার অনুমোদন ও সেভ করুন' : '✓ Approve & Save Voucher'}
           </Button>
         </div>
       </form>
@@ -239,109 +257,106 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
   const columns: Column<Voucher>[] = [
     {
       key: 'id',
-      header: 'ভাউচার আইডি',
-      render: (v) => <span className="font-mono font-bold text-slate-900 dark:text-white text-xs">{v.id}</span>,
+      header: isBn ? 'ভাউচার আইডি' : 'Voucher ID',
+      render: (v) => <span className="font-mono font-bold text-slate-900 dark:text-white text-xs sm:text-[13px]">{v.id}</span>,
     },
     {
       key: 'date',
-      header: 'তারিখ',
+      header: isBn ? 'তারিখ' : 'Date',
       align: 'center',
-      render: (v) => <span className="text-slate-600 dark:text-slate-400 font-mono text-xs">{formatDate(v.date)}</span>,
+      render: (v) => <span className="text-slate-600 dark:text-slate-400 font-mono text-xs sm:text-[13px]">{formatDt(v.date)}</span>,
     },
     {
       key: 'category',
-      header: 'খাত / হেড',
-      render: (v) => <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs">{v.category}</span>,
+      header: isBn ? 'খাত / হেড' : 'Category',
+      render: (v) => <span className="font-semibold text-slate-800 dark:text-slate-200 text-xs sm:text-[13.5px]">{v.category}</span>,
     },
     {
       key: 'customer',
-      header: 'প্রাপক / প্রদানকারী',
-      render: (v) => <span className="text-slate-700 dark:text-slate-300 text-xs">{v.customer}</span>,
+      header: isBn ? 'প্রাপক / প্রদানকারী' : 'Payee / Customer',
+      render: (v) => <span className="text-slate-700 dark:text-slate-300 text-xs sm:text-[13.5px]">{v.customer}</span>,
     },
     {
       key: 'somity',
-      header: 'সমিতি / শাখা',
-      render: (v) => <span className="text-slate-500 dark:text-slate-400 text-xs">{v.somity}</span>,
+      header: isBn ? 'সমিতি / শাখা' : 'Center / Group',
+      render: (v) => <span className="text-slate-500 dark:text-slate-400 text-xs sm:text-[13px]">{v.somity}</span>,
     },
     {
       key: 'amount',
-      header: 'টাকার পরিমাণ',
+      header: isBn ? 'টাকার পরিমাণ' : 'Amount',
       align: 'right',
       render: (v) => (
-        <span className={`font-mono font-bold text-xs ${v.type === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
-          {formatBDT(v.amount)}
+        <span className={`font-financial font-bold text-xs sm:text-sm ${v.type === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+          {formatMoney(v.amount)}
         </span>
       ),
     },
     {
       key: 'type',
-      header: 'ধরন',
+      header: isBn ? 'ধরন' : 'Type',
       align: 'center',
       render: (v) => (
         <div className="flex justify-center">
           <Badge variant={v.type === 'INCOME' ? 'success' : 'danger'}>
-            {v.type === 'INCOME' ? 'আয় (Income)' : 'ব্যয় (Expense)'}
+            {isBn ? (v.type === 'INCOME' ? 'আয়' : 'ব্যয়') : v.type}
           </Badge>
         </div>
       ),
     },
     {
       key: 'actor',
-      header: 'অপারেটর',
+      header: isBn ? 'অপারেটর' : 'User',
       align: 'center',
-      render: (v) => <span className="text-slate-500 dark:text-slate-400 font-mono text-xs">{v.actor}</span>,
+      render: (v) => <span className="text-slate-500 dark:text-slate-400 font-mono text-xs sm:text-[13px]">{v.actor}</span>,
     },
   ];
 
-  const getPageTitle = () => {
-    if (isPassbook) return 'পাসবই ফি ও বিতরণ লেজার (Pass Book Fee Register)';
-    if (route === '/voucher/deposit_from_director') return 'পরিচালকের নিকট হতে তহবিল গ্রহণ (Deposit from Director)';
-    if (route === '/voucher/withdraw_for_director') return 'পরিচালককে অর্থ প্রদান ভাউচার (Withdraw for Director)';
-    if (route === '/voucher/get_out_loan') return 'বাইরের ঋণ গ্রহণ ভাউচার (Get Out Loan)';
-    if (route === '/voucher/return_out_loan') return 'বাইরের ঋণ পরিশোধ ভাউচার (Return Out Loan)';
-    if (route === '/voucher/provident_fund') return 'কর্মকর্তা প্রভিডেন্ট ফান্ড লেজার (Provident Fund)';
-    if (route === '/payroll/staff_security_deposit') return 'কর্মকর্তা নিরাপত্তা জামানত জমা (Staff Security Deposit)';
-    if (route === '/payroll/staff_security_withdraw') return 'কর্মকর্তা জামানত ফেরত ভাউচার (Staff Security Withdraw)';
-    if (isIncome) return 'সাধারণ আয় ভাউচার রেজিস্টার (General Income)';
-    return 'সাধারণ পরিচালনা ব্যয় রেজিস্টার (General Expense)';
-  };
-
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Integrated Toolbar & Summary */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-        <div className="flex items-center gap-3">
+      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-4">
           <div>
-            <span className="text-[10px] text-slate-500 uppercase font-semibold block">নিবন্ধিত ভাউচার:</span>
-            <span className="text-sm font-bold text-slate-900 dark:text-white font-mono">{filteredVouchers.length} টি</span>
+            <span className="text-xs text-slate-500 uppercase font-bold block mb-0.5">
+              {isBn ? 'নিবন্ধিত ভাউচার:' : 'Total Vouchers:'}
+            </span>
+            <span className="text-sm sm:text-base font-bold text-slate-900 dark:text-white font-mono">
+              {formatNum(filteredVouchers.length)} {isBn ? 'টি' : 'Records'}
+            </span>
           </div>
           <span className="text-slate-300 dark:text-slate-700">|</span>
           <div>
-            <span className="text-[10px] text-slate-500 uppercase font-semibold block">মোট ভাউচার অংক:</span>
-            <span className={`text-sm font-mono font-extrabold ${defaultType === 'INCOME' ? 'text-emerald-800 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
-              {formatBDT(totalAmount)}
+            <span className="text-xs text-slate-500 uppercase font-bold block mb-0.5">
+              {isBn ? 'মোট ভাউচার অংক:' : 'Total Amount:'}
+            </span>
+            <span className={`text-base sm:text-lg font-financial font-black ${defaultType === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+              {formatMoney(totalAmount)}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <Button
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="gap-1 text-xs h-7.5 px-2.5"
+            className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl gap-2 cursor-pointer"
           >
-            <Printer className="w-3.5 h-3.5" />
-            <span>প্রিন্ট</span>
+            <Printer className="w-4 h-4" />
+            <span>{isBn ? 'প্রিন্ট' : 'Print'}</span>
           </Button>
 
           <Button
             size="sm"
             onClick={handleCreateVoucherModal}
-            className={`gap-1 font-bold text-xs h-7.5 px-3 text-white shadow-xs ${defaultType === 'INCOME' ? 'bg-emerald-800 hover:bg-emerald-900' : 'bg-rose-700 hover:bg-rose-800'}`}
+            className={`h-10 px-5 rounded-xl font-bold text-xs sm:text-[13px] gap-2 text-white shadow-xs cursor-pointer ${defaultType === 'INCOME' ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-rose-700 hover:bg-rose-800'}`}
           >
-            <PlusCircle className="w-3.5 h-3.5" />
-            <span>{defaultType === 'INCOME' ? '+ নতুন আয় ভাউচার' : '+ নতুন ব্যয় ভাউচার'}</span>
+            <PlusCircle className="w-4 h-4" />
+            <span>
+              {defaultType === 'INCOME'
+                ? (isBn ? '+ নতুন আয় ভাউচার' : '+ New Income Voucher')
+                : (isBn ? '+ নতুন ব্যয় ভাউচার' : '+ New Expense Voucher')}
+            </span>
           </Button>
         </div>
       </div>
@@ -350,7 +365,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
       <DataGrid
         data={filteredVouchers}
         columns={columns}
-        searchPlaceholder="ভাউচার আইডি, খাত বা সদস্য দিয়ে খুঁজুন..."
+        searchPlaceholder={isBn ? 'ভাউচার আইডি, খাত বা সদস্য দিয়ে খুঁজুন...' : 'Search voucher ID, category or customer...'}
         exportFilename={`vouchers_${route.replace(/[\/\\]/g, '_')}`}
       />
     </div>

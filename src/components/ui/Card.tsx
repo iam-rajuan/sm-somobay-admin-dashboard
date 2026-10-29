@@ -5,7 +5,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-card hover:shadow-ambient dark:hover:border-slate-700/80 transition-all duration-200 p-4 sm:p-5',
+        'bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-card hover:shadow-ambient dark:hover:border-slate-700/80 transition-all duration-200 p-5 sm:p-6',
         className
       )}
       {...props}
@@ -14,14 +14,14 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 }
 
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex flex-col space-y-1.5 mb-4', className)} {...props} />;
+  return <div className={cn('flex flex-col space-y-2 mb-5', className)} {...props} />;
 }
 
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
       className={cn(
-        'font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base tracking-tight leading-snug',
+        'font-bold text-slate-900 dark:text-slate-100 text-base sm:text-lg tracking-tight leading-snug',
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHead
 }
 
 export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('text-xs text-slate-500 dark:text-slate-400 leading-relaxed', className)} {...props} />;
+  return <p className={cn('text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed', className)} {...props} />;
 }
 
 export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
@@ -40,7 +40,7 @@ export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDi
 export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex items-center pt-3.5 border-t border-slate-100 dark:border-slate-800 mt-4', className)}
+      className={cn('flex items-center pt-4 border-t border-slate-100 dark:border-slate-800 mt-5', className)}
       {...props}
     />
   );

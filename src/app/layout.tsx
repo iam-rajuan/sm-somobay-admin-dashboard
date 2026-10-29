@@ -13,7 +13,17 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ORGANIZATION_PROFILE } from '@/data/constants';
 
 function AppShell({ children }: { children: React.ReactNode }) {
-  const { modal, closeModal, currentRoute } = useErp();
+  const { modal, closeModal, currentRoute, language } = useErp();
+
+  // Dynamic Browser Tab Title based on active language
+  React.useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title =
+        language === 'en'
+          ? 'S.M. Khudra Sanchay O Rindan Samabay Samity Limited'
+          : `${ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal`;
+    }
+  }, [language]);
 
   // If on login route, render standalone login without ERP frame
   if (currentRoute === '/login') {
@@ -35,7 +45,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
         <Topbar />
         <CalculatorBar />
 
-        <main className="flex-1 min-w-0 w-full p-3.5 sm:p-4 lg:p-5 max-w-[1600px] mx-auto space-y-3.5 sm:space-y-4">
+        <main className="flex-1 min-w-0 w-full p-4 sm:p-6 lg:p-7 max-w-[1700px] mx-auto space-y-4 sm:space-y-5">
           <RouteHeaderBanner />
           {children}
         </main>
@@ -66,6 +76,7 @@ export default function RootLayout({
     <html lang="bn" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <title>{`${ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal`}</title>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta
           name="description"
           content={`${ORGANIZATION_PROFILE.nameBn} (${ORGANIZATION_PROFILE.nameEn}) • ${ORGANIZATION_PROFILE.regGovt} • রেজিঃ ${ORGANIZATION_PROFILE.regNumber} • প্রধান কার্যালয়: ${ORGANIZATION_PROFILE.headOffice}`}

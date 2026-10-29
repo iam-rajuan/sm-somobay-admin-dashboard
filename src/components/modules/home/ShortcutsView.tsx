@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { useErp } from '@/context/ErpContext';
+import { toBengaliDigits } from '@/lib/localization';
 import {
   Wallet,
   Receipt,
@@ -278,12 +279,12 @@ export const ShortcutsView: React.FC = () => {
   ];
 
   const categories = [
-    { key: 'ALL', labelBn: 'সকল', count: shortcuts.length },
-    { key: 'কালেকশন', labelBn: 'কালেকশন', count: shortcuts.filter((s) => s.cat === 'কালেকশন').length },
-    { key: 'সদস্য ও ঋণ', labelBn: 'সদস্য ও ঋণ', count: shortcuts.filter((s) => s.cat === 'সদস্য ও ঋণ').length },
-    { key: 'ভাউচার', labelBn: 'ভাউচার', count: shortcuts.filter((s) => s.cat === 'ভাউচার').length },
-    { key: 'রিপোর্ট ও লেজার', labelBn: 'রিপোর্ট', count: shortcuts.filter((s) => s.cat === 'রিপোর্ট ও লেজার').length },
-    { key: 'নিরাপত্তা', labelBn: 'নিরাপত্তা', count: shortcuts.filter((s) => s.cat === 'নিরাপত্তা').length },
+    { key: 'ALL', label: language === 'bn' ? 'সকল' : 'All', count: shortcuts.length },
+    { key: 'কালেকশন', label: language === 'bn' ? 'কালেকশন' : 'Collections', count: shortcuts.filter((s) => s.cat === 'কালেকশন').length },
+    { key: 'সদস্য ও ঋণ', label: language === 'bn' ? 'সদস্য ও ঋণ' : 'Members & Loans', count: shortcuts.filter((s) => s.cat === 'সদস্য ও ঋণ').length },
+    { key: 'ভাউচার', label: language === 'bn' ? 'ভাউচার' : 'Vouchers', count: shortcuts.filter((s) => s.cat === 'ভাউচার').length },
+    { key: 'রিপোর্ট ও লেজার', label: language === 'bn' ? 'রিপোর্ট' : 'Reports', count: shortcuts.filter((s) => s.cat === 'রিপোর্ট ও লেজার').length },
+    { key: 'নিরাপত্তা', label: language === 'bn' ? 'নিরাপত্তা' : 'Security', count: shortcuts.filter((s) => s.cat === 'নিরাপত্তা').length },
   ];
 
   const filteredShortcuts = useMemo(() => {
@@ -301,63 +302,63 @@ export const ShortcutsView: React.FC = () => {
   }, [selectedCat, searchTerm]);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Filter Ribbon: Categories + Search */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-2 sm:p-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-2xs">
+      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs">
         {/* Category Pills */}
-        <div className="flex items-center gap-1 overflow-x-auto w-full sm:w-auto scrollbar-none py-0.5">
+        <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto scrollbar-none py-0.5">
           {categories.map((cat) => (
             <button
               key={cat.key}
               type="button"
               onClick={() => setSelectedCat(cat.key)}
-              className={`px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-[13px] font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-2 ${
                 selectedCat === cat.key
-                  ? 'bg-emerald-800 text-white shadow-2xs'
+                  ? 'bg-emerald-800 text-white shadow-xs'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
-              <span>{cat.labelBn}</span>
-              <span className={`text-[10px] px-1 rounded-full ${selectedCat === cat.key ? 'bg-emerald-950 text-emerald-200' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400'}`}>
-                {cat.count}
+              <span>{cat.label}</span>
+              <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${selectedCat === cat.key ? 'bg-emerald-950 text-emerald-200' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400'}`}>
+                {language === 'bn' ? toBengaliDigits(cat.count) : cat.count}
               </span>
             </button>
           ))}
         </div>
 
         {/* Search Input */}
-        <div className="relative w-full sm:w-64 shrink-0">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2 pointer-events-none" />
+        <div className="relative w-full sm:w-72 shrink-0">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
           <input
             type="text"
-            placeholder="অ্যাকশন বা শর্টকাট খুঁজুন..."
+            placeholder={language === 'bn' ? 'অ্যাকশন বা শর্টকাট খুঁজুন...' : 'Search shortcuts or modules...'}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded pl-8 pr-3 py-1 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
           />
         </div>
       </div>
 
-      {/* 27 Banking Action Cards (5 cols, disciplined, no rainbow noise) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-2.5">
+      {/* 27 Banking Action Cards (Balanced visual proportion & typography) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-4.5">
         {filteredShortcuts.map((sc) => (
           <div
             key={sc.route}
             onClick={() => navigateTo(sc.route)}
-            className="group relative bg-white dark:bg-[#0b1324] hover:bg-slate-50 dark:hover:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 p-2.5 sm:p-3 flex flex-col justify-between transition-colors shadow-2xs cursor-pointer"
+            className="group relative bg-white dark:bg-[#0b1324] hover:bg-slate-50 dark:hover:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 p-4 sm:p-5 flex flex-col justify-between transition-all shadow-2xs hover:shadow-md cursor-pointer"
           >
-            <div className="flex items-start justify-between gap-1.5 mb-1.5">
-              <div className="w-7 h-7 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-emerald-100 group-hover:text-emerald-800 dark:group-hover:bg-emerald-950 dark:group-hover:text-emerald-300 flex items-center justify-center transition-colors shrink-0">
+            <div className="flex items-start justify-between gap-2 mb-3">
+              <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-emerald-100 group-hover:text-emerald-800 dark:group-hover:bg-emerald-950 dark:group-hover:text-emerald-300 flex items-center justify-center transition-colors shrink-0 shadow-2xs">
                 {sc.icon}
               </div>
-              <ArrowUpRight className="w-3 h-3 text-slate-300 dark:text-slate-600 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors" />
             </div>
 
             <div className="min-w-0">
-              <h3 className="font-bold text-slate-900 dark:text-slate-100 text-xs truncate leading-tight group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors">
-                {sc.bn}
+              <h3 className="font-bold text-slate-900 dark:text-slate-100 text-[13.5px] sm:text-sm truncate leading-snug group-hover:text-emerald-800 dark:group-hover:text-emerald-300 transition-colors">
+                {language === 'bn' ? sc.bn : sc.label}
               </h3>
-              <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate mt-0.5">
+              <p className="text-xs sm:text-[12.5px] text-slate-400 dark:text-slate-500 truncate mt-1">
                 {sc.desc}
               </p>
             </div>

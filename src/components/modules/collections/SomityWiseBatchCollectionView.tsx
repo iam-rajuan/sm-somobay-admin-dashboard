@@ -2,18 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { useErp } from '@/context/ErpContext';
-import { SOMITY_LIST, ORGANIZATION_PROFILE } from '@/data/constants';
-import { formatBDT } from '@/lib/utils';
+import { SOMITY_LIST } from '@/data/constants';
 import { Button } from '@/components/ui/Button';
-import {
-  FileSpreadsheet,
-  Save,
-  Printer,
-  CalendarCheck,
-  CheckCircle2,
-  Users,
-  ShieldCheck,
-} from 'lucide-react';
+import { normalizeNumericInput } from '@/lib/localization';
+import { Save, Printer } from 'lucide-react';
 
 interface BatchRowData {
   accountNo: string;
@@ -33,11 +25,8 @@ interface SomityWiseBatchCollectionViewProps {
 export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionViewProps> = ({
   route = '/credits/somity_wise_installment_collection',
 }) => {
-  const { language, members, loans, dpsList, collectSavings, collectInstallment, collectDps, showToast } = useErp();
-
-  const isGeneralSavingsMode = route === '/credits/somity_wise_general_savings';
-  const isDpsMode = route === '/credits/somity_wise_dps_collection';
-  const isLoanInstallmentMode = !isGeneralSavingsMode && !isDpsMode;
+  const { language, members, loans, dpsList, collectSavings, collectInstallment, collectDps, showToast, formatMoney, formatNum } = useErp();
+  const isBn = language === 'bn';
 
   const [selectedSomity, setSelectedSomity] = useState<string>(SOMITY_LIST[0]);
   const [collectionDate, setCollectionDate] = useState<string>(new Date().toISOString().split('T')[0]);
@@ -69,7 +58,8 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
     setBatchRows(initialRows);
   }, [selectedSomity, members, loans, dpsList]);
 
-  const handleRowChange = (index: number, field: keyof BatchRowData, val: number) => {
+  const handleRowChange = (index: number, field: keyof BatchRowData, rawVal: string) => {
+    const val = parseFloat(normalizeNumericInput(rawVal)) || 0;
     const updated = [...batchRows];
     updated[index] = { ...updated[index], [field]: val };
     setBatchRows(updated);
@@ -85,7 +75,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
   const handleBatchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (batchRows.length === 0) {
-      showToast('এই কেন্দ্রে কোনো সদস্য নেই!', 'warning');
+      showToast(isBn ? 'এই কেন্দ্রে কোনো সদস্য নেই!' : 'No members found in this center!', 'warning');
       return;
     }
 
@@ -99,21 +89,26 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
     });
 
     showToast(
-      `ব্যাচ আদায় সফল! "${selectedSomity}" কেন্দ্রের ${processedCount} জন সদস্যের মোট ৳${grandTotal.toLocaleString()} জমা সম্পন্ন হয়েছে।`
+      isBn
+        ? `ব্যাচ আদায় সফল! "${selectedSomity}" কেন্দ্রের ${formatNum(processedCount)} জন সদস্যের মোট ${formatMoney(grandTotal)} জমা সম্পন্ন হয়েছে।`
+        : `Batch collection complete! Total ${formatMoney(grandTotal)} collected from ${formatNum(processedCount)} members in "${selectedSomity}".`,
+      'success'
     );
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Integrated Somity & Date Selector Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs p-2.5 sm:p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2.5 flex-1 flex-wrap">
-          <div className="flex-1 min-w-[200px]">
-            <label className="block text-[10px] uppercase font-semibold text-slate-500 mb-0.5">সমিতি / কেন্দ্র</label>
+      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3.5 flex-1 flex-wrap">
+          <div className="flex-1 min-w-[220px]">
+            <label className="block text-xs uppercase font-bold text-slate-500 dark:text-slate-400 mb-1">
+              {isBn ? 'সমিতি / কেন্দ্র' : 'Center / Group'}
+            </label>
             <select
               value={selectedSomity}
               onChange={(e) => setSelectedSomity(e.target.value)}
-              className="w-full rounded border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-emerald-600"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-[13px] font-bold text-slate-900 dark:text-slate-100 bg-slate-50/80 dark:bg-slate-900 focus:outline-none focus:border-emerald-600 shadow-2xs"
             >
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>{s}</option>
@@ -121,47 +116,49 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
             </select>
           </div>
 
-          <div className="w-full sm:w-40">
-            <label className="block text-[10px] uppercase font-semibold text-slate-500 mb-0.5">আদায়ের তারিখ</label>
+          <div className="w-full sm:w-44">
+            <label className="block text-xs uppercase font-bold text-slate-500 dark:text-slate-400 mb-1">
+              {isBn ? 'আদায়ের তারিখ' : 'Collection Date'}
+            </label>
             <input
               type="date"
               value={collectionDate}
               onChange={(e) => setCollectionDate(e.target.value)}
-              className="w-full rounded border border-slate-300 dark:border-slate-700 px-2 py-1 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
             />
           </div>
         </div>
 
-        <div className="flex items-center gap-2 self-end sm:self-auto pt-2 sm:pt-0">
+        <div className="flex items-center gap-2 self-end sm:self-auto pt-1 sm:pt-0">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="gap-1 text-xs h-7.5 px-2.5"
+            className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl gap-2 cursor-pointer"
           >
-            <Printer className="w-3.5 h-3.5" />
-            <span>প্রিন্ট শীট</span>
+            <Printer className="w-4 h-4" />
+            <span>{isBn ? 'প্রিন্ট শীট' : 'Print Sheet'}</span>
           </Button>
         </div>
       </div>
 
       {/* Batch Collection Spreadsheet Table */}
       <form onSubmit={handleBatchSubmit} className="space-y-4">
-        <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
+        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold border-b border-slate-200 dark:border-slate-700">
+            <table className="w-full text-left text-xs sm:text-[13.5px]">
+              <thead className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-700">
                 <tr>
-                  <th className="p-3 w-12 text-center">#</th>
-                  <th className="p-3">হিসাব নং</th>
-                  <th className="p-3">সদস্যের নাম</th>
-                  <th className="p-3">ঋণ স্থিতি</th>
-                  <th className="p-3 w-32">ঋণ কিস্তি (৳)</th>
-                  <th className="p-3 w-32">সাধারণ সঞ্চয় (৳)</th>
-                  <th className="p-3 w-32">বিশেষ সঞ্চয় (৳)</th>
-                  <th className="p-3 w-32">ডিপিএস কিস্তি (৳)</th>
-                  <th className="p-3 text-right">মোট (৳)</th>
+                  <th className="px-4 py-3.5 w-12 text-center">#</th>
+                  <th className="px-4 py-3.5">{isBn ? 'হিসাব নং' : 'Account No'}</th>
+                  <th className="px-4 py-3.5">{isBn ? 'সদস্যের নাম' : 'Member Name'}</th>
+                  <th className="px-4 py-3.5">{isBn ? 'ঋণ স্থিতি' : 'Loan Due'}</th>
+                  <th className="px-4 py-3.5 w-36">{isBn ? 'ঋণ কিস্তি (৳)' : 'Loan Inst. (৳)'}</th>
+                  <th className="px-4 py-3.5 w-36">{isBn ? 'সাধারণ সঞ্চয় (৳)' : 'Gen. Savings (৳)'}</th>
+                  <th className="px-4 py-3.5 w-36">{isBn ? 'বিশেষ সঞ্চয় (৳)' : 'Spec. Savings (৳)'}</th>
+                  <th className="px-4 py-3.5 w-36">{isBn ? 'ডিপিএস কিস্তি (৳)' : 'DPS Inst. (৳)'}</th>
+                  <th className="px-4 py-3.5 text-right">{isBn ? 'মোট (৳)' : 'Total (৳)'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -175,52 +172,56 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
 
                     return (
                       <tr key={row.accountNo} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
-                        <td className="p-3 text-center text-slate-400 dark:text-slate-500 font-mono">{idx + 1}</td>
-                        <td className="p-3 font-mono font-semibold text-emerald-800 dark:text-emerald-400">{row.accountNo}</td>
-                        <td className="p-3 font-semibold text-slate-800 dark:text-slate-200">{row.name}</td>
-                        <td className="p-3 font-mono text-slate-500 dark:text-slate-400">
-                          {row.loanDue > 0 ? formatBDT(row.loanDue) : '—'}
+                        <td className="px-4 py-3 text-center text-slate-400 dark:text-slate-500 font-mono">{formatNum(idx + 1)}</td>
+                        <td className="px-4 py-3 font-mono font-bold text-emerald-800 dark:text-emerald-400">{row.accountNo}</td>
+                        <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">{row.name}</td>
+                        <td className="px-4 py-3 font-financial tabular-nums text-slate-500 dark:text-slate-400">
+                          {row.loanDue > 0 ? formatMoney(row.loanDue) : '—'}
                         </td>
 
-                        <td className="p-2">
+                        <td className="px-3 py-2">
                           <input
-                            type="number"
+                            type="text"
+                            inputMode="numeric"
                             value={row.loanInst}
-                            onChange={(e) => handleRowChange(idx, 'loanInst', Number(e.target.value))}
-                            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2.5 py-1 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20"
+                            onChange={(e) => handleRowChange(idx, 'loanInst', e.target.value)}
+                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-2xs"
                             disabled={row.loanDue <= 0}
                           />
                         </td>
 
-                        <td className="p-2">
+                        <td className="px-3 py-2">
                           <input
-                            type="number"
+                            type="text"
+                            inputMode="numeric"
                             value={row.savingsAmt}
-                            onChange={(e) => handleRowChange(idx, 'savingsAmt', Number(e.target.value))}
-                            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2.5 py-1 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20"
+                            onChange={(e) => handleRowChange(idx, 'savingsAmt', e.target.value)}
+                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-2xs"
                           />
                         </td>
 
-                        <td className="p-2">
+                        <td className="px-3 py-2">
                           <input
-                            type="number"
+                            type="text"
+                            inputMode="numeric"
                             value={row.specialSavingsAmt}
-                            onChange={(e) => handleRowChange(idx, 'specialSavingsAmt', Number(e.target.value))}
-                            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2.5 py-1 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20"
+                            onChange={(e) => handleRowChange(idx, 'specialSavingsAmt', e.target.value)}
+                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-2xs"
                           />
                         </td>
 
-                        <td className="p-2">
+                        <td className="px-3 py-2">
                           <input
-                            type="number"
+                            type="text"
+                            inputMode="numeric"
                             value={row.dpsAmt}
-                            onChange={(e) => handleRowChange(idx, 'dpsAmt', Number(e.target.value))}
-                            className="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-2.5 py-1 text-xs font-mono font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20"
+                            onChange={(e) => handleRowChange(idx, 'dpsAmt', e.target.value)}
+                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-2xs"
                           />
                         </td>
 
-                        <td className="p-3 text-right font-mono font-bold text-slate-900 dark:text-white">
-                          {formatBDT(rowTotal)}
+                        <td className="px-4 py-3 text-right font-financial tabular-nums font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
+                          {formatMoney(rowTotal)}
                         </td>
                       </tr>
                     );
@@ -228,22 +229,22 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
                 ) : (
                   <tr>
                     <td colSpan={9} className="p-8 text-center text-slate-400 dark:text-slate-500">
-                      এই কেন্দ্রে এখনো কোনো সদস্য যুক্ত করা হয়নি।
+                      {isBn ? 'এই কেন্দ্রে এখনো কোনো সদস্য যুক্ত করা হয়নি।' : 'No members found in this center.'}
                     </td>
                   </tr>
                 )}
               </tbody>
-              <tfoot className="bg-slate-50 dark:bg-slate-800/80 font-bold text-xs border-t border-slate-200 dark:border-slate-700">
+              <tfoot className="bg-slate-50 dark:bg-slate-800/80 font-bold text-xs sm:text-sm border-t border-slate-200 dark:border-slate-700">
                 <tr>
-                  <td colSpan={4} className="p-3 text-right uppercase text-slate-700 dark:text-slate-300">
-                    কেন্দ্রের সর্বমোট আদায় (Grand Total):
+                  <td colSpan={4} className="px-4 py-3.5 text-right uppercase text-slate-700 dark:text-slate-300 font-bold">
+                    {isBn ? 'কেন্দ্রের সর্বমোট আদায় (Grand Total):' : 'Batch Grand Total:'}
                   </td>
-                  <td className="p-3 text-right text-slate-900 dark:text-slate-100 font-mono">{formatBDT(totalLoanCollection)}</td>
-                  <td className="p-3 text-right text-emerald-700 dark:text-emerald-400 font-mono">{formatBDT(totalSavingsCollection)}</td>
-                  <td className="p-3 text-right text-slate-900 dark:text-slate-100 font-mono">{formatBDT(totalSpecialSavings)}</td>
-                  <td className="p-3 text-right text-slate-900 dark:text-slate-100 font-mono">{formatBDT(totalDpsCollection)}</td>
-                  <td className="p-3 text-right text-emerald-800 dark:text-emerald-300 font-mono text-sm">
-                    {formatBDT(grandTotal)}
+                  <td className="px-4 py-3.5 text-right text-slate-900 dark:text-slate-100 font-financial tabular-nums font-bold">{formatMoney(totalLoanCollection)}</td>
+                  <td className="px-4 py-3.5 text-right text-emerald-700 dark:text-emerald-400 font-financial tabular-nums font-bold">{formatMoney(totalSavingsCollection)}</td>
+                  <td className="px-4 py-3.5 text-right text-slate-900 dark:text-slate-100 font-financial tabular-nums font-bold">{formatMoney(totalSpecialSavings)}</td>
+                  <td className="px-4 py-3.5 text-right text-slate-900 dark:text-slate-100 font-financial tabular-nums font-bold">{formatMoney(totalDpsCollection)}</td>
+                  <td className="px-4 py-3.5 text-right text-emerald-800 dark:text-emerald-300 font-financial tabular-nums text-sm sm:text-base font-black">
+                    {formatMoney(grandTotal)}
                   </td>
                 </tr>
               </tfoot>
@@ -252,23 +253,23 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
         </div>
 
         {/* Submit Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-between bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs gap-3">
-          <div className="text-xs text-slate-600 dark:text-slate-400">
-            মোট সদস্য: <span className="font-bold text-slate-900 dark:text-white">{batchRows.length} জন</span> • সর্বমোট আদায়:{' '}
-            <span className="font-bold text-emerald-700 dark:text-emerald-400 font-mono text-sm">{formatBDT(grandTotal)}</span>
+        <div className="flex flex-col sm:flex-row items-center justify-between bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs gap-3.5">
+          <div className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400">
+            {isBn ? 'মোট সদস্য:' : 'Total Members:'}{' '}
+            <span className="font-bold text-slate-900 dark:text-white">{formatNum(batchRows.length)} {isBn ? 'জন' : 'Members'}</span> • {isBn ? 'সর্বমোট আদায়:' : 'Grand Total:'}{' '}
+            <span className="font-bold text-emerald-700 dark:text-emerald-400 font-financial tabular-nums text-sm sm:text-base">{formatMoney(grandTotal)}</span>
           </div>
 
           <Button
             type="submit"
             size="lg"
-            className="bg-emerald-700 hover:bg-emerald-800 gap-2 shadow-md px-8 text-sm font-bold"
+            className="h-11 px-8 bg-emerald-700 hover:bg-emerald-800 text-white gap-2 shadow-md rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
           >
             <Save className="w-4 h-4" />
-            <span>সকল আদায় এক ক্লিকে সংরক্ষণ করুন (Batch Save)</span>
+            <span>{isBn ? '✓ সকল আদায় এক ক্লিকে সংরক্ষণ করুন (Batch Save)' : '✓ Confirm Batch Collection'}</span>
           </Button>
         </div>
       </form>
     </div>
   );
 };
-
