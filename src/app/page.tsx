@@ -1,279 +1,195 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import {
-  Users,
-  PiggyBank,
-  TrendingUp,
-  Receipt,
-  UserPlus,
-  PlusCircle,
-  CalendarCheck,
-  FileText,
-  ArrowUpRight,
-  ShieldCheck,
-  Clock,
-} from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
-import { GatekeeperLookup } from '@/components/ui/GatekeeperLookup';
-import { DataGrid, Column } from '@/components/ui/DataGrid';
-import { formatBDT, formatDate } from '@/lib/utils';
+import { useErp } from '@/context/ErpContext';
 
-interface RecentTransaction {
-  id: string;
-  trxId: string;
-  accountNo: string;
-  memberName: string;
-  type: string;
-  amount: number;
-  collector: string;
-  date: string;
-  status: 'COMPLETED' | 'PENDING';
+// Views
+import { ShortcutsView } from '@/components/modules/home/ShortcutsView';
+import { DashboardView } from '@/components/modules/home/DashboardView';
+import { AddMemberForm } from '@/components/modules/members/AddMemberForm';
+import { MemberListView } from '@/components/modules/members/MemberListView';
+import { SavingsListView } from '@/components/modules/savings/SavingsListView';
+import { AddLoanForm } from '@/components/modules/loans/AddLoanForm';
+import { LoanListView } from '@/components/modules/loans/LoanListView';
+import { AddDpsForm } from '@/components/modules/dps/AddDpsForm';
+import { DpsListView } from '@/components/modules/dps/DpsListView';
+import { AddFdrForm } from '@/components/modules/fdr/AddFdrForm';
+import { FdrListView } from '@/components/modules/fdr/FdrListView';
+import { ShareModuleView } from '@/components/modules/shares/ShareModuleView';
+import { CommonCollectionSlip } from '@/components/modules/collections/CommonCollectionSlip';
+import { InstallmentCollectionView } from '@/components/modules/collections/InstallmentCollectionView';
+import { SomityWiseBatchCollectionView } from '@/components/modules/collections/SomityWiseBatchCollectionView';
+import { LoanCloseView } from '@/components/modules/collections/LoanCloseView';
+import { WithdrawalsAndBankView } from '@/components/modules/withdrawals/WithdrawalsAndBankView';
+import { VoucherModuleView } from '@/components/modules/vouchers/VoucherModuleView';
+import { StaffSalaryView } from '@/components/modules/payroll/StaffSalaryView';
+import { ProfitGeneratorView } from '@/components/modules/profit/ProfitGeneratorView';
+import { ReportsModuleView } from '@/components/modules/reports/ReportsModuleView';
+import { FixedAssetsView } from '@/components/modules/assets/FixedAssetsView';
+import { PrimarySetupView } from '@/components/modules/setup/PrimarySetupView';
+import { SheetDownloadView } from '@/components/modules/sheets/SheetDownloadView';
+import { SmsModuleView } from '@/components/modules/sms/SmsModuleView';
+import { NoticeModuleView } from '@/components/modules/notice/NoticeModuleView';
+import { LoginView } from '@/components/modules/auth/LoginView';
+import { ChangePasswordView } from '@/components/modules/auth/ChangePasswordView';
+
+export default function MasterRouterPage() {
+  const { currentRoute } = useErp();
+  const r = currentRoute;
+
+  // Module 0: Auth
+  if (r === '/login') {
+    return <LoginView />;
+  }
+
+  // Module 1: Home
+  if (r === '/home') {
+    return <ShortcutsView />;
+  }
+  if (r === '/home/dashboard') {
+    return <DashboardView mode="master" />;
+  }
+  if (r === '/home/today_dashboard') {
+    return <DashboardView mode="today" />;
+  }
+  if (r === '/home/monthly_dashboard') {
+    return <DashboardView mode="monthly" />;
+  }
+
+  // Module 2: Accounts
+  if (r === '/accounts/add_member' || r === '/members/add') {
+    return <AddMemberForm />;
+  }
+  if (r === '/accounts/members' || r === '/members') {
+    return <MemberListView />;
+  }
+  if (r === '/accounts/general_savings_list' || r === '/savings') {
+    return <SavingsListView savingsType="GENERAL" />;
+  }
+  if (r === '/accounts/special_savings_list') {
+    return <SavingsListView savingsType="SPECIAL" />;
+  }
+  if (r === '/accounts/add_loan_ac' || r === '/loans/add') {
+    return <AddLoanForm loanType="MICRO_LOAN" />;
+  }
+  if (r === '/accounts/add_cc_loan_ac') {
+    return <AddLoanForm loanType="CC_LOAN" />;
+  }
+  if (r === '/accounts/add_special_loan_ac') {
+    return <AddLoanForm loanType="SPECIAL_LOAN" />;
+  }
+  if (
+    r === '/accounts/loan_ac_list' ||
+    r === '/accounts/cc_loan_ac_list' ||
+    r === '/accounts/special_loan_ac_list' ||
+    r === '/loans'
+  ) {
+    return <LoanListView route={r} />;
+  }
+  if (r === '/accounts/add_dps_ac' || r === '/dps/add') {
+    return <AddDpsForm />;
+  }
+  if (r === '/accounts/dps_ac_list' || r === '/dps') {
+    return <DpsListView />;
+  }
+  if (r === '/accounts/add_fdr_ac' || r === '/fdr/add') {
+    return <AddFdrForm />;
+  }
+  if (r === '/accounts/fdr_ac_list' || r === '/fdr') {
+    return <FdrListView />;
+  }
+  if (r === '/accounts/add_share_ac' || r === '/accounts/share_ac_list' || r === '/shares') {
+    return <ShareModuleView />;
+  }
+  if (r === '/accounts/delete_ac') {
+    return <ChangePasswordView route={r} />;
+  }
+
+  // Module 3: Collection
+  if (
+    r === '/credits/common_collection' ||
+    r === '/credits/general_savings_collection' ||
+    r === '/credits/special_savings_collection'
+  ) {
+    return <CommonCollectionSlip />;
+  }
+  if (
+    r === '/credits/installment_collection' ||
+    r === '/credits/installment_collection_from_general' ||
+    r === '/credits/cc_loan_collection'
+  ) {
+    return <InstallmentCollectionView route={r} />;
+  }
+  if (
+    r === '/credits/somity_wise_installment_collection' ||
+    r === '/credits/somity_wise_general_savings' ||
+    r === '/credits/somity_wise_dps_collection' ||
+    r === '/collections'
+  ) {
+    return <SomityWiseBatchCollectionView />;
+  }
+  if (
+    r === '/credits/loan_close' ||
+    r === '/credits/cc_loan_close' ||
+    r === '/credits/special_loan_close'
+  ) {
+    return <LoanCloseView />;
+  }
+
+  // Module 4: Withdraw & Bank
+  if (r.startsWith('/debits/') || r === '/credits/bank_withdraw' || r === '/withdrawals') {
+    return <WithdrawalsAndBankView route={r} />;
+  }
+
+  // Module 5: Transactions & Payroll & Profit
+  if (r === '/payroll/staff_salary' || r === '/payroll') {
+    return <StaffSalaryView />;
+  }
+  if (
+    r === '/voucher/profit_generate_monthly' ||
+    r === '/voucher/profit_distribution_history'
+  ) {
+    return <ProfitGeneratorView />;
+  }
+  if (r.startsWith('/voucher/') || r.startsWith('/payroll/')) {
+    return <VoucherModuleView route={r} />;
+  }
+
+  // Module 6: Reports
+  if (r.startsWith('/reports/') || r === '/reports') {
+    return <ReportsModuleView route={r} />;
+  }
+
+  // Module 7: Fixed Assets
+  if (r.startsWith('/fixed_assets/') || r === '/assets') {
+    return <FixedAssetsView />;
+  }
+
+  // Module 8: Primary Setup
+  if (r.startsWith('/primary/') || r === '/settings') {
+    return <PrimarySetupView />;
+  }
+
+  // Module 9: Sheets & Downloads
+  if (r.startsWith('/sheet/') || r === '/sheets') {
+    return <SheetDownloadView />;
+  }
+
+  // Module 10: SMS
+  if (r.startsWith('/sms/') || r === '/sms') {
+    return <SmsModuleView />;
+  }
+
+  // Module 11: Notice
+  if (r.startsWith('/notice/') || r === '/notice') {
+    return <NoticeModuleView />;
+  }
+
+  // User Settings
+  if (r === '/user/change-password') {
+    return <ChangePasswordView route={r} />;
+  }
+
+  // Fallback to Master Dashboard
+  return <DashboardView mode="master" />;
 }
-
-const mockRecentTransactions: RecentTransaction[] = [
-  {
-    id: '1',
-    trxId: 'TXN-9021',
-    accountNo: 'M-10023',
-    memberName: 'Md. Rafiqul Islam (রফিকুল)',
-    type: 'Loan Installment (#14)',
-    amount: 1500,
-    collector: 'Field Officer Karim',
-    date: new Date().toISOString(),
-    status: 'COMPLETED',
-  },
-  {
-    id: '2',
-    trxId: 'TXN-9022',
-    accountNo: 'M-10045',
-    memberName: 'Farhana Akhter (ফারহানা)',
-    type: 'DPS Monthly Deposit',
-    amount: 1000,
-    collector: 'Field Officer Karim',
-    date: new Date().toISOString(),
-    status: 'COMPLETED',
-  },
-  {
-    id: '3',
-    trxId: 'TXN-9023',
-    accountNo: 'M-10088',
-    memberName: 'Kabir Hossain (কবীর)',
-    type: 'General Savings Deposit',
-    amount: 500,
-    collector: 'Counter Cashier Hasan',
-    date: new Date().toISOString(),
-    status: 'COMPLETED',
-  },
-  {
-    id: '4',
-    trxId: 'TXN-9024',
-    accountNo: 'M-10112',
-    memberName: 'Nasima Begum (নাসিমা)',
-    type: 'Loan Installment (#08)',
-    amount: 2200,
-    collector: 'Field Officer Rahim',
-    date: new Date().toISOString(),
-    status: 'COMPLETED',
-  },
-];
-
-export default function DashboardPage() {
-  const columns: Column<RecentTransaction>[] = [
-    {
-      key: 'trxId',
-      header: 'Trx ID / Account',
-      render: (item) => (
-        <div>
-          <div className="font-mono font-semibold text-slate-800">{item.trxId}</div>
-          <div className="text-[11px] text-emerald-600 font-mono font-medium">{item.accountNo}</div>
-        </div>
-      ),
-    },
-    {
-      key: 'memberName',
-      header: 'Member Name',
-      render: (item) => <div className="font-medium text-slate-900">{item.memberName}</div>,
-    },
-    {
-      key: 'type',
-      header: 'Transaction Scheme',
-      render: (item) => (
-        <span className="bg-slate-100 px-2 py-0.5 rounded text-[11px] font-medium text-slate-700">
-          {item.type}
-        </span>
-      ),
-    },
-    {
-      key: 'amount',
-      header: 'Amount (৳)',
-      render: (item) => (
-        <div className="font-bold text-slate-900">{formatBDT(item.amount)}</div>
-      ),
-    },
-    {
-      key: 'collector',
-      header: 'Collected By',
-      render: (item) => <div className="text-slate-500 text-[11px]">{item.collector}</div>,
-    },
-    {
-      key: 'status',
-      header: 'Status',
-      render: (item) => (
-        <Badge variant={item.status === 'COMPLETED' ? 'success' : 'warning'}>
-          {item.status}
-        </Badge>
-      ),
-    },
-  ];
-
-  return (
-    <div className="space-y-6">
-      {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white rounded-2xl p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <Badge variant="default" className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 mb-2">
-            রেজিঃ ট-ক ২৮৪০/২১ • প্রধান কার্যালয় (এলেঙ্গা, কালিহাতী)
-          </Badge>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-            এস, এম ক্ষুদ্র সঞ্চয় ও ঋণদান সমবায় সমিতি লিঃ
-          </h2>
-          <p className="text-xs text-slate-300 mt-1 max-w-xl">
-            সঞ্চয় ও ঋণের পাশ বই হিসাব, কেন্দ্রভিত্তিক সাপ্তাহিক কিস্তি আদায়, এবং আর্থিক স্থিতি ব্যবস্থাপনা।
-          </p>
-        </div>
-
-        {/* Quick Action Shortcuts */}
-        <div className="flex flex-wrap items-center gap-2">
-          <Link href="/members">
-            <Button size="sm" variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20 gap-1.5">
-              <UserPlus className="w-3.5 h-3.5" />
-              New Member
-            </Button>
-          </Link>
-          <Link href="/loans">
-            <Button size="sm" variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20 gap-1.5">
-              <PlusCircle className="w-3.5 h-3.5" />
-              Disburse Loan
-            </Button>
-          </Link>
-          <Link href="/collections">
-            <Button size="sm" variant="primary" className="gap-1.5 shadow-md">
-              <CalendarCheck className="w-3.5 h-3.5" />
-              Daily Collection Sheet
-            </Button>
-          </Link>
-        </div>
-      </div>
-
-      {/* 4 Core Financial KPI Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="hover:border-emerald-300 transition-all">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Total Members (সদস্য)
-            </CardTitle>
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <Users className="w-4 h-4" />
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-900">1,248</div>
-            <div className="flex items-center gap-1.5 text-[11px] text-emerald-600 font-medium mt-1">
-              <ArrowUpRight className="w-3 h-3" />
-              <span>+14 newly admitted this month</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:border-emerald-300 transition-all">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Loan Outstanding (ঋণ স্থিতি)
-            </CardTitle>
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-              <TrendingUp className="w-4 h-4" />
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-900">{formatBDT(8450000)}</div>
-            <div className="text-[11px] text-slate-500 mt-1">
-              Across 384 active micro-credit accounts
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:border-emerald-300 transition-all">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Total Savings & DPS (আমানত)
-            </CardTitle>
-            <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-              <PiggyBank className="w-4 h-4" />
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-900">{formatBDT(6120000)}</div>
-            <div className="text-[11px] text-emerald-600 font-medium mt-1">
-              <span>99.2% on-time deposit rate</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:border-emerald-300 transition-all">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Today Collections (আজকের আদায়)
-            </CardTitle>
-            <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center">
-              <Receipt className="w-4 h-4" />
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-emerald-600">{formatBDT(184200)}</div>
-            <div className="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-              <Clock className="w-3 h-3 text-slate-400" />
-              <span>Target: ৳2,20,000 (83% Collected)</span>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* 2-Step Gatekeeper Member Lookup Bar */}
-      <div>
-        <div className="flex items-center justify-between mb-2">
-          <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            2-Step Gatekeeper Member Verification
-          </h3>
-          <span className="text-xs text-slate-500">
-            Verify member balance before collection/withdrawal
-          </span>
-        </div>
-        <GatekeeperLookup />
-      </div>
-
-      {/* Recent Activity DataGrid */}
-      <div>
-        <DataGrid
-          title="Recent Real-Time Collections & Transactions"
-          data={mockRecentTransactions}
-          columns={columns}
-          searchPlaceholder="Filter recent entries..."
-          actionButton={
-            <Link href="/collections">
-              <Button size="sm" variant="primary" className="gap-1.5">
-                <FileText className="w-3.5 h-3.5" />
-                View Full Sheet
-              </Button>
-            </Link>
-          }
-        />
-      </div>
-    </div>
-  );
-}
-
