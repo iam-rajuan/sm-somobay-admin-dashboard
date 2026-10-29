@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { BadgePercent, ShieldCheck, ArrowLeft, Save } from 'lucide-react';
 
 export const AddDpsForm: React.FC = () => {
-  const { language, gatekeeperMember, addDps, navigateTo } = useErp();
+  const { language, gatekeeperMember, addDps, navigateTo, navigateBack } = useErp();
 
   const [scheme, setScheme] = useState(DPS_SCHEMES[0]);
   const [perInstallment, setPerInstallment] = useState<number>(1000);
@@ -68,11 +68,11 @@ export const AddDpsForm: React.FC = () => {
         <Button
           variant="outline"
           size="sm"
-          onClick={() => navigateTo('/accounts/dps_ac_list')}
-          className="gap-1.5"
+          onClick={navigateBack}
+          className="gap-1.5 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>ডিপিএস তালিকায় ফিরুন</span>
+          <span>{language === 'bn' ? 'পূর্ববর্তী পৃষ্ঠায় ফিরুন' : 'Back to Previous'}</span>
         </Button>
       </div>
 

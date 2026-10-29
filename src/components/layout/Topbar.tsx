@@ -14,6 +14,7 @@ import {
   TrendingUp,
   Clock,
   Sparkles,
+  ArrowLeft,
 } from 'lucide-react';
 import { useErp } from '@/context/ErpContext';
 import { BRANCHES, ORGANIZATION_PROFILE } from '@/data/constants';
@@ -28,6 +29,8 @@ export const Topbar: React.FC = () => {
     toggleSidebar,
     currentRoute,
     navigateTo,
+    navigateBack,
+    canGoBack,
   } = useErp();
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -56,6 +59,18 @@ export const Topbar: React.FC = () => {
         >
           <Menu className="w-5 h-5" />
         </button>
+
+        {/* Universal Back Button */}
+        {canGoBack && (
+          <button
+            onClick={navigateBack}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 hover:border-emerald-500 text-slate-800 hover:text-emerald-800 text-xs font-bold transition-all active:scale-95 shadow-2xs group cursor-pointer"
+            title={language === 'bn' ? 'পূর্ববর্তী পৃষ্ঠায় ফিরে যান (Back)' : 'Navigate back to previous page'}
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-emerald-600 group-hover:-translate-x-0.5 transition-transform" />
+            <span className="hidden xs:inline">{language === 'bn' ? 'পেছনে' : 'Back'}</span>
+          </button>
+        )}
 
         {/* Branch Context Switcher */}
         <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200/90 hover:border-slate-300 px-2 sm:px-2.5 py-1.5 rounded-xl transition cursor-pointer shadow-2xs">

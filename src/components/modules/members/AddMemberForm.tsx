@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 export const AddMemberForm: React.FC = () => {
-  const { language, addMember, navigateTo, members } = useErp();
+  const { language, addMember, navigateTo, navigateBack, members } = useErp();
 
   const nextId = members.length > 0 ? Math.max(...members.map((m) => Number(m.id) || 0)) + 1 : 101;
   const autoAccountNo = `SM-2840-${String(nextId).padStart(3, '0')}`;
@@ -135,11 +135,11 @@ export const AddMemberForm: React.FC = () => {
         <Button
           variant="outline"
           size="sm"
-          onClick={() => navigateTo('/accounts/members')}
-          className="gap-1.5"
+          onClick={navigateBack}
+          className="gap-1.5 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>{language === 'bn' ? 'সদস্য তালিকায় ফিরুন' : 'Back to Member List'}</span>
+          <span>{language === 'bn' ? 'পূর্ববর্তী পৃষ্ঠায় ফিরুন' : 'Back to Previous'}</span>
         </Button>
       </div>
 

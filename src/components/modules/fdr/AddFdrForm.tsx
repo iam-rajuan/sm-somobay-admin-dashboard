@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { Landmark, ShieldCheck, ArrowLeft, Save } from 'lucide-react';
 
 export const AddFdrForm: React.FC = () => {
-  const { language, gatekeeperMember, addFdr, navigateTo } = useErp();
+  const { language, gatekeeperMember, addFdr, navigateTo, navigateBack } = useErp();
 
   const [scheme, setScheme] = useState(FDR_SCHEMES[0]);
   const [openingAmount, setOpeningAmount] = useState<number>(200000);
@@ -64,11 +64,11 @@ export const AddFdrForm: React.FC = () => {
         <Button
           variant="outline"
           size="sm"
-          onClick={() => navigateTo('/accounts/fdr_ac_list')}
-          className="gap-1.5"
+          onClick={navigateBack}
+          className="gap-1.5 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>এফডিআর তালিকায় ফিরুন</span>
+          <span>{language === 'bn' ? 'পূর্ববর্তী পৃষ্ঠায় ফিরুন' : 'Back to Previous'}</span>
         </Button>
       </div>
 

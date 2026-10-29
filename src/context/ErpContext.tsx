@@ -49,6 +49,9 @@ interface ErpContextType {
   setBranch: (branch: string) => void;
   currentRoute: string;
   navigateTo: (route: string) => void;
+  routeHistory: string[];
+  navigateBack: () => void;
+  canGoBack: boolean;
 
   // Layout UI
   isCalculatorOpen: boolean;
@@ -109,6 +112,7 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [language, setLanguage] = useState<Language>('bn');
   const [branch, setBranch] = useState('MB');
   const [currentRoute, setCurrentRoute] = useState('/home/dashboard');
+  const [routeHistory, setRouteHistory] = useState<string[]>([]);
 
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -175,13 +179,45 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const navigateTo = (route: string) => {
-    setCurrentRoute(route);
-    if (typeof window !== 'undefined' && window.location.pathname !== route) {
-      window.history.pushState(null, '', route);
+    if (route !== currentRoute) {
+      setRouteHistory((prev) => [...prev, currentRoute]);
+      setCurrentRoute(route);
+      if (typeof window !== 'undefined' && window.location.pathname !== route) {
+        window.history.pushState(null, '', route);
+      }
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     closeSidebar();
   };
+
+  const navigateBack = () => {
+    if (routeHistory.length > 0) {
+      const prev = routeHistory[routeHistory.length - 1];
+      setRouteHistory((old) => old.slice(0, -1));
+      setCurrentRoute(prev);
+      if (typeof window !== 'undefined' && window.location.pathname !== prev) {
+        window.history.pushState(null, '', prev);
+      }
+    } else if (typeof window !== 'undefined' && window.history.length > 1) {
+      window.history.back();
+    } else {
+      // Safe fallback: if we are at /home, fallback to /home/dashboard; otherwise fallback to /home
+      const fallback = currentRoute === '/home' ? '/home/dashboard' : '/home';
+      setCurrentRoute(fallback);
+      if (typeof window !== 'undefined') {
+        window.history.pushState(null, '', fallback);
+      }
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const canGoBack =
+    routeHistory.length > 0 ||
+    (currentRoute !== '/home' && currentRoute !== '/home/dashboard' && currentRoute !== '/');
 
   // --- ENTITY DISPATCHERS ---
 
@@ -720,6 +756,9 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setBranch,
         currentRoute,
         navigateTo,
+        routeHistory,
+        navigateBack,
+        canGoBack,
         isCalculatorOpen,
         toggleCalculator,
         isSidebarOpen,

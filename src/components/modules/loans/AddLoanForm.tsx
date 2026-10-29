@@ -13,7 +13,7 @@ interface AddLoanFormProps {
 }
 
 export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN' }) => {
-  const { language, gatekeeperMember, addLoan, navigateTo, showToast } = useErp();
+  const { language, gatekeeperMember, addLoan, navigateTo, navigateBack, showToast } = useErp();
 
   const [scheme, setScheme] = useState<'Daily' | 'Weekly' | 'Half Month' | 'Monthly'>('Weekly');
   const [category, setCategory] = useState<string>(LOAN_CATEGORIES[0]);
@@ -130,11 +130,11 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
         <Button
           variant="outline"
           size="sm"
-          onClick={() => navigateTo('/accounts/loan_ac_list')}
-          className="gap-1.5"
+          onClick={navigateBack}
+          className="gap-1.5 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>ঋণ তালিকায় ফিরুন</span>
+          <span>{language === 'bn' ? 'পূর্ববর্তী পৃষ্ঠায় ফিরুন' : 'Back to Previous'}</span>
         </Button>
       </div>
 

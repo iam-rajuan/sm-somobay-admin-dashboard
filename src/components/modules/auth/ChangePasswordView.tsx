@@ -11,7 +11,7 @@ interface ChangePasswordViewProps {
 }
 
 export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route }) => {
-  const { language, navigateTo, showToast, gatekeeperMember, updateMember } = useErp();
+  const { language, navigateTo, navigateBack, showToast, gatekeeperMember, updateMember } = useErp();
 
   const isDelete = route === '/accounts/delete_ac';
 
@@ -92,7 +92,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="outline" onClick={() => navigateTo('/home/dashboard')}>বাতিল</Button>
+            <Button variant="outline" onClick={navigateBack}>বাতিল</Button>
             <Button type="submit" className="bg-rose-700 hover:bg-rose-800 gap-1.5">
               <Trash2 className="w-4 h-4" />
               <span>হিসাব বন্ধ নিশ্চিত করুন</span>
@@ -135,7 +135,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="outline" onClick={() => navigateTo('/home/dashboard')}>বাতিল</Button>
+            <Button variant="outline" onClick={navigateBack}>বাতিল</Button>
             <Button type="submit" className="bg-emerald-700 hover:bg-emerald-800 gap-1.5">
               <Save className="w-4 h-4" />
               <span>পাসওয়ার্ড আপডেট করুন</span>
