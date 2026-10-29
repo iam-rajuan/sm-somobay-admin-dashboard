@@ -15,7 +15,6 @@ import {
   BadgePercent,
   PieChart,
   Save,
-  ArrowLeft,
 } from 'lucide-react';
 import { ORGANIZATION_PROFILE } from '@/data/constants';
 
@@ -40,7 +39,6 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
     showToast,
     openModal,
     navigateTo,
-    navigateBack,
   } = useErp();
 
   const isGeneralOnly = route === '/credits/general_savings_collection';
@@ -260,29 +258,17 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-card transition-colors duration-200">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <Banknote className="w-4 h-4" />
-            <span>{ORGANIZATION_PROFILE.nameBn}</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">
-            {getPageTitle()}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            সদস্যের সকল নিয়মিত সঞ্চয় ও ঋণ কিস্তি একই সাথে এক ক্লিকে আদায় এবং মানি রিসিট প্রস্তুতকরণ।
-          </p>
+      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-card transition-colors duration-200">
+        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+          <Banknote className="w-4 h-4" />
+          <span>{ORGANIZATION_PROFILE.nameBn}</span>
         </div>
-
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={navigateBack}
-          className="gap-1.5 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>{language === 'bn' ? 'পূর্ববর্তী' : 'Back'}</span>
-        </Button>
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">
+          {getPageTitle()}
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          সদস্যের সকল নিয়মিত সঞ্চয় ও ঋণ কিস্তি একই সাথে এক ক্লিকে আদায় এবং মানি রিসিট প্রস্তুতকরণ।
+        </p>
       </div>
 
       {/* Step 1: Gatekeeper Member Search */}

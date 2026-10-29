@@ -7,11 +7,11 @@ import { DataGrid, Column } from '@/components/ui/DataGrid';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { formatBDT, formatDate } from '@/lib/utils';
-import { Landmark, PlusCircle, CheckCircle2, ArrowLeft } from 'lucide-react';
+import { Landmark, PlusCircle, CheckCircle2 } from 'lucide-react';
 import { ORGANIZATION_PROFILE } from '@/data/constants';
 
 export const FdrListView: React.FC = () => {
-  const { language, fdrList, navigateTo, navigateBack, disburseFdrProfit, closeFdr } = useErp();
+  const { language, fdrList, navigateTo, disburseFdrProfit, closeFdr } = useErp();
 
   const totalFdrBalance = fdrList.reduce((acc, curr) => acc + curr.balance, 0);
   const totalProfitPaid = fdrList.reduce((acc, curr) => acc + (curr.profitGet || 0), 0);
@@ -105,26 +105,14 @@ export const FdrListView: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={navigateBack}
-            className="gap-1.5 cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>{language === 'bn' ? 'পূর্ববর্তী' : 'Back'}</span>
-          </Button>
-
-          <Button
-            size="sm"
-            onClick={() => navigateTo('/accounts/add_fdr_ac')}
-            className="gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white"
-          >
-            <PlusCircle className="w-3.5 h-3.5" />
-            <span>{language === 'bn' ? 'নতুন এফডিআর যোগ' : 'Add New FDR'}</span>
-          </Button>
-        </div>
+        <Button
+          size="sm"
+          onClick={() => navigateTo('/accounts/add_fdr_ac')}
+          className="gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white"
+        >
+          <PlusCircle className="w-3.5 h-3.5" />
+          <span>{language === 'bn' ? 'নতুন এফডিআর যোগ' : 'Add New FDR'}</span>
+        </Button>
       </div>
 
       {/* KPI Cards */}

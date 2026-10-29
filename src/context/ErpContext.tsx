@@ -193,7 +193,7 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setModal({ isOpen: false, title: '', content: null });
   };
 
-  // Sync with browser URL
+  // Sync with browser URL and native browser back/forward buttons
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname;
@@ -204,6 +204,8 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const p = window.location.pathname;
         if (p && p !== '/') {
           setCurrentRoute(p);
+        } else {
+          setCurrentRoute('/home');
         }
       };
       window.addEventListener('popstate', handlePop);
@@ -216,7 +218,7 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setRouteHistory((prev) => [...prev, currentRoute]);
       setCurrentRoute(route);
       if (typeof window !== 'undefined' && window.location.pathname !== route) {
-        window.history.pushState(null, '', route);
+        window.history.pushState({ route }, '', route);
       }
     }
     if (typeof window !== 'undefined') {
@@ -226,21 +228,20 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const navigateBack = () => {
-    if (routeHistory.length > 0) {
+    if (typeof window !== 'undefined' && window.history.length > 1) {
+      window.history.back();
+    } else if (routeHistory.length > 0) {
       const prev = routeHistory[routeHistory.length - 1];
       setRouteHistory((old) => old.slice(0, -1));
       setCurrentRoute(prev);
       if (typeof window !== 'undefined' && window.location.pathname !== prev) {
-        window.history.pushState(null, '', prev);
+        window.history.pushState({ route: prev }, '', prev);
       }
-    } else if (typeof window !== 'undefined' && window.history.length > 1) {
-      window.history.back();
     } else {
-      // Safe fallback: if we are at /home, fallback to /home/dashboard; otherwise fallback to /home
       const fallback = currentRoute === '/home' ? '/home/dashboard' : '/home';
       setCurrentRoute(fallback);
       if (typeof window !== 'undefined') {
-        window.history.pushState(null, '', fallback);
+        window.history.pushState({ route: fallback }, '', fallback);
       }
     }
     if (typeof window !== 'undefined') {

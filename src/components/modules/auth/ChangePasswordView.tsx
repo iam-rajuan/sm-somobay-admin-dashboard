@@ -4,14 +4,14 @@ import React, { useState } from 'react';
 import { useErp } from '@/context/ErpContext';
 import { GatekeeperLookup } from '@/components/ui/GatekeeperLookup';
 import { Button } from '@/components/ui/Button';
-import { KeyRound, Trash2, ShieldCheck, ArrowLeft, Save } from 'lucide-react';
+import { KeyRound, Trash2, ShieldCheck, Save } from 'lucide-react';
 
 interface ChangePasswordViewProps {
   route?: string;
 }
 
 export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route }) => {
-  const { language, navigateTo, navigateBack, showToast, gatekeeperMember, updateMember } = useErp();
+  const { language, navigateTo, showToast, gatekeeperMember, updateMember } = useErp();
 
   const isDelete = route === '/accounts/delete_ac';
 
@@ -49,31 +49,19 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
 
   return (
     <div className="space-y-6 max-w-xl mx-auto">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            {isDelete ? <Trash2 className="w-4 h-4 text-rose-600 dark:text-rose-400" /> : <KeyRound className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
-            <span>{isDelete ? 'হিসাব বন্ধ ও মুছে ফেলা' : 'নিরাপত্তা সেটিংস'}</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-            {isDelete ? 'হিসাব বন্ধ বা অবলোপন (Delete Account)' : 'পাসওয়ার্ড পরিবর্তন (Change Password)'}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            {isDelete
-              ? 'সদস্যের সকল ঋণ ও আমানত হিসাব শূন্য হওয়ার পর হিসাব বন্ধকরণ।'
-              : 'অ্যাডমিন বা অপারেটরের লগইন পাসওয়ার্ড পরিবর্তন।'}
-          </p>
+      <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+          {isDelete ? <Trash2 className="w-4 h-4 text-rose-600 dark:text-rose-400" /> : <KeyRound className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
+          <span>{isDelete ? 'হিসাব বন্ধ ও মুছে ফেলা' : 'নিরাপত্তা সেটিংস'}</span>
         </div>
-
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={navigateBack}
-          className="gap-1.5 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>{language === 'bn' ? 'পূর্ববর্তী' : 'Back'}</span>
-        </Button>
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+          {isDelete ? 'হিসাব বন্ধ বা অবলোপন (Delete Account)' : 'পাসওয়ার্ড পরিবর্তন (Change Password)'}
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          {isDelete
+            ? 'সদস্যের সকল ঋণ ও আমানত হিসাব শূন্য হওয়ার পর হিসাব বন্ধকরণ।'
+            : 'অ্যাডমিন বা অপারেটরের লগইন পাসওয়ার্ড পরিবর্তন।'}
+        </p>
       </div>
 
       {isDelete ? (
@@ -104,7 +92,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="outline" onClick={navigateBack}>বাতিল</Button>
+            <Button variant="outline" onClick={() => navigateTo('/accounts/members')}>বাতিল</Button>
             <Button type="submit" className="bg-rose-700 hover:bg-rose-800 text-white gap-1.5">
               <Trash2 className="w-4 h-4" />
               <span>হিসাব বন্ধ নিশ্চিত করুন</span>
@@ -147,7 +135,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="outline" onClick={navigateBack}>বাতিল</Button>
+            <Button variant="outline" onClick={() => navigateTo('/home')}>বাতিল</Button>
             <Button type="submit" className="bg-emerald-700 hover:bg-emerald-800 text-white gap-1.5">
               <Save className="w-4 h-4" />
               <span>পাসওয়ার্ড আপডেট করুন</span>

@@ -14,7 +14,6 @@ import {
   TrendingUp,
   Clock,
   Sparkles,
-  ArrowLeft,
   Sun,
   Moon,
 } from 'lucide-react';
@@ -33,8 +32,6 @@ export const Topbar: React.FC = () => {
     toggleSidebar,
     currentRoute,
     navigateTo,
-    navigateBack,
-    canGoBack,
   } = useErp();
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -54,7 +51,7 @@ export const Topbar: React.FC = () => {
 
   return (
     <header className="h-16 bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-800/90 sticky top-0 z-30 px-3 sm:px-6 flex items-center justify-between shadow-2xs transition-colors duration-200">
-      {/* Left: Mobile hamburger & Universal Back Button & Branch Switcher & Quick Links */}
+      {/* Left: Mobile hamburger & Branch Switcher & Quick Links */}
       <div className="flex items-center gap-2 sm:gap-3">
         <button
           onClick={toggleSidebar}
@@ -63,18 +60,6 @@ export const Topbar: React.FC = () => {
         >
           <Menu className="w-5 h-5" />
         </button>
-
-        {/* Universal Back Button */}
-        {canGoBack && (
-          <button
-            onClick={navigateBack}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 hover:border-emerald-500 text-slate-800 dark:text-slate-200 hover:text-emerald-800 dark:hover:text-emerald-300 text-xs font-bold transition-all active:scale-95 shadow-2xs group cursor-pointer"
-            title={language === 'bn' ? 'পূর্ববর্তী পৃষ্ঠায় ফিরে যান (Back)' : 'Navigate back to previous page'}
-          >
-            <ArrowLeft className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 group-hover:-translate-x-0.5 transition-transform" />
-            <span className="hidden xs:inline">{language === 'bn' ? 'পেছনে' : 'Back'}</span>
-          </button>
-        )}
 
         {/* Branch Context Switcher */}
         <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 px-2 sm:px-2.5 py-1.5 rounded-xl transition cursor-pointer shadow-2xs">

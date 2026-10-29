@@ -17,7 +17,6 @@ import {
   Printer,
   ShieldCheck,
   ArrowRight,
-  ArrowLeft,
 } from 'lucide-react';
 
 interface LoanListViewProps {
@@ -25,7 +24,7 @@ interface LoanListViewProps {
 }
 
 export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
-  const { language, loans, members, setGatekeeperAccount, navigateTo, navigateBack, openModal } = useErp();
+  const { language, loans, members, setGatekeeperAccount, navigateTo, openModal } = useErp();
   const [selectedSomity, setSelectedSomity] = useState<string>('ALL');
 
   const filteredLoans =
@@ -278,16 +277,6 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={navigateBack}
-            className="gap-1.5 cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>{language === 'bn' ? 'পূর্ববর্তী' : 'Back'}</span>
-          </Button>
-
           <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5">
             <Filter className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
             <select

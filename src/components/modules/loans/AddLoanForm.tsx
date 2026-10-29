@@ -6,14 +6,14 @@ import { GatekeeperLookup } from '@/components/ui/GatekeeperLookup';
 import { LOAN_SCHEMES, LOAN_CATEGORIES, ORGANIZATION_PROFILE } from '@/data/constants';
 import { formatBDT } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
-import { TrendingUp, Calculator, ShieldCheck, ArrowLeft, Save, FileText, Landmark } from 'lucide-react';
+import { TrendingUp, Calculator, ShieldCheck, Save, FileText, Landmark } from 'lucide-react';
 
 interface AddLoanFormProps {
   loanType?: 'MICRO_LOAN' | 'CC_LOAN' | 'SPECIAL_LOAN';
 }
 
 export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN' }) => {
-  const { language, gatekeeperMember, addLoan, navigateTo, navigateBack, showToast } = useErp();
+  const { language, gatekeeperMember, addLoan, navigateTo, showToast } = useErp();
 
   const [scheme, setScheme] = useState<'Daily' | 'Weekly' | 'Half Month' | 'Monthly'>('Weekly');
   const [category, setCategory] = useState<string>(LOAN_CATEGORIES[0]);
@@ -113,29 +113,17 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4" />
-            <span>{ORGANIZATION_PROFILE.nameBn}</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-            {language === 'bn' ? 'নতুন ঋণ হিসাব বিতরণ ফরম' : 'Disburse New Loan Account'}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            দ্বিমুখী মুনাফা ক্যালকুলেশন (Bidirectional Calculation) ও আসল-লাভ অনুপাত বিশিষ্ট ঋণ বিতরণ।
-          </p>
+      <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+          <ShieldCheck className="w-4 h-4" />
+          <span>{ORGANIZATION_PROFILE.nameBn}</span>
         </div>
-
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={navigateBack}
-          className="gap-1.5 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>{language === 'bn' ? 'পূর্ববর্তী পৃষ্ঠায় ফিরুন' : 'Back to Previous'}</span>
-        </Button>
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+          {language === 'bn' ? 'নতুন ঋণ হিসাব বিতরণ ফরম' : 'Disburse New Loan Account'}
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          দ্বিমুখী মুনাফা ক্যালকুলেশন (Bidirectional Calculation) ও আসল-লাভ অনুপাত বিশিষ্ট ঋণ বিতরণ।
+        </p>
       </div>
 
       {/* Step 1: Gatekeeper Member Verification */}

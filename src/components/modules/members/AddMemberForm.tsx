@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/Button';
 import {
   UserPlus,
   ShieldCheck,
-  ArrowLeft,
   Save,
   Camera,
   FileCheck,
@@ -15,7 +14,7 @@ import {
 } from 'lucide-react';
 
 export const AddMemberForm: React.FC = () => {
-  const { language, addMember, navigateTo, navigateBack, members } = useErp();
+  const { language, addMember, navigateTo, members } = useErp();
 
   const nextId = members.length > 0 ? Math.max(...members.map((m) => Number(m.id) || 0)) + 1 : 101;
   const autoAccountNo = `SM-2840-${String(nextId).padStart(3, '0')}`;
@@ -118,29 +117,17 @@ export const AddMemberForm: React.FC = () => {
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
-        <div>
-          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4" />
-            <span>{ORGANIZATION_PROFILE.nameBn}</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-            {language === 'bn' ? 'সদস্য ভর্তি ফরম (Add New Member)' : 'Add New Member Admission Form'}
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            সঞ্চয় ও ঋণের পাশ বই বিধি মোতাবেক ৭-সেকশনের ১০০% পরিপূর্ণ সদস্য নিবন্ধন।
-          </p>
+      <div className="bg-white dark:bg-[#0f172a] p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+          <ShieldCheck className="w-4 h-4" />
+          <span>{ORGANIZATION_PROFILE.nameBn}</span>
         </div>
-
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={navigateBack}
-          className="gap-1.5 cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>{language === 'bn' ? 'পূর্ববর্তী পৃষ্ঠায় ফিরুন' : 'Back to Previous'}</span>
-        </Button>
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+          {language === 'bn' ? 'সদস্য ভর্তি ফরম (Add New Member)' : 'Add New Member Admission Form'}
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          সঞ্চয় ও ঋণের পাশ বই বিধি মোতাবেক ৭-সেকশনের ১০০% পরিপূর্ণ সদস্য নিবন্ধন।
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5 text-xs">
