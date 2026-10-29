@@ -213,6 +213,7 @@ export const Sidebar: React.FC = () => {
                         <button
                           key={it.route}
                           type="button"
+                          suppressHydrationWarning
                           onClick={() => {
                             navigateTo(it.route);
                             if (window.innerWidth < 1024) closeSidebar();

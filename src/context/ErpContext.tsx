@@ -118,13 +118,10 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [language, setLanguage] = useState<Language>('bn');
   const [branch, setBranch] = useState('MB');
-  const [currentRoute, setCurrentRoute] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      const p = window.location.pathname;
-      return p && p !== '/' ? p : '/home/dashboard';
-    }
-    return '/home/dashboard';
-  });
+  
+  // Safe normalization for both SSR and client - avoids hydration mismatch
+  const normalizedPath = pathname && pathname !== '/' ? pathname : '/home/dashboard';
+  const [currentRoute, setCurrentRoute] = useState<string>(normalizedPath);
   const [routeHistory, setRouteHistory] = useState<string[]>([]);
 
   // Sync currentRoute whenever Next.js pathname changes
