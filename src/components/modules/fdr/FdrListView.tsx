@@ -45,27 +45,33 @@ export const FdrListView: React.FC = () => {
     {
       key: 'openingAmount',
       header: 'আসল আমানত স্থিতি',
+      align: 'right',
       render: (f) => <span className="font-bold text-emerald-700 dark:text-emerald-400 text-xs font-mono">{formatBDT(f.balance)}</span>,
     },
     {
       key: 'profitGet',
       header: 'প্রদত্ত মুনাফা',
-      render: (f) => <span className="font-mono font-bold text-amber-700 dark:text-amber-400 text-xs">{formatBDT(f.profitGet)}</span>,
+      align: 'right',
+      render: (f) => <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 text-xs">{formatBDT(f.profitGet)}</span>,
     },
     {
       key: 'status',
       header: 'অবস্থা',
+      align: 'center',
       render: (f) => (
-        <Badge variant={f.status === 'Active' ? 'success' : 'neutral'}>
-          {f.status}
-        </Badge>
+        <div className="flex justify-center">
+          <Badge variant={f.status === 'Active' ? 'success' : 'neutral'}>
+            {f.status}
+          </Badge>
+        </div>
       ),
     },
     {
       key: 'actions' as any,
       header: 'অ্যাকশন',
+      align: 'center',
       render: (f) => (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-center gap-1.5">
           {f.status === 'Active' && (
             <>
               <button

@@ -91,28 +91,33 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
     {
       key: 'totalLoan',
       header: 'মোট বিতরণ ঋণ',
+      align: 'right',
       render: (l) => <span className="font-mono text-slate-800 dark:text-slate-200 text-xs">{formatBDT(l.totalLoan)}</span>,
     },
     {
       key: 'installmentAmount',
       header: 'কিস্তি অংক',
-      render: (l) => <span className="font-mono text-sky-800 dark:text-sky-400 text-xs">{formatBDT(l.installmentAmount)}</span>,
+      align: 'right',
+      render: (l) => <span className="font-mono text-slate-700 dark:text-slate-300 text-xs">{formatBDT(l.installmentAmount)}</span>,
     },
     {
       key: 'totalPaid',
       header: 'আদায়কৃত জমা',
+      align: 'right',
       render: (l) => <span className="font-mono text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(l.totalPaid)}</span>,
     },
     {
       key: 'due',
       header: 'বকেয়া পরিমাণ (Due)',
-      render: (l) => <span className="font-mono font-bold text-rose-700 dark:text-rose-400 text-xs">{formatBDT(l.due)}</span>,
+      align: 'right',
+      render: (l) => <span className="font-mono font-bold text-rose-600 dark:text-rose-400 text-xs">{formatBDT(l.due)}</span>,
     },
     {
       key: 'recoveryRate',
       header: 'আদায় হার %',
+      align: 'center',
       render: (l) => (
-        <span className="font-bold text-xs text-sky-700 dark:text-sky-400">
+        <span className="font-bold text-xs text-emerald-700 dark:text-emerald-400 font-mono">
           {Math.round((l.totalPaid / l.totalLoan) * 100)}%
         </span>
       ),

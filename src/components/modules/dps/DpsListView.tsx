@@ -84,6 +84,7 @@ export const DpsListView: React.FC = () => {
     {
       key: 'perInstallment',
       header: 'মাসিক কিস্তি',
+      align: 'right',
       render: (d) => (
         <span className="font-bold text-slate-900 dark:text-white text-xs font-mono">
           {formatBDT(d.perInstallment)} ({d.installmentCount} মাস)
@@ -93,32 +94,38 @@ export const DpsListView: React.FC = () => {
     {
       key: 'deposited',
       header: 'মোট জমা স্থিতি',
+      align: 'right',
       render: (d) => <span className="font-bold text-emerald-700 dark:text-emerald-400 text-xs font-mono">{formatBDT(d.balance)}</span>,
     },
     {
       key: 'totalMaturity',
       header: 'মেয়াদান্তে দেয়',
+      align: 'right',
       render: (d) => (
-        <div>
-          <div className="font-bold text-sky-700 dark:text-sky-400 text-xs font-mono">{formatBDT(d.totalMaturity)}</div>
-          <div className="text-[10px] text-slate-400 dark:text-slate-500">মেয়াদ: {formatDate(d.expireDate)}</div>
+        <div className="text-right">
+          <div className="font-bold text-slate-800 dark:text-slate-200 text-xs font-mono">{formatBDT(d.totalMaturity)}</div>
+          <div className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">মেয়াদ: {formatDate(d.expireDate)}</div>
         </div>
       ),
     },
     {
       key: 'status',
       header: 'অবস্থা',
+      align: 'center',
       render: (d) => (
-        <Badge variant={d.status === 'Active' ? 'success' : 'neutral'}>
-          {d.status}
-        </Badge>
+        <div className="flex justify-center">
+          <Badge variant={d.status === 'Active' ? 'success' : 'neutral'}>
+            {d.status}
+          </Badge>
+        </div>
       ),
     },
     {
       key: 'actions' as any,
       header: 'অ্যাকশন',
+      align: 'center',
       render: (d) => (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-center gap-1.5">
           {d.status === 'Active' && (
             <button
               onClick={() => handleCloseModal(d)}

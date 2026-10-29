@@ -115,14 +115,14 @@ export const AddMemberForm: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="space-y-4 w-full max-w-6xl mx-auto">
       {/* Header */}
-      <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+      <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           <ShieldCheck className="w-4 h-4" />
           <span>{ORGANIZATION_PROFILE.nameBn}</span>
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+        <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
           {language === 'bn' ? 'সদস্য ভর্তি ফরম (Add New Member)' : 'Add New Member Admission Form'}
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">

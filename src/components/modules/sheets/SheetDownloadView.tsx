@@ -116,8 +116,8 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
                 <td className="p-2.5 font-semibold text-slate-900 dark:text-white">{m.name}</td>
                 <td className="p-2.5 font-mono text-slate-600 dark:text-slate-400">{m.mobile}</td>
                 <td className="p-2.5 text-slate-700 dark:text-slate-300">{m.somity}</td>
-                <td className="p-2.5 text-right font-mono font-bold text-slate-900 dark:text-white">৳ {formatBDT(m.generalTarget)}</td>
-                <td className="p-2.5 text-right font-mono font-bold text-sky-800 dark:text-sky-400">৳ 575.00</td>
+                <td className="p-2.5 text-right font-mono font-bold text-slate-900 dark:text-white">{formatBDT(m.generalTarget)}</td>
+                <td className="p-2.5 text-right font-mono font-bold text-slate-800 dark:text-slate-200">{formatBDT(575)}</td>
                 <td className="p-2.5 text-center text-slate-400 dark:text-slate-600 font-mono">________________</td>
               </tr>
             ))}

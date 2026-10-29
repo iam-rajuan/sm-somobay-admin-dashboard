@@ -74,6 +74,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
     {
       key: 'date',
       header: 'তারিখ',
+      align: 'center',
       render: (v) => <span className="text-slate-500 dark:text-slate-400 font-mono text-xs">{formatDate(v.date)}</span>,
     },
     {
@@ -89,19 +90,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
     {
       key: 'type',
       header: 'ধরণ',
+      align: 'center',
       render: (v) => (
-        <Badge variant={v.type === 'INCOME' ? 'success' : 'danger'} dot>
-          {v.type === 'INCOME' ? 'আয় (Credit)' : 'ব্যয় (Debit)'}
-        </Badge>
+        <div className="flex justify-center">
+          <Badge variant={v.type === 'INCOME' ? 'success' : 'danger'} dot>
+            {v.type === 'INCOME' ? 'আয় (Credit)' : 'ব্যয় (Debit)'}
+          </Badge>
+        </div>
       ),
     },
     {
       key: 'amount',
       header: 'টাকার পরিমাণ',
+      align: 'right',
       render: (v) => (
         <span
           className={`font-mono font-bold text-xs ${
-            v.type === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'
+            v.type === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
           }`}
         >
           {v.type === 'INCOME' ? '+' : '-'} {formatBDT(v.amount)}

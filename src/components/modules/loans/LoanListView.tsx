@@ -162,23 +162,26 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
     {
       key: 'installmentAmount',
       header: 'কিস্তি ও সংখ্যা',
+      align: 'right',
       render: (l) => (
-        <div>
-          <div className="font-bold text-sky-700 dark:text-sky-400 text-xs">{formatBDT(l.installmentAmount)}</div>
-          <div className="text-[10px] text-slate-500 dark:text-slate-400">(@ {l.installmentCount}টি)</div>
+        <div className="text-right">
+          <div className="font-bold font-mono text-slate-800 dark:text-slate-200 text-xs">{formatBDT(l.installmentAmount)}</div>
+          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">(@ {l.installmentCount}টি)</div>
         </div>
       ),
     },
     {
       key: 'principal',
       header: 'আসল টাকা (P)',
-      render: (l) => <span className="font-bold text-slate-900 dark:text-white text-xs">{formatBDT(l.principal)}</span>,
+      align: 'right',
+      render: (l) => <span className="font-bold font-mono text-slate-900 dark:text-white text-xs">{formatBDT(l.principal)}</span>,
     },
     {
       key: 'profit',
       header: 'মুনাফা (I)',
+      align: 'right',
       render: (l) => (
-        <span className="font-medium text-amber-700 dark:text-amber-400 text-xs">
+        <span className="font-semibold font-mono text-slate-700 dark:text-slate-300 text-xs">
           {formatBDT(l.profit)} ({l.profitPercent}%)
         </span>
       ),
@@ -186,15 +189,17 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
     {
       key: 'totalLoan',
       header: 'মোট ঋণ (P+I)',
-      render: (l) => <span className="font-bold text-slate-900 dark:text-white text-xs">{formatBDT(l.totalLoan)}</span>,
+      align: 'right',
+      render: (l) => <span className="font-bold font-mono text-slate-900 dark:text-white text-xs">{formatBDT(l.totalLoan)}</span>,
     },
     {
       key: 'totalPaid',
       header: 'পরিশোধিত',
+      align: 'right',
       render: (l) => (
-        <div>
-          <div className="font-bold text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(l.totalPaid)}</div>
-          <div className="text-[9px] text-slate-400 dark:text-slate-500">
+        <div className="text-right">
+          <div className="font-bold font-mono text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(l.totalPaid)}</div>
+          <div className="text-[9px] text-slate-400 dark:text-slate-500 font-mono">
             আসল: ৳{l.paidPrincipal} | লাভ: ৳{l.paidProfit}
           </div>
         </div>
@@ -203,20 +208,25 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
     {
       key: 'due',
       header: 'অবশিষ্ট বকেয়া (Due)',
-      render: (l) => <span className="font-bold text-rose-700 dark:text-rose-400 text-xs">{formatBDT(l.due)}</span>,
+      align: 'right',
+      render: (l) => <span className="font-bold font-mono text-rose-600 dark:text-rose-400 text-xs">{formatBDT(l.due)}</span>,
     },
     {
       key: 'status',
       header: 'অবস্থা',
+      align: 'center',
       render: (l) => (
-        <Badge variant={l.status === 'Active' ? 'success' : l.status === 'Paid' ? 'neutral' : 'danger'}>
-          {l.status}
-        </Badge>
+        <div className="flex justify-center">
+          <Badge variant={l.status === 'Active' ? 'success' : l.status === 'Paid' ? 'neutral' : 'danger'}>
+            {l.status}
+          </Badge>
+        </div>
       ),
     },
     {
       key: 'actions' as any,
       header: 'অ্যাকশন',
+      align: 'center',
       render: (l) => (
         <div className="flex items-center gap-1.5">
           <button

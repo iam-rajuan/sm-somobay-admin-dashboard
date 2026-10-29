@@ -194,14 +194,14 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="w-full max-w-6xl mx-auto space-y-4">
       {/* View Header */}
-      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+      <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           {isBankDeposit || isBankWithdraw ? <Landmark className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4 text-rose-600 dark:text-rose-400" />}
           <span>{ORGANIZATION_PROFILE.nameBn}</span>
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+        <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
           {getPageTitle()}
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -213,13 +213,13 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
 
       {/* BANK TRANSACTION FORM */}
       {(isBankDeposit || isBankWithdraw) && (
-        <form onSubmit={handleBankSubmit} className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
+        <form onSubmit={handleBankSubmit} className="bg-white dark:bg-[#0b1324] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 sm:p-5 space-y-4">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800/80 pb-3 flex items-center justify-between">
             <span>ব্যাংক হিসাব ও নগদ লেনদেন তথ্য</span>
             <span className="text-xs bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/80 px-2.5 py-0.5 rounded-full text-emerald-800 dark:text-emerald-300 font-bold">ব্যাংক সমন্বয়</span>
           </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">তারিখ (Date) *</label>
               <input
@@ -227,7 +227,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
                 value={bankDate}
                 onChange={(e) => setBankDate(e.target.value)}
                 required
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
               />
             </div>
 
@@ -236,7 +236,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
               <select
                 value={bankName}
                 onChange={(e) => setBankName(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
               >
                 <option value="Islami Bank Bangladesh PLC (A/C 2050112)">Islami Bank Bangladesh PLC (A/C 2050112) - এলেঙ্গা শাখা</option>
                 <option value="Dutch-Bangla Bank PLC (A/C 1102938)">Dutch-Bangla Bank PLC (A/C 1102938) - কালিহাতী শাখা</option>
@@ -251,7 +251,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
                 value={bankCheque}
                 onChange={(e) => setBankCheque(e.target.value)}
                 placeholder="যেমন: CQ-892019"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
               />
             </div>
 
@@ -265,7 +265,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
                 onChange={(e) => setBankAmount(Number(e.target.value))}
                 min="10"
                 required
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-base font-mono font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs sm:text-sm font-mono font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
               />
             </div>
           </div>
@@ -277,15 +277,15 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
               value={bankNote}
               onChange={(e) => setBankNote(e.target.value)}
               placeholder="ব্যাংক লেনদেনের কারণ..."
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
             />
           </div>
 
-          <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <Button variant="outline" type="button" onClick={() => navigateTo('/home/dashboard')}>
+          <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <Button variant="outline" size="sm" type="button" onClick={() => navigateTo('/home/dashboard')}>
               বাতিল
             </Button>
-            <Button type="submit" size="lg" className="bg-emerald-700 hover:bg-emerald-800 gap-2">
+            <Button type="submit" size="md" className="bg-emerald-700 hover:bg-emerald-800 text-white gap-2">
               <Save className="w-4 h-4" />
               <span>{isBankWithdraw ? 'ব্যাংক হতে ক্যাশ উত্তোলন সংরক্ষণ' : 'ব্যাংকে নগদ জমা সংরক্ষণ'}</span>
             </Button>
@@ -295,7 +295,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
 
       {/* MEMBER WITHDRAWAL WORKFLOW (2-STEP GATEKEEPER) */}
       {!isBankDeposit && !isBankWithdraw && (
-        <div className="space-y-5">
+        <div className="space-y-4">
           <div>
             <h3 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
               ধাপ ১: উত্তোলনকারী সদস্য যাচাই ও লেজার অনুসন্ধান
@@ -303,7 +303,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
             <GatekeeperLookup />
           </div>
 
-          <form onSubmit={handleMemberWithdrawSubmit} className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
+          <form onSubmit={handleMemberWithdrawSubmit} className="bg-white dark:bg-[#0b1324] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3">
               <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                 ধাপ ২: {accountLabel} হতে উত্তোলনের বিবরণ
@@ -312,24 +312,24 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
             </div>
 
             {/* Account Status Card */}
-            <div className="bg-slate-50 dark:bg-slate-900/60 rounded-xl p-4 border border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="bg-slate-50 dark:bg-slate-900/60 rounded-lg p-3.5 border border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <span className="text-slate-500 dark:text-slate-400 text-xs block">হিসাব খাত:</span>
+                <span className="text-slate-500 dark:text-slate-400 text-xs block font-medium">হিসাব খাত:</span>
                 <span className="font-bold text-slate-800 dark:text-slate-200 text-xs">{accountLabel}</span>
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400 text-xs block">উত্তোলনযোগ্য সর্বোচ্চ স্থিতি:</span>
-                <span className="font-mono font-black text-emerald-700 dark:text-emerald-400 text-base">{formatBDT(maxBalance)}</span>
+                <span className="text-slate-500 dark:text-slate-400 text-xs block font-medium">উত্তোলনযোগ্য সর্বোচ্চ স্থিতি:</span>
+                <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 text-sm sm:text-base">{formatBDT(maxBalance)}</span>
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400 text-xs block">উত্তোলন অনুমতি স্থিতি:</span>
+                <span className="text-slate-500 dark:text-slate-400 text-xs block font-medium">উত্তোলন অনুমতি স্থিতি:</span>
                 {gatekeeperMember?.generalLocked && !isSpecialWithdraw ? (
-                  <span className="inline-flex items-center gap-1 font-bold text-rose-700 dark:text-rose-400 text-xs bg-rose-100 dark:bg-rose-950/60 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-900/60">
+                  <span className="inline-flex items-center gap-1 font-bold text-rose-700 dark:text-rose-400 text-xs bg-rose-50 dark:bg-rose-950/60 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-900/60">
                     <Lock className="w-3.5 h-3.5" />
                     <span>উত্তোলন লক (Withdraw Off)</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400 text-xs bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-900/60">
+                  <span className="inline-flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400 text-xs bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-900/60">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>উত্তোলন সচল (Withdraw On)</span>
                   </span>
@@ -338,13 +338,13 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
             </div>
 
             {gatekeeperMember?.generalLocked && !isSpecialWithdraw && (
-              <div className="p-3 bg-amber-50 dark:bg-amber-950/40 rounded-xl border border-amber-200 dark:border-amber-900/60 text-amber-800 dark:text-amber-300 text-xs flex items-center gap-2 font-medium">
+              <div className="p-3 bg-amber-50 dark:bg-amber-950/40 rounded-lg border border-amber-200 dark:border-amber-900/60 text-amber-800 dark:text-amber-300 text-xs flex items-center gap-2 font-medium">
                 <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>সতর্কতা: এই সদস্যের সাধারণ সঞ্চয় হিসাবটি লক করা আছে। সাধারণ সঞ্চয় তালিকা থেকে আনলক করুন।</span>
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   উত্তোলনকৃত টাকার পরিমাণ (৳) <span className="text-rose-500">*</span>
@@ -356,9 +356,9 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
                   min="10"
                   max={maxBalance}
                   required
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-base font-mono font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rose-500"
+                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs sm:text-sm font-mono font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600"
                 />
-                <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block font-mono">
                   সর্বোচ্চ উত্তোলনযোগ্য: {formatBDT(maxBalance)}
                 </span>
               </div>
@@ -372,18 +372,18 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
                   value={withdrawNote}
                   onChange={(e) => setWithdrawNote(e.target.value)}
                   placeholder="উত্তোলনের কারণ বা বিবরণ..."
-                  className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-              <Button variant="outline" type="button" onClick={() => navigateTo('/home/dashboard')}>
+            <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <Button variant="outline" size="sm" type="button" onClick={() => navigateTo('/home/dashboard')}>
                 বাতিল
               </Button>
               <Button
                 type="submit"
-                size="lg"
+                size="md"
                 className="bg-rose-700 hover:bg-rose-800 text-white gap-2"
                 disabled={maxBalance <= 0 || (gatekeeperMember?.generalLocked && !isSpecialWithdraw)}
               >

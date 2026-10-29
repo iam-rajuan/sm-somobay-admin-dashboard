@@ -78,20 +78,25 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
     {
       key: 'balance',
       header: 'শেয়ার মূলধন স্থিতি',
-      render: (s) => <span className="font-bold text-slate-900 dark:text-white text-xs">{formatBDT(s.balance)}</span>,
+      align: 'right',
+      render: (s) => <span className="font-bold font-mono text-slate-900 dark:text-white text-xs">{formatBDT(s.balance)}</span>,
     },
     {
       key: 'profitGet',
       header: 'লভ্যাংশ স্থিতি',
-      render: (s) => <span className="font-mono text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(s.profitGet)}</span>,
+      align: 'right',
+      render: (s) => <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(s.profitGet)}</span>,
     },
     {
       key: 'status',
       header: 'অবস্থা',
+      align: 'center',
       render: (s) => (
-        <Badge variant={s.status === 'Active' ? 'success' : 'neutral'}>
-          {s.status}
-        </Badge>
+        <div className="flex justify-center">
+          <Badge variant={s.status === 'Active' ? 'success' : 'neutral'}>
+            {s.status}
+          </Badge>
+        </div>
       ),
     },
   ];

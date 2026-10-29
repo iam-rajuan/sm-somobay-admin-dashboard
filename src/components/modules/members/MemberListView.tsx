@@ -392,8 +392,9 @@ export const MemberListView: React.FC = () => {
     {
       key: 'actions' as any,
       header: 'অ্যাকশন',
+      align: 'center',
       render: (m) => (
-        <div className="flex items-center gap-1">
+        <div className="flex items-center justify-center gap-1">
           <button
             onClick={() => handleEditMemberModal(m)}
             className="p-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900 text-sky-800 dark:text-sky-300 font-semibold border border-sky-200 dark:border-sky-800/60 transition cursor-pointer"
@@ -468,28 +469,32 @@ export const MemberListView: React.FC = () => {
     {
       key: 'joiningDate',
       header: 'ভর্তির তারিখ',
+      align: 'center',
       render: (m) => <span className="text-slate-600 dark:text-slate-400 font-mono text-xs">{formatDate(m.joiningDate)}</span>,
     },
     {
       key: 'generalBalance',
       header: 'সাধারণ সঞ্চয়',
+      align: 'right',
       render: (m) => (
-        <div>
-          <div className="font-bold text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(m.generalBalance)}</div>
-          <div className="text-[10px] text-slate-400 dark:text-slate-500">লক্ষ্য: ৳{m.generalTarget}</div>
+        <div className="text-right">
+          <div className="font-bold font-mono text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(m.generalBalance)}</div>
+          <div className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">লক্ষ্য: ৳{m.generalTarget}</div>
         </div>
       ),
     },
     {
       key: 'specialBalance',
       header: 'বিশেষ সঞ্চয়',
-      render: (m) => <span className="font-medium text-slate-800 dark:text-slate-200 text-xs">{formatBDT(m.specialBalance)}</span>,
+      align: 'right',
+      render: (m) => <span className="font-semibold font-mono text-slate-800 dark:text-slate-200 text-xs">{formatBDT(m.specialBalance)}</span>,
     },
     {
       key: 'status',
       header: 'অবস্থা',
+      align: 'center',
       render: (m) => (
-        <div className="flex items-center gap-1">
+        <div className="flex items-center justify-center gap-1">
           <Badge variant={m.status === 'Active' ? 'success' : 'neutral'}>{m.status}</Badge>
           {m.generalLocked && (
             <span title="Locked for Loan Security" className="p-1 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60">
@@ -502,6 +507,7 @@ export const MemberListView: React.FC = () => {
     {
       key: 'photo' as any,
       header: 'ছবি',
+      align: 'center',
       render: (m) => (
         <span className="inline-flex w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 items-center justify-center font-bold text-[10px] border border-emerald-200 dark:border-emerald-800/60">
           {m.name.slice(0, 2).toUpperCase()}

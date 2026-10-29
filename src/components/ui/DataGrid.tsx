@@ -19,6 +19,8 @@ export interface Column<T> {
   header: string;
   render?: (item: T) => React.ReactNode;
   sortable?: boolean;
+  align?: 'left' | 'center' | 'right';
+  className?: string;
 }
 
 interface DataGridProps<T> {
@@ -138,28 +140,54 @@ export function DataGrid<T extends { id?: string | number }>({
 
       {/* Table View */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300 border-collapse">
-          <thead className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+        <table className="w-full text-xs text-slate-700 dark:text-slate-300 border-collapse">
+          <thead className="bg-slate-50 dark:bg-slate-800/90 text-slate-600 dark:text-slate-400 font-bold text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
             <tr>
-              {columns.map((col, idx) => (
-                <th key={idx} className="px-4 py-3 whitespace-nowrap">
-                  <div className="flex items-center gap-1.5">
-                    <span>{col.header}</span>
-                    {col.sortable && <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer" />}
-                  </div>
-                </th>
-              ))}
+              {columns.map((col, idx) => {
+                const alignClass =
+                  col.align === 'right'
+                    ? 'text-right justify-end'
+                    : col.align === 'center'
+                    ? 'text-center justify-center'
+                    : 'text-left justify-start';
+                return (
+                  <th
+                    key={idx}
+                    className={cn(
+                      'px-3.5 py-2.5 whitespace-nowrap font-semibold select-none',
+                      col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left',
+                      col.className
+                    )}
+                  >
+                    <div className={cn('inline-flex items-center gap-1.5', alignClass)}>
+                      <span>{col.header}</span>
+                      {col.sortable && <ArrowUpDown className="w-3 h-3 text-slate-400 cursor-pointer" />}
+                    </div>
+                  </th>
+                );
+              })}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-sans">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 font-sans">
             {paginatedData.length > 0 ? (
               paginatedData.map((row, rowIdx) => (
                 <tr
                   key={row.id ?? rowIdx}
-                  className="even:bg-slate-50/40 dark:even:bg-slate-800/30 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/30 transition-colors duration-150"
+                  className="even:bg-slate-50/50 dark:even:bg-slate-800/20 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-colors duration-100 h-10 sm:h-11"
                 >
                   {columns.map((col, colIdx) => (
-                    <td key={colIdx} className="px-4 py-3 align-middle">
+                    <td
+                      key={colIdx}
+                      className={cn(
+                        'px-3.5 py-2 align-middle text-slate-800 dark:text-slate-200',
+                        col.align === 'right'
+                          ? 'text-right font-mono tabular-nums'
+                          : col.align === 'center'
+                          ? 'text-center'
+                          : 'text-left',
+                        col.className
+                      )}
+                    >
                       {col.render
                         ? col.render(row)
                         : String((row as Record<string, unknown>)[col.key as string] ?? '')}

@@ -69,8 +69,9 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
     {
       key: 'date',
       header: 'তারিখ',
+      align: 'center',
       render: (n) => (
-        <span className="font-mono text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1">
+        <span className="font-mono text-slate-500 dark:text-slate-400 text-xs flex items-center justify-center gap-1">
           <Calendar className="w-3 h-3 text-slate-400" />
           {formatDate(n.date)}
         </span>
@@ -79,10 +80,13 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
     {
       key: 'status',
       header: 'অবস্থা',
+      align: 'center',
       render: (n) => (
-        <Badge variant={n.status === 'Active' ? 'success' : 'neutral'}>
-          {n.status}
-        </Badge>
+        <div className="flex justify-center">
+          <Badge variant={n.status === 'Active' ? 'success' : 'neutral'}>
+            {n.status}
+          </Badge>
+        </div>
       ),
     },
   ];

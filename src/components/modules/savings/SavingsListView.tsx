@@ -136,17 +136,18 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
     {
       key: 'actions' as any,
       header: 'অ্যাকশন',
+      align: 'center',
       render: (m) => (
-        <div className="flex items-center gap-1">
+        <div className="flex items-center justify-center gap-1">
           <button
             onClick={() => handleDepositModal(m)}
-            className="px-2 py-1 rounded-md bg-emerald-100 dark:bg-emerald-950/60 hover:bg-emerald-200 dark:hover:bg-emerald-900 text-emerald-800 dark:text-emerald-300 font-semibold text-xs border border-emerald-200 dark:border-emerald-800/60 transition cursor-pointer"
+            className="px-2 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-800 dark:text-emerald-300 font-semibold text-xs border border-emerald-200 dark:border-emerald-800/60 transition cursor-pointer"
           >
             Deposit
           </button>
           <button
             onClick={() => handleWithdrawModal(m)}
-            className="px-2 py-1 rounded-md bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900 text-amber-800 dark:text-amber-300 font-semibold text-xs border border-amber-200 dark:border-amber-800/60 transition cursor-pointer"
+            className="px-2 py-1 rounded-md bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900 text-amber-800 dark:text-amber-300 font-semibold text-xs border border-amber-200 dark:border-amber-800/60 transition cursor-pointer"
           >
             Withdraw
           </button>
@@ -156,24 +157,27 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
     {
       key: 'withdrawLock' as any,
       header: 'Withdraw (On/Off)',
+      align: 'center',
       render: (m) => (
-        <button
-          onClick={() => {
-            const newLocked = !m.generalLocked;
-            updateMember(m.accountNo, { generalLocked: newLocked });
-            showToast(
-              `A/C ${m.accountNo} সঞ্চয় উত্তোলন ${newLocked ? 'লকড (Off)' : 'অনুমোদিত (On)'}`
-            );
-          }}
-          className={`px-2.5 py-1 rounded-md font-bold text-xs flex items-center gap-1 transition cursor-pointer border ${
-            m.generalLocked
-              ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 hover:bg-rose-200 dark:hover:bg-rose-900 border-rose-200 dark:border-rose-900/60'
-              : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-200 dark:hover:bg-emerald-900 border-emerald-200 dark:border-emerald-900/60'
-          }`}
-        >
-          {m.generalLocked ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
-          <span>{m.generalLocked ? 'Withdraw Off' : 'Withdraw On'}</span>
-        </button>
+        <div className="flex justify-center">
+          <button
+            onClick={() => {
+              const newLocked = !m.generalLocked;
+              updateMember(m.accountNo, { generalLocked: newLocked });
+              showToast(
+                `A/C ${m.accountNo} সঞ্চয় উত্তোলন ${newLocked ? 'লকড (Off)' : 'অনুমোদিত (On)'}`
+              );
+            }}
+            className={`px-2 py-0.5 rounded font-bold text-xs flex items-center gap-1 transition cursor-pointer border ${
+              m.generalLocked
+                ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900 border-rose-200 dark:border-rose-900/60'
+                : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-200 dark:hover:bg-emerald-900 border-emerald-200 dark:border-emerald-900/60'
+            }`}
+          >
+            {m.generalLocked ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
+            <span>{m.generalLocked ? 'Withdraw Off' : 'Withdraw On'}</span>
+          </button>
+        </div>
       ),
     },
     {
@@ -194,6 +198,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
     {
       key: 'target' as any,
       header: 'নিয়মিত লক্ষ্যমাত্রা',
+      align: 'right',
       render: (m) => (
         <span className="font-mono font-medium text-slate-700 dark:text-slate-300 text-xs">
           {formatBDT(isSpecial ? m.specialTarget : m.generalTarget)}
@@ -203,6 +208,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
     {
       key: 'deposit' as any,
       header: 'মোট জমা',
+      align: 'right',
       render: (m) => (
         <span className="font-mono text-emerald-700 dark:text-emerald-400 text-xs">
           {formatBDT(isSpecial ? m.specialDeposit : m.generalDeposit)}
@@ -212,9 +218,20 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
     {
       key: 'withdraw' as any,
       header: 'মোট উত্তোলন',
+      align: 'right',
       render: (m) => (
-        <span className="font-mono text-rose-700 dark:text-rose-400 text-xs">
+        <span className="font-mono text-rose-600 dark:text-rose-400 text-xs">
           {formatBDT(isSpecial ? m.specialWithdraw : m.generalWithdraw)}
+        </span>
+      ),
+    },
+    {
+      key: 'balance' as any,
+      header: 'বর্তমান স্থিতি',
+      align: 'right',
+      render: (m) => (
+        <span className="font-mono font-bold text-emerald-800 dark:text-emerald-300 text-xs">
+          {formatBDT(isSpecial ? m.specialBalance : m.generalBalance)}
         </span>
       ),
     },

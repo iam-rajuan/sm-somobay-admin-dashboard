@@ -245,6 +245,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
     {
       key: 'date',
       header: 'তারিখ',
+      align: 'center',
       render: (v) => <span className="text-slate-600 dark:text-slate-400 font-mono text-xs">{formatDate(v.date)}</span>,
     },
     {
@@ -265,8 +266,9 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
     {
       key: 'amount',
       header: 'টাকার পরিমাণ',
+      align: 'right',
       render: (v) => (
-        <span className={`font-mono font-bold text-xs ${v.type === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
+        <span className={`font-mono font-bold text-xs ${v.type === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
           {formatBDT(v.amount)}
         </span>
       ),
@@ -274,15 +276,19 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
     {
       key: 'type',
       header: 'ধরন',
+      align: 'center',
       render: (v) => (
-        <Badge variant={v.type === 'INCOME' ? 'success' : 'danger'}>
-          {v.type === 'INCOME' ? 'আয় (Income)' : 'ব্যয় (Expense)'}
-        </Badge>
+        <div className="flex justify-center">
+          <Badge variant={v.type === 'INCOME' ? 'success' : 'danger'}>
+            {v.type === 'INCOME' ? 'আয় (Income)' : 'ব্যয় (Expense)'}
+          </Badge>
+        </div>
       ),
     },
     {
       key: 'actor',
       header: 'অপারেটর',
+      align: 'center',
       render: (v) => <span className="text-slate-500 dark:text-slate-400 font-mono text-xs">{v.actor}</span>,
     },
   ];

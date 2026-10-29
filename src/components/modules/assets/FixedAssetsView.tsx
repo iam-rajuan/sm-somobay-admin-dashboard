@@ -137,23 +137,27 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
     {
       key: 'purchase',
       header: 'মোট ক্রয়মূল্য',
+      align: 'right',
       render: (a) => <span className="font-mono font-semibold text-slate-800 dark:text-slate-200 text-xs">{formatBDT(a.purchase)}</span>,
     },
     {
       key: 'sale',
       header: 'বিক্রয় / আদায়',
+      align: 'right',
       render: (a) => <span className="font-mono text-emerald-700 dark:text-emerald-400 text-xs">{formatBDT(a.sale)}</span>,
     },
     {
       key: 'damage',
       header: 'অবচয় / ক্ষয়ক্ষতি',
+      align: 'right',
       render: (a) => <span className="font-mono text-rose-600 dark:text-rose-400 text-xs">{formatBDT(a.damage)}</span>,
     },
     {
       key: 'balance',
       header: 'বর্তমান বাজারমূল্য (Valuation)',
+      align: 'right',
       render: (a) => (
-        <span className="font-mono font-black text-emerald-800 dark:text-emerald-400 text-xs">
+        <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
           {formatBDT(a.balance)}
         </span>
       ),

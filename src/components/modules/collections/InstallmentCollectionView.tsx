@@ -68,8 +68,8 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+    <div className="w-full max-w-6xl mx-auto space-y-4">
+      <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           <Receipt className="w-4 h-4" />
           <span>
@@ -80,7 +80,7 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
               : 'একক কিস্তি আদায়'}
           </span>
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+        <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
           {language === 'bn' ? 'ঋণ কিস্তি আদায় ফরম' : 'Loan Installment Collection Form'}
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -96,8 +96,8 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
       </div>
 
       {memberLoan ? (
-        <form onSubmit={handleCollect} className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
-          <div className="border-b border-slate-100 dark:border-slate-800/80 pb-3 flex items-center justify-between">
+        <form onSubmit={handleCollect} className="bg-white dark:bg-[#0b1324] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 sm:p-5 space-y-4">
+          <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm">ধাপ ২: কিস্তির টাকা ও বিভাজন বিবরণ</h3>
             <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
               ঋণ আইডি: {memberLoan.id}
@@ -105,22 +105,22 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
           </div>
 
           {/* Loan KPI Overview */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-slate-50 dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-center">
             <div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">মোট ঋণ স্থিতি</span>
-              <span className="text-xs font-bold text-slate-900 dark:text-white">{formatBDT(memberLoan.totalLoan)}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-medium">মোট ঋণ স্থিতি</span>
+              <span className="text-xs font-bold font-mono text-slate-900 dark:text-white">{formatBDT(memberLoan.totalLoan)}</span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">মোট পরিশোধিত</span>
-              <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">{formatBDT(memberLoan.totalPaid)}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-medium">মোট পরিশোধিত</span>
+              <span className="text-xs font-bold font-mono text-emerald-700 dark:text-emerald-400">{formatBDT(memberLoan.totalPaid)}</span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">বর্তমান বকেয়া (Due)</span>
-              <span className="text-xs font-bold text-rose-700 dark:text-rose-400">{formatBDT(memberLoan.due)}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-medium">বর্তমান বকেয়া (Due)</span>
+              <span className="text-xs font-bold font-mono text-rose-600 dark:text-rose-400">{formatBDT(memberLoan.due)}</span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 block">নির্ধারিত কিস্তি</span>
-              <span className="text-xs font-bold text-sky-700 dark:text-sky-400">{formatBDT(memberLoan.installmentAmount)}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 block font-medium">নির্ধারিত কিস্তি</span>
+              <span className="text-xs font-bold font-mono text-slate-800 dark:text-slate-200">{formatBDT(memberLoan.installmentAmount)}</span>
             </div>
           </div>
 
@@ -133,7 +133,7 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                 required
               />
             </div>
@@ -147,7 +147,7 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
                 step="0.01"
                 value={collectAmount}
                 onChange={(e) => setCollectAmount(Number(e.target.value))}
-                className="w-full rounded-lg border border-sky-500 dark:border-sky-600 px-3 py-2 text-xs font-mono font-bold text-emerald-800 dark:text-emerald-400 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-mono font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                 required
               />
             </div>
@@ -161,7 +161,7 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
                 step="0.01"
                 value={penalty}
                 onChange={(e) => setPenalty(Number(e.target.value))}
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
                 placeholder="0"
               />
             </div>
@@ -175,33 +175,33 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="নিয়মিত সাপ্তাহিক কিস্তি আদায়..."
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600"
               />
             </div>
           </div>
 
           {/* Real-time Proportional Split */}
-          <div className="bg-slate-900 dark:bg-slate-950 text-white rounded-xl p-4 grid grid-cols-2 gap-4 text-center border border-slate-800">
+          <div className="bg-slate-50 dark:bg-slate-900 rounded-lg p-3 grid grid-cols-2 gap-4 text-center border border-slate-200 dark:border-slate-800">
             <div>
-              <span className="text-[10px] text-slate-400 block uppercase">আসল খাতে সমন্বয় (Principal Split)</span>
-              <span className="text-base font-bold text-emerald-400">{formatBDT(splits.principalSplit)}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-medium">আসল খাতে সমন্বয় (Principal Split)</span>
+              <span className="text-base font-bold font-mono text-emerald-700 dark:text-emerald-400">{formatBDT(splits.principalSplit)}</span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 block uppercase">মুনাফা খাতে সমন্বয় (Profit Split)</span>
-              <span className="text-base font-bold text-amber-400">{formatBDT(splits.profitSplit)}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-medium">মুনাফা খাতে সমন্বয় (Profit Split)</span>
+              <span className="text-base font-bold font-mono text-slate-800 dark:text-slate-200">{formatBDT(splits.profitSplit)}</span>
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <Button variant="outline" onClick={() => navigateTo('/accounts/loan_ac_list')}>বাতিল</Button>
-            <Button type="submit" size="lg" className="bg-emerald-700 hover:bg-emerald-800 gap-2">
+          <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <Button variant="outline" size="sm" onClick={() => navigateTo('/accounts/loan_ac_list')}>বাতিল</Button>
+            <Button type="submit" size="md" className="bg-emerald-700 hover:bg-emerald-800 gap-2 text-white">
               <Save className="w-4 h-4" />
               <span>কিস্তি জমা গ্রহণ নিশ্চিত করুন</span>
             </Button>
           </div>
         </form>
       ) : (
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 dark:text-slate-400 text-sm">
+        <div className="bg-white dark:bg-[#0b1324] rounded-xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 dark:text-slate-400 text-sm">
           এই সদস্যের কোনো সক্রিয় ঋণ অ্যাকাউন্ট নেই। অনুগ্রহ করে অন্য কোনো সদস্য নির্বাচন করুন।
         </div>
       )}

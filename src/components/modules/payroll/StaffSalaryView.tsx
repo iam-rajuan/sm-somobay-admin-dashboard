@@ -34,41 +34,49 @@ export const StaffSalaryView: React.FC = () => {
     {
       key: 'basic',
       header: 'মূল বেতন (Basic)',
+      align: 'right',
       render: (s) => <span className="font-mono text-slate-700 dark:text-slate-300 text-xs">{formatBDT(s.basic)}</span>,
     },
     {
       key: 'others',
       header: 'ভাতা ও অন্যান্য',
+      align: 'right',
       render: (s) => <span className="font-mono text-emerald-700 dark:text-emerald-400 text-xs">+{formatBDT(s.others)}</span>,
     },
     {
       key: 'pf',
       header: 'পিএফ ও কর্তন (PF)',
-      render: (s) => <span className="font-mono text-rose-700 dark:text-rose-400 text-xs">-{formatBDT(s.pf + s.deduction)}</span>,
+      align: 'right',
+      render: (s) => <span className="font-mono text-rose-600 dark:text-rose-400 text-xs">-{formatBDT(s.pf + s.deduction)}</span>,
     },
     {
       key: 'payable',
       header: 'নিট প্রদেয় বেতন',
+      align: 'right',
       render: (s) => <span className="font-bold text-slate-900 dark:text-white font-mono text-xs">{formatBDT(s.payable)}</span>,
     },
     {
       key: 'status',
       header: 'পরিশোধ অবস্থা',
+      align: 'center',
       render: (s) => (
-        <Badge variant={s.status === 'PAID' ? 'success' : 'warning'}>
-          {s.status === 'PAID' ? 'পরিশোধিত' : 'বকেয়া'}
-        </Badge>
+        <div className="flex justify-center">
+          <Badge variant={s.status === 'PAID' ? 'success' : 'warning'}>
+            {s.status === 'PAID' ? 'পরিশোধিত' : 'বকেয়া'}
+          </Badge>
+        </div>
       ),
     },
     {
       key: 'actions' as any,
       header: 'অ্যাকশন',
+      align: 'center',
       render: (s) => (
-        <div>
+        <div className="flex justify-center">
           {s.status !== 'PAID' && (
             <button
               onClick={() => disburseSalary(s.id)}
-              className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition"
+              className="px-2.5 py-1 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer transition shadow-2xs"
             >
               বিতরণ করুন
             </button>
