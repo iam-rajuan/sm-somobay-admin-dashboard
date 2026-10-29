@@ -285,7 +285,9 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
           <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
             ধাপ ২: আদায়কৃত অর্থের পরিমাণ নির্ধারণ
           </h3>
-          <code className="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 font-mono">{route}</code>
+          <span className="text-xs bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/80 px-2.5 py-0.5 rounded-full text-emerald-800 dark:text-emerald-300 font-bold">
+            লাইভ পোস্টিং
+          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">

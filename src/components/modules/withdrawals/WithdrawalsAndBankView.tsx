@@ -216,7 +216,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
         <form onSubmit={handleBankSubmit} className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-5 sm:p-6 space-y-4">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800/80 pb-3 flex items-center justify-between">
             <span>ব্যাংক হিসাব ও নগদ লেনদেন তথ্য</span>
-            <code className="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 font-mono">{route}</code>
+            <span className="text-xs bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/80 px-2.5 py-0.5 rounded-full text-emerald-800 dark:text-emerald-300 font-bold">ব্যাংক সমন্বয়</span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -308,7 +308,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
               <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                 ধাপ ২: {accountLabel} হতে উত্তোলনের বিবরণ
               </h3>
-              <code className="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 font-mono">{route}</code>
+              <span className="text-xs bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/80 px-2.5 py-0.5 rounded-full text-emerald-800 dark:text-emerald-300 font-bold">সদস্য উত্তোলন</span>
             </div>
 
             {/* Account Status Card */}

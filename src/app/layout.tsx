@@ -35,7 +35,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
         <Topbar />
         <CalculatorBar />
 
-        <main className="flex-1 min-w-0 w-full p-4 sm:p-6 lg:p-8 max-w-[1600px] mx-auto space-y-6 sm:space-y-8">
+        <main className="flex-1 min-w-0 w-full p-3.5 sm:p-4 lg:p-5 max-w-[1600px] mx-auto space-y-3.5 sm:space-y-4">
           <RouteHeaderBanner />
           {children}
         </main>
@@ -65,7 +65,7 @@ export default function RootLayout({
   return (
     <html lang="bn" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <title>{ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal</title>
+        <title>{`${ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal`}</title>
         <meta
           name="description"
           content={`${ORGANIZATION_PROFILE.nameBn} (${ORGANIZATION_PROFILE.nameEn}) • ${ORGANIZATION_PROFILE.regGovt} • রেজিঃ ${ORGANIZATION_PROFILE.regNumber} • প্রধান কার্যালয়: ${ORGANIZATION_PROFILE.headOffice}`}

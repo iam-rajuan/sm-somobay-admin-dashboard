@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useRouter, usePathname } from 'next/navigation';
 import {
   Language,
   FinancialMetrics,
@@ -111,11 +112,28 @@ interface ErpContextType {
 const ErpContext = createContext<ErpContextType | undefined>(undefined);
 
 export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const router = useRouter();
+  const pathname = usePathname();
+
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [language, setLanguage] = useState<Language>('bn');
   const [branch, setBranch] = useState('MB');
-  const [currentRoute, setCurrentRoute] = useState('/home/dashboard');
+  const [currentRoute, setCurrentRoute] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const p = window.location.pathname;
+      return p && p !== '/' ? p : '/home/dashboard';
+    }
+    return '/home/dashboard';
+  });
   const [routeHistory, setRouteHistory] = useState<string[]>([]);
+
+  // Sync currentRoute whenever Next.js pathname changes
+  useEffect(() => {
+    if (pathname) {
+      const target = pathname === '/' ? '/home/dashboard' : pathname;
+      setCurrentRoute(target);
+    }
+  }, [pathname]);
 
   // Initialize theme from storage
   useEffect(() => {
@@ -193,32 +211,16 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setModal({ isOpen: false, title: '', content: null });
   };
 
-  // Sync with browser URL and native browser back/forward buttons
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const path = window.location.pathname;
-      if (path && path !== '/' && path !== currentRoute) {
-        setCurrentRoute(path);
-      }
-      const handlePop = () => {
-        const p = window.location.pathname;
-        if (p && p !== '/') {
-          setCurrentRoute(p);
-        } else {
-          setCurrentRoute('/home');
-        }
-      };
-      window.addEventListener('popstate', handlePop);
-      return () => window.removeEventListener('popstate', handlePop);
-    }
-  }, []);
-
   const navigateTo = (route: string) => {
     if (route !== currentRoute) {
       setRouteHistory((prev) => [...prev, currentRoute]);
       setCurrentRoute(route);
-      if (typeof window !== 'undefined' && window.location.pathname !== route) {
-        window.history.pushState({ route }, '', route);
+      try {
+        router.push(route);
+      } catch (e) {
+        if (typeof window !== 'undefined') {
+          window.history.pushState({ route }, '', route);
+        }
       }
     }
     if (typeof window !== 'undefined') {
@@ -229,20 +231,10 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const navigateBack = () => {
     if (typeof window !== 'undefined' && window.history.length > 1) {
-      window.history.back();
-    } else if (routeHistory.length > 0) {
-      const prev = routeHistory[routeHistory.length - 1];
-      setRouteHistory((old) => old.slice(0, -1));
-      setCurrentRoute(prev);
-      if (typeof window !== 'undefined' && window.location.pathname !== prev) {
-        window.history.pushState({ route: prev }, '', prev);
-      }
+      router.back();
     } else {
-      const fallback = currentRoute === '/home' ? '/home/dashboard' : '/home';
-      setCurrentRoute(fallback);
-      if (typeof window !== 'undefined') {
-        window.history.pushState({ route: fallback }, '', fallback);
-      }
+      const fallback = '/home';
+      navigateTo(fallback);
     }
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });

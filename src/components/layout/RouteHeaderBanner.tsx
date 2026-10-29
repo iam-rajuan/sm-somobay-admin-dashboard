@@ -34,21 +34,21 @@ export const RouteHeaderBanner: React.FC = () => {
   }
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] rounded-2xl shadow-xs border border-slate-200/90 dark:border-slate-800 px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between gap-3 flex-wrap no-print transition-colors duration-200">
+    <div className="bg-white dark:bg-[#0f172a] rounded-xl shadow-xs border border-slate-200/90 dark:border-slate-800 px-3.5 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-3 flex-wrap no-print transition-colors duration-200">
       {/* Left: Breadcrumbs + Page Title */}
-      <div className="flex items-center gap-3 min-w-0 flex-1">
+      <div className="flex items-center gap-2.5 min-w-0 flex-1">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
+          <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-200/80 dark:border-emerald-800 text-[11px]">
               <span>{activeModule.icon}</span>
               <span>{moduleName}</span>
             </span>
             <span className="text-slate-300 dark:text-slate-600">/</span>
-            <code className="text-slate-700 dark:text-slate-300 font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
-              {currentRoute}
-            </code>
+            <span className="text-slate-700 dark:text-slate-300 font-semibold text-xs">
+              {pageTitle}
+            </span>
           </div>
-          <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100 mt-1 truncate">
+          <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 mt-0.5 truncate tracking-tight">
             {pageTitle}
           </h2>
         </div>
@@ -63,8 +63,7 @@ export const RouteHeaderBanner: React.FC = () => {
           title="Go to Quick Shortcuts"
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
-          <span className="hidden xs:inline">Shortcuts</span>
-          <span className="text-slate-400 dark:text-slate-500 font-mono text-[10px]">(/home)</span>
+          <span>{language === 'bn' ? 'শর্টকাট হাব' : 'Shortcuts Hub'}</span>
         </button>
 
         <button

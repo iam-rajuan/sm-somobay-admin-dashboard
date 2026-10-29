@@ -106,7 +106,7 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
             <span>শেয়ার ও মালিকানা মূলধন শাখা (Share Capital Module)</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {language === 'bn' ? 'শেয়ার মূলধন ও লভ্যাংশ রেজিস্টার' : 'Share Capital & Dividends'} ({route})
+            {language === 'bn' ? 'শেয়ার মূলধন ও লভ্যাংশ রেজিস্টার' : 'Share Capital & Dividends'}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             মোট শেয়ার মূলধন স্থিতি: <strong className="text-emerald-700 dark:text-emerald-400 font-mono">{formatBDT(shareList.reduce((acc, curr) => acc + curr.balance, 0))}</strong>

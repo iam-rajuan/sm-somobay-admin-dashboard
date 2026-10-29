@@ -72,7 +72,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
     }
 
     openModal(
-      `নতুন ${defaultType === 'INCOME' ? 'আয় (Income)' : 'ব্যয় (Expense)'} ভাউচার এন্ট্রি (${route})`,
+      `নতুন ${defaultType === 'INCOME' ? 'আয় (Income)' : 'ব্যয় (Expense)'} ভাউচার এন্ট্রি`,
       <form
         onSubmit={(e) => {
           e.preventDefault();

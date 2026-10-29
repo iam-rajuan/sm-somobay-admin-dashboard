@@ -146,7 +146,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
             <span>সফটওয়্যার প্রাথমিক কনফিগারেশন শাখা (Primary Setup)</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-            মাস্টার সেটআপ ও প্রাথমিক কনফিগারেশন ({route})
+            মাস্টার সেটআপ ও প্রাথমিক কনফিগারেশন
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             শাখা, কেন্দ্র/সমিতি, কর্মকর্তা, ব্যাংক হিসাব, ঋণ/সঞ্চয় স্কিম ও এসএমএস এপিআই কনফিগারেশন।
