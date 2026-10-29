@@ -16,6 +16,8 @@ import {
   NoticeItem,
   SmsLogItem,
 } from '@/types';
+
+export type { Language };
 import {
   INITIAL_METRICS,
   INITIAL_MEMBERS,
@@ -123,12 +125,26 @@ interface ErpContextType {
 
 const ErpContext = createContext<ErpContextType | undefined>(undefined);
 
-export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ErpProvider: React.FC<{ children: React.ReactNode; initialLanguage?: Language }> = ({
+  children,
+  initialLanguage = 'bn',
+}) => {
   const router = useRouter();
   const pathname = usePathname();
 
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [language, setLanguage] = useState<Language>('bn');
+  const [language, setLanguage] = useState<Language>(() => {
+    if (initialLanguage && (initialLanguage === 'en' || initialLanguage === 'bn')) {
+      return initialLanguage;
+    }
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('sm_somity_lang') as Language | null;
+        if (saved === 'en' || saved === 'bn') return saved;
+      } catch {}
+    }
+    return 'bn';
+  });
   const [branch, setBranch] = useState('MB');
   
   // Safe normalization for both SSR and client - avoids hydration mismatch
@@ -144,7 +160,7 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [pathname]);
 
-  // Initialize theme from storage
+  // Initialize theme from storage and verify language cookie sync
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('sm_somity_theme') as 'light' | 'dark' | null;
@@ -158,12 +174,17 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       const savedLang = localStorage.getItem('sm_somity_lang') as Language | null;
       if (savedLang === 'bn' || savedLang === 'en') {
-        setLanguage(savedLang);
+        if (savedLang !== language) {
+          setLanguage(savedLang);
+        }
+        document.cookie = `sm_somity_lang=${savedLang}; path=/; max-age=31536000; SameSite=Lax`;
         document.documentElement.lang = savedLang;
         document.documentElement.setAttribute('data-lang', savedLang);
       } else {
-        document.documentElement.lang = 'bn';
-        document.documentElement.setAttribute('data-lang', 'bn');
+        localStorage.setItem('sm_somity_lang', language);
+        document.cookie = `sm_somity_lang=${language}; path=/; max-age=31536000; SameSite=Lax`;
+        document.documentElement.lang = language;
+        document.documentElement.setAttribute('data-lang', language);
       }
     }
   }, []);
@@ -173,6 +194,7 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (typeof document !== 'undefined') {
       document.documentElement.lang = language;
       document.documentElement.setAttribute('data-lang', language);
+      document.cookie = `sm_somity_lang=${language}; path=/; max-age=31536000; SameSite=Lax`;
       document.title =
         language === 'en'
           ? 'S.M. Khudra Sanchay O Rindan Samabay Samity Limited'
@@ -222,8 +244,13 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setLanguage(newLang);
     if (typeof window !== 'undefined') {
       localStorage.setItem('sm_somity_lang', newLang);
+      document.cookie = `sm_somity_lang=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
       document.documentElement.lang = newLang;
       document.documentElement.setAttribute('data-lang', newLang);
+      document.title =
+        newLang === 'en'
+          ? 'S.M. Khudra Sanchay O Rindan Samabay Samity Limited'
+          : `${ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal`;
     }
   };
 
@@ -232,8 +259,13 @@ export const ErpProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const next = prev === 'en' ? 'bn' : 'en';
       if (typeof window !== 'undefined') {
         localStorage.setItem('sm_somity_lang', next);
+        document.cookie = `sm_somity_lang=${next}; path=/; max-age=31536000; SameSite=Lax`;
         document.documentElement.lang = next;
         document.documentElement.setAttribute('data-lang', next);
+        document.title =
+          next === 'en'
+            ? 'S.M. Khudra Sanchay O Rindan Samabay Samity Limited'
+            : `${ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal`;
       }
       return next;
     });

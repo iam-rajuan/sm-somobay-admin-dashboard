@@ -1,81 +1,27 @@
-'use client';
-
-import React, { useState } from 'react';
+import React from 'react';
 import './globals.css';
-import { ErpProvider, useErp } from '@/context/ErpContext';
-import { Sidebar } from '@/components/layout/Sidebar';
-import { Topbar } from '@/components/layout/Topbar';
-import { CalculatorBar } from '@/components/layout/CalculatorBar';
-import { RouteHeaderBanner } from '@/components/layout/RouteHeaderBanner';
-import { ModalContainer } from '@/components/layout/ModalContainer';
-import { Toast } from '@/components/ui/Toast';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { cookies } from 'next/headers';
+import { AppClientShell } from '@/components/layout/AppClientShell';
 import { ORGANIZATION_PROFILE } from '@/data/constants';
+import type { Language } from '@/context/ErpContext';
 
-function AppShell({ children }: { children: React.ReactNode }) {
-  const { modal, closeModal, currentRoute, language } = useErp();
-
-  // Dynamic Browser Tab Title based on active language
-  React.useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.title =
-        language === 'en'
-          ? 'S.M. Khudra Sanchay O Rindan Samabay Samity Limited'
-          : `${ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal`;
-    }
-  }, [language]);
-
-  // If on login route, render standalone login without ERP frame
-  if (currentRoute === '/login') {
-    return (
-      <div className="min-h-screen bg-slate-950 font-sans text-slate-100">
-        {children}
-        <Toast />
-      </div>
-    );
-  }
-
-  return (
-    <div className="min-h-screen flex bg-slate-50/90 dark:bg-[#060911] text-slate-900 dark:text-slate-100 w-full font-sans antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-200">
-      {/* 11-Module Sidebar */}
-      <Sidebar />
-
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <Topbar />
-        <CalculatorBar />
-
-        <main className="flex-1 min-w-0 w-full p-4 sm:p-6 lg:p-7 max-w-[1700px] mx-auto space-y-4 sm:space-y-5">
-          <RouteHeaderBanner />
-          {children}
-        </main>
-      </div>
-
-      {/* Global Toast & Modal Overlays */}
-      <Toast />
-      <ModalContainer
-        isOpen={modal.isOpen}
-        onClose={closeModal}
-        title={modal.title}
-        maxWidth="2xl"
-      >
-        {modal.content}
-      </ModalContainer>
-    </div>
-  );
-}
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [queryClient] = useState(() => new QueryClient());
+  const cookieStore = await cookies();
+  const cookieLang = cookieStore.get('sm_somity_lang')?.value as Language | undefined;
+  const initialLanguage: Language = cookieLang === 'en' || cookieLang === 'bn' ? cookieLang : 'bn';
+  const initialTitle =
+    initialLanguage === 'en'
+      ? 'S.M. Khudra Sanchay O Rindan Samabay Samity Limited'
+      : `${ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal`;
 
   return (
-    <html lang="bn" className="scroll-smooth" suppressHydrationWarning>
+    <html lang={initialLanguage} data-lang={initialLanguage} className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <title>{`${ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal`}</title>
+        <title>{initialTitle}</title>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta
           name="description"
@@ -90,16 +36,44 @@ export default function RootLayout({
           rel="stylesheet"
         />
         <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var lang = localStorage.getItem('sm_somity_lang');
+                  if (!lang) {
+                    var m = document.cookie.match(/(?:^|;\\s*)sm_somity_lang=([^;]+)/);
+                    if (m) lang = m[1];
+                  }
+                  if (lang === 'en' || lang === 'bn') {
+                    document.documentElement.lang = lang;
+                    document.documentElement.setAttribute('data-lang', lang);
+                    if (lang === 'en') {
+                      document.title = 'S.M. Khudra Sanchay O Rindan Samabay Samity Limited';
+                    } else {
+                      document.title = '${ORGANIZATION_PROFILE.nameBn} — ERP Enterprise Portal';
+                    }
+                  }
+                  var theme = localStorage.getItem('sm_somity_theme');
+                  if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  } else if (theme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </head>
       <body
         suppressHydrationWarning
         className="antialiased min-h-screen text-slate-900 dark:text-slate-100 bg-slate-50/90 dark:bg-[#060911] transition-colors duration-200"
       >
-        <QueryClientProvider client={queryClient}>
-          <ErpProvider>
-            <AppShell>{children}</AppShell>
-          </ErpProvider>
-        </QueryClientProvider>
+        <AppClientShell initialLanguage={initialLanguage}>
+          {children}
+        </AppClientShell>
       </body>
     </html>
   );
