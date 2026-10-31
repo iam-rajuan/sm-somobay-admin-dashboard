@@ -123,27 +123,27 @@ export const FdrListView: React.FC = () => {
     <div className="space-y-4">
       {/* 2-Tile Financial Summary */}
       <div className="grid grid-cols-2 gap-3.5">
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">
             {isBn ? 'মোট এফডিআর আমানত স্থিতি' : 'Total FDR Fixed Balance'}
           </span>
-          <span className="text-base sm:text-lg font-financial font-black text-emerald-800 dark:text-emerald-400 mt-1.5 block">
+          <span className="text-base sm:text-lg font-financial font-semibold text-emerald-800 dark:text-emerald-400 mt-1.5 block">
             {formatMoney(totalFdrBalance)}
           </span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">
             {isBn ? 'সর্বমোট বণ্টিত মুনাফা' : 'Total Distributed Profit'}
           </span>
-          <span className="text-base sm:text-lg font-financial font-black text-slate-800 dark:text-slate-200 mt-1.5 block">
+          <span className="text-base sm:text-lg font-financial font-semibold text-slate-800 dark:text-slate-200 mt-1.5 block">
             {formatMoney(totalProfitPaid)}
           </span>
         </div>
       </div>
 
       {/* Integrated Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-sm">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
           <input
@@ -155,14 +155,14 @@ export const FdrListView: React.FC = () => {
             }
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs font-medium"
+            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs font-medium"
           />
         </div>
 
         <Button
           size="sm"
           onClick={() => navigateTo('/accounts/add_fdr_ac')}
-          className="h-10 px-4.5 gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl text-xs sm:text-[13px] shadow-sm"
+          className="h-10 px-4.5 gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-lg text-xs sm:text-[13px] shadow-sm"
         >
           <PlusCircle className="w-4 h-4" />
           <span>+ {isBn ? 'নতুন এফডিআর একাউন্ট' : 'Open FDR Account'}</span>

@@ -62,24 +62,24 @@ export const RouteHeaderBanner: React.FC = () => {
   }
 
   return (
-    <div className="bg-white dark:bg-[#0b1324] rounded-xl shadow-xs border border-slate-200 dark:border-slate-800 px-4 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between gap-4 no-print transition-colors">
+    <div className="bg-white dark:bg-[#0b1324] rounded-lg shadow-sm border border-slate-200 dark:border-slate-800 px-4 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between gap-4 no-print transition-colors">
       {/* Left: Module Breadcrumb + Page Title */}
       <div className="flex items-center gap-2.5 min-w-0">
         <div className="flex items-center gap-2 text-xs sm:text-[13px] text-slate-500 dark:text-slate-400">
-          <span className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 shadow-2xs">
+          <span className="p-1.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
             {MODULE_ICONS[activeModule.id] || <ShieldCheck className="w-4 h-4" />}
           </span>
           <span className="font-semibold text-slate-600 dark:text-slate-400 hidden sm:inline">{moduleName}</span>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400 hidden sm:inline" />
         </div>
-        <h1 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 truncate tracking-tight">
+        <h1 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100 truncate tracking-tight">
           {pageTitle}
         </h1>
       </div>
 
       {/* Right: Operational Status Indicator */}
       <div className="flex items-center gap-2.5 shrink-0">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold text-xs border border-emerald-200 dark:border-emerald-800 shadow-2xs">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-medium text-xs border border-emerald-200 dark:border-emerald-800">
           <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
           <span>{language === 'bn' ? 'অনলাইন কার্যবিবরণী' : 'Live Operational Status'}</span>
         </span>

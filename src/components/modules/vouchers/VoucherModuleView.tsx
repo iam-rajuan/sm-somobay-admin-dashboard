@@ -116,7 +116,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
             <select
               defaultValue={defaultCat}
               id="vchCategory"
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             >
               {isDirector ? (
                 <>
@@ -149,7 +149,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
             </label>
             <select
               id="vchSomity"
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             >
               <option value="General Office">{isBn ? 'প্রধান কার্যালয় (General Office)' : 'Head Office'}</option>
               {SOMITY_LIST.map((s) => (
@@ -169,7 +169,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
               id="vchCustomer"
               defaultValue={defaultCustomer}
               placeholder={isBn ? 'ব্যক্তির নাম...' : 'Payee name...'}
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             />
           </div>
 
@@ -183,7 +183,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
               defaultValue={defaultAmount}
               id="vchAmount"
               required
-              className="w-full h-11 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-lg font-mono font-black text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+              className="w-full h-11 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-lg font-mono font-semibold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             />
           </div>
         </div>
@@ -197,7 +197,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
               type="text"
               id="vchActor"
               defaultValue="admin"
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             />
           </div>
 
@@ -209,7 +209,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
               type="date"
               id="vchDate"
               defaultValue={new Date().toISOString().split('T')[0]}
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             />
           </div>
         </div>
@@ -222,18 +222,18 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
             id="vchNote"
             rows={2}
             placeholder={isBn ? 'ভাউচারের কারণ বা বিল রেফারেন্স...' : 'Transaction particulars...'}
-            className="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
           />
         </div>
 
         <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-          <Button variant="outline" size="sm" type="button" onClick={closeModal} className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl">
+          <Button variant="outline" size="sm" type="button" onClick={closeModal} className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-lg">
             {isBn ? 'বাতিল' : 'Cancel'}
           </Button>
           <Button
             type="submit"
             size="sm"
-            className={`h-10 px-6 rounded-xl font-bold text-xs sm:text-[13px] cursor-pointer shadow-xs ${defaultType === 'INCOME' ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-rose-700 hover:bg-rose-800 text-white'}`}
+            className={`h-10 px-6 rounded-lg font-bold text-xs sm:text-[13px] cursor-pointer shadow-xs ${defaultType === 'INCOME' ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-rose-700 hover:bg-rose-800 text-white'}`}
           >
             {isBn ? '✓ ভাউচার অনুমোদন ও সেভ করুন' : '✓ Approve & Save Voucher'}
           </Button>
@@ -314,7 +314,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Integrated Toolbar & Summary */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex items-center gap-4">
           <div>
             <span className="text-xs text-slate-500 uppercase font-bold block mb-0.5">
@@ -329,7 +329,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
             <span className="text-xs text-slate-500 uppercase font-bold block mb-0.5">
               {isBn ? 'মোট ভাউচার অংক:' : 'Total Amount:'}
             </span>
-            <span className={`text-base sm:text-lg font-financial font-black ${defaultType === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+            <span className={`text-base sm:text-lg font-financial font-semibold ${defaultType === 'INCOME' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
               {formatMoney(totalAmount)}
             </span>
           </div>
@@ -340,7 +340,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl gap-2 cursor-pointer"
+            className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-lg gap-2 cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>{isBn ? 'প্রিন্ট' : 'Print'}</span>
@@ -349,7 +349,7 @@ export const VoucherModuleView: React.FC<VoucherModuleViewProps> = ({
           <Button
             size="sm"
             onClick={handleCreateVoucherModal}
-            className={`h-10 px-5 rounded-xl font-bold text-xs sm:text-[13px] gap-2 text-white shadow-xs cursor-pointer ${defaultType === 'INCOME' ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-rose-700 hover:bg-rose-800'}`}
+            className={`h-10 px-5 rounded-lg font-bold text-xs sm:text-[13px] gap-2 text-white shadow-xs cursor-pointer ${defaultType === 'INCOME' ? 'bg-emerald-700 hover:bg-emerald-800' : 'bg-rose-700 hover:bg-rose-800'}`}
           >
             <PlusCircle className="w-4 h-4" />
             <span>

@@ -95,7 +95,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Integrated Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs flex items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs flex items-center justify-between gap-3">
         <span className="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-slate-200">
           {isBn ? 'মোট নোটিশ:' : 'Total Notices:'} {formatNum(notices.length)} {isBn ? 'টি' : 'Records'}
         </span>
@@ -105,7 +105,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
             size="sm"
             variant={activeTab === 'list' ? 'primary' : 'outline'}
             onClick={() => setActiveTab('list')}
-            className={`text-xs sm:text-[13px] h-9 px-3.5 font-bold rounded-xl ${activeTab === 'list' ? 'bg-slate-900 text-white' : ''}`}
+            className={`text-xs sm:text-[13px] h-9 px-3.5 font-bold rounded-lg ${activeTab === 'list' ? 'bg-slate-900 text-white' : ''}`}
           >
             {isBn ? 'নোটিশ তালিকা' : 'Notice List'} ({formatNum(notices.length)})
           </Button>
@@ -113,7 +113,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
             size="sm"
             variant={activeTab === 'add' ? 'primary' : 'outline'}
             onClick={() => setActiveTab('add')}
-            className={`gap-1.5 text-xs sm:text-[13px] h-9 px-4 font-bold rounded-xl ${
+            className={`gap-1.5 text-xs sm:text-[13px] h-9 px-4 font-bold rounded-lg ${
               activeTab === 'add' ? 'bg-emerald-800 hover:bg-emerald-900 text-white shadow-xs' : ''
             }`}
           >
@@ -125,7 +125,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
 
       {/* Inline Form */}
       {activeTab === 'add' && (
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-2xs space-y-5">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-2xs space-y-5">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
             <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg flex items-center gap-2">
               <Bell className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -145,7 +145,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={isBn ? 'যেমন: মাসিক সমবায় সভা ও হিসাব সমাপনী বিজ্ঞপ্তি' : 'e.g. Annual General Meeting Notice'}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs"
               />
             </div>
 
@@ -159,7 +159,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={isBn ? 'বিজ্ঞপ্তির পূর্ণাঙ্গ সারসংক্ষেপ, তারিখ ও সংশ্লিষ্ট নির্দেশনা লিখুন...' : 'Write notice text and details...'}
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs"
               />
             </div>
 
@@ -169,14 +169,14 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
                 variant="outline"
                 size="sm"
                 onClick={() => setActiveTab('list')}
-                className="h-10 px-5 font-bold rounded-xl text-xs sm:text-[13px]"
+                className="h-10 px-5 font-bold rounded-lg text-xs sm:text-[13px]"
               >
                 {isBn ? 'বাতিল' : 'Cancel'}
               </Button>
               <Button
                 type="submit"
                 size="sm"
-                className="h-10 px-6 gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl text-xs sm:text-[13px] shadow-md"
+                className="h-10 px-6 gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-lg text-xs sm:text-[13px] shadow-md"
               >
                 <Send className="w-4 h-4" />
                 <span>{isBn ? '✓ প্রকাশ করুন' : '✓ Publish Notice'}</span>
@@ -195,7 +195,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
           {notices.map((n) => (
             <div
               key={n.id}
-              className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0f172a] shadow-2xs hover:shadow-xs transition space-y-2.5"
+              className="p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0f172a] shadow-2xs hover:shadow-xs transition space-y-2.5"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>

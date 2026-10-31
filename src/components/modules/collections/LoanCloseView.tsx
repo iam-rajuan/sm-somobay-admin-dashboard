@@ -83,7 +83,7 @@ export const LoanCloseView: React.FC = () => {
       <GatekeeperLookup />
 
       {memberLoan ? (
-        <form onSubmit={handleClose} className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
+        <form onSubmit={handleClose} className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
           <div className="border-b border-slate-100 dark:border-slate-800 pb-3.5 flex items-center justify-between">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
               {isBn ? 'ধাপ ২: ক্লোজিং অংক ও মওকুফ বিবরণ' : 'Step 2: Settlement & Rebate Details'}
@@ -94,7 +94,7 @@ export const LoanCloseView: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div className="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-lg border border-slate-200 dark:border-slate-800">
               <span className="text-xs text-slate-500 dark:text-slate-400 block font-bold uppercase mb-1">
                 {isBn ? 'বর্তমান বকেয়া (Total Due)' : 'Current Total Due'}
               </span>
@@ -110,30 +110,30 @@ export const LoanCloseView: React.FC = () => {
                 inputMode="numeric"
                 value={rebateStr}
                 onChange={(e) => setRebateStr(normalizeNumericInput(e.target.value))}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-financial tabular-nums font-bold text-amber-700 dark:text-amber-400 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-financial tabular-nums font-bold text-amber-700 dark:text-amber-400 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs"
               />
             </div>
 
-            <div className="bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 p-4 rounded-xl">
+            <div className="bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 p-4 rounded-lg">
               <span className="text-xs text-slate-600 dark:text-slate-400 block font-bold uppercase mb-1">
                 {isBn ? 'মোট প্রদেয় টাকা (Net Payable)' : 'Net Payable Amount'}
               </span>
-              <span className="text-xl sm:text-2xl font-black font-financial tabular-nums text-emerald-800 dark:text-emerald-400">{formatMoney(netPayable)}</span>
+              <span className="text-xl sm:text-2xl font-semibold font-financial tabular-nums text-emerald-800 dark:text-emerald-400">{formatMoney(netPayable)}</span>
             </div>
           </div>
 
           <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <Button type="button" variant="outline" size="sm" onClick={() => navigateTo('/accounts/loan_ac_list')} className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl">
+            <Button type="button" variant="outline" size="sm" onClick={() => navigateTo('/accounts/loan_ac_list')} className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-lg">
               {isBn ? 'বাতিল' : 'Cancel'}
             </Button>
-            <Button type="submit" size="sm" className="h-10 px-6 bg-emerald-800 hover:bg-emerald-900 text-white font-bold gap-2 shadow-xs rounded-xl text-xs sm:text-[13px] cursor-pointer">
+            <Button type="submit" size="sm" className="h-10 px-6 bg-emerald-800 hover:bg-emerald-900 text-white font-bold gap-2 shadow-xs rounded-lg text-xs sm:text-[13px] cursor-pointer">
               <Save className="w-4 h-4" />
               <span>{isBn ? '✓ সম্পূর্ণ পরিশোধ ও ঋণ ক্লোজ করুন' : '✓ Full Settlement & Close Loan'}</span>
             </Button>
           </div>
         </form>
       ) : (
-        <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 text-xs sm:text-sm">
+        <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 text-xs sm:text-sm">
           {isBn
             ? 'এই সদস্যের কোনো সক্রিয় ঋণ অ্যাকাউন্ট নেই। অনুগ্রহ করে গেটকিপার হতে অন্য কোনো সদস্য নির্বাচন করুন।'
             : 'This member has no active loan accounts. Please select another member using the Gatekeeper.'}

@@ -87,7 +87,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editName = e.target.value;
               }}
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
             />
           </div>
 
@@ -102,7 +102,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editMobile = e.target.value;
               }}
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
             />
           </div>
 
@@ -115,7 +115,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editFather = e.target.value;
               }}
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs font-medium"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs font-medium"
             />
           </div>
 
@@ -127,7 +127,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editSomity = e.target.value;
               }}
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs font-semibold"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs font-semibold"
             >
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>
@@ -205,7 +205,7 @@ export const MemberListView: React.FC = () => {
       <div className="space-y-4 text-xs font-sans">
         <div className="w-full max-w-sm mx-auto bg-white dark:bg-slate-900 border-2 border-emerald-800 dark:border-emerald-700 rounded-lg p-4 shadow-sm text-center space-y-3">
           <div className="border-b border-emerald-800/40 pb-2">
-            <h3 className="text-sm font-black text-emerald-900 dark:text-emerald-400">{ORGANIZATION_PROFILE.nameBn}</h3>
+            <h3 className="text-sm font-semibold text-emerald-900 dark:text-emerald-400">{ORGANIZATION_PROFILE.nameBn}</h3>
             <p className="text-[9px] text-slate-500 font-mono">রেজিস্ট্রেশন নম্বর: {ORGANIZATION_PROFILE.regNumber}</p>
           </div>
 
@@ -361,7 +361,7 @@ export const MemberListView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Integrated Banking Ledger Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs space-y-3.5">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs space-y-3.5">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Quick Search */}
           <div className="relative flex-1 max-w-sm">

@@ -215,7 +215,7 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
       header: t('loans.col_due'),
       align: 'right',
       render: (l) => (
-        <span className="font-financial font-black text-rose-700 dark:text-rose-400 text-xs sm:text-sm">
+        <span className="font-financial font-semibold text-rose-700 dark:text-rose-400 text-xs sm:text-sm">
           {formatMoney(l.due)}
         </span>
       ),
@@ -242,7 +242,7 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
       <td className="px-4 py-3.5 text-right font-financial text-xs sm:text-sm">{formatMoney(sumP)}</td>
       <td className="px-4 py-3.5 text-right text-amber-800 dark:text-amber-400 font-financial text-xs sm:text-sm">{formatMoney(sumI)}</td>
       <td className="px-4 py-3.5 text-right text-emerald-800 dark:text-emerald-400 font-financial text-xs sm:text-sm">{formatMoney(sumPaid)}</td>
-      <td className="px-4 py-3.5 text-right text-rose-700 dark:text-rose-400 font-financial font-black text-sm sm:text-base">{formatMoney(sumDue)}</td>
+      <td className="px-4 py-3.5 text-right text-rose-700 dark:text-rose-400 font-financial font-semibold text-sm sm:text-base">{formatMoney(sumDue)}</td>
       <td></td>
     </tr>
   );
@@ -251,34 +251,34 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
     <div className="space-y-4">
       {/* 5 Compact Financial Summary Tiles */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">{t('loans.kpi_principal')}</span>
-          <span className="text-base sm:text-lg font-financial font-black text-slate-900 dark:text-white mt-1.5 block">{formatMoney(sumP)}</span>
+          <span className="text-base sm:text-lg font-financial font-semibold text-slate-900 dark:text-white mt-1.5 block">{formatMoney(sumP)}</span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">{t('loans.kpi_profit')}</span>
-          <span className="text-base sm:text-lg font-financial font-black text-amber-800 dark:text-amber-400 mt-1.5 block">{formatMoney(sumI)}</span>
+          <span className="text-base sm:text-lg font-financial font-semibold text-amber-800 dark:text-amber-400 mt-1.5 block">{formatMoney(sumI)}</span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">{t('loans.kpi_total')}</span>
-          <span className="text-base sm:text-lg font-financial font-black text-slate-900 dark:text-white mt-1.5 block">{formatMoney(sumT)}</span>
+          <span className="text-base sm:text-lg font-financial font-semibold text-slate-900 dark:text-white mt-1.5 block">{formatMoney(sumT)}</span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">{t('loans.kpi_recovered')}</span>
-          <span className="text-base sm:text-lg font-financial font-black text-emerald-800 dark:text-emerald-400 mt-1.5 block">{formatMoney(sumPaid)}</span>
+          <span className="text-base sm:text-lg font-financial font-semibold text-emerald-800 dark:text-emerald-400 mt-1.5 block">{formatMoney(sumPaid)}</span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs col-span-2 sm:col-span-1">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs col-span-2 sm:col-span-1">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">{t('loans.kpi_due')}</span>
-          <span className="text-base sm:text-lg font-financial font-black text-rose-700 dark:text-rose-400 mt-1.5 block">{formatMoney(sumDue)}</span>
+          <span className="text-base sm:text-lg font-financial font-semibold text-rose-700 dark:text-rose-400 mt-1.5 block">{formatMoney(sumDue)}</span>
         </div>
       </div>
 
       {/* Integrated Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-sm">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
           <input

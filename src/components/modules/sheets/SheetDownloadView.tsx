@@ -42,7 +42,7 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
   const currentSheetLabel = isBn ? (activeTabObj?.bn || 'কালেকশন শীট') : (activeTabObj?.label || 'Collection Sheet');
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] rounded-2xl shadow-2xs border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+    <div className="bg-white dark:bg-[#0f172a] rounded-lg shadow-2xs border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3 pb-3.5 border-b border-slate-100 dark:border-slate-800 no-print">
         <div>
@@ -58,7 +58,7 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
           <select
             value={selectedSomity}
             onChange={(e) => setSelectedSomity(e.target.value)}
-            className="h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+            className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
           >
             <option value="ALL">{isBn ? 'সকল সমিতি (All Somities)' : 'All Somities / Centers'}</option>
             {SOMITY_LIST.map((s) => (
@@ -69,7 +69,7 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
           <Button
             size="sm"
             onClick={() => window.print()}
-            className="h-10 px-4 gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl text-xs sm:text-[13px] shadow-sm"
+            className="h-10 px-4 gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-lg text-xs sm:text-[13px] shadow-sm"
           >
             <Printer className="w-4 h-4" />
             <span>{isBn ? 'প্রিন্ট ফিল্ড শীট' : 'Print Field Sheet'}</span>
@@ -83,7 +83,7 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
           <button
             key={st.route}
             onClick={() => setActiveRoute(st.route)}
-            className={`px-3.5 py-2 rounded-xl font-bold text-xs sm:text-[13px] whitespace-nowrap transition cursor-pointer ${
+            className={`px-3.5 py-2 rounded-lg font-bold text-xs sm:text-[13px] whitespace-nowrap transition cursor-pointer ${
               activeRoute === st.route
                 ? 'bg-emerald-800 text-white shadow-xs'
                 : 'bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
@@ -95,7 +95,7 @@ export const SheetDownloadView: React.FC<SheetDownloadViewProps> = ({
       </div>
 
       {/* Official Printable Table */}
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+      <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
         <table className="w-full border-collapse text-left text-xs sm:text-[13.5px]">
           <thead>
             <tr className="bg-slate-900 dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 font-bold text-white text-xs sm:text-[13px]">

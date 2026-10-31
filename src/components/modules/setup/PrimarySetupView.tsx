@@ -67,7 +67,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
             type="text"
             id="newCenterName"
             placeholder={isBn ? 'যেমন: এলেঙ্গা পূর্ব পাড়া সমিতি' : 'e.g. Elenga East Center'}
-            className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs font-semibold"
+            className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs font-semibold"
           />
         </div>
 
@@ -76,7 +76,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
             <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               {isBn ? 'মিটিং বার (Day)' : 'Meeting Day'}
             </label>
-            <select id="newCenterDay" className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs font-semibold">
+            <select id="newCenterDay" className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs font-semibold">
               <option value="Saturday">{isBn ? 'শনিবার (Saturday)' : 'Saturday'}</option>
               <option value="Sunday">{isBn ? 'রবিবার (Sunday)' : 'Sunday'}</option>
               <option value="Monday">{isBn ? 'সোমবার (Monday)' : 'Monday'}</option>
@@ -94,18 +94,18 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
               type="text"
               id="newCenterOfficer"
               defaultValue={isBn ? 'মোঃ আনিসুর রহমান' : 'Md. Anisur Rahman'}
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs font-semibold"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs font-semibold"
             />
           </div>
         </div>
 
         <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-          <Button variant="outline" size="sm" onClick={closeModal} className="h-10 px-5 font-bold rounded-xl text-xs sm:text-[13px]">
+          <Button variant="outline" size="sm" onClick={closeModal} className="h-10 px-5 font-bold rounded-lg text-xs sm:text-[13px]">
             {isBn ? 'বাতিল' : 'Cancel'}
           </Button>
           <Button
             size="sm"
-            className="h-10 px-6 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl text-xs sm:text-[13px] shadow-md"
+            className="h-10 px-6 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-lg text-xs sm:text-[13px] shadow-md"
             onClick={() => {
               showToast(isBn ? 'নতুন সমিতি কেন্দ্র সফলভাবে তালিকাভুক্ত হয়েছে!' : 'New center created successfully!', 'success');
               closeModal();
@@ -138,7 +138,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div>
           <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs sm:text-[13px] font-bold uppercase tracking-wider">
             <Settings className="w-4 h-4" />
@@ -157,7 +157,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
         <Button
           size="sm"
           onClick={handleAddCenterModal}
-          className="h-10 px-4.5 gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl text-xs sm:text-[13px] shadow-sm shrink-0"
+          className="h-10 px-4.5 gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-lg text-xs sm:text-[13px] shadow-sm shrink-0"
         >
           <PlusCircle className="w-4 h-4" />
           <span>{isBn ? '+ নতুন রেকর্ড যোগ' : '+ Add Record'}</span>
@@ -165,12 +165,12 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
       </div>
 
       {/* Tabs */}
-      <div className="bg-white dark:bg-[#0f172a] p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs flex items-center gap-2 overflow-x-auto text-xs sm:text-[13px] font-bold custom-scrollbar">
+      <div className="bg-white dark:bg-[#0f172a] p-3.5 sm:p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs flex items-center gap-2 overflow-x-auto text-xs sm:text-[13px] font-bold custom-scrollbar">
         {tabs.map((t) => (
           <button
             key={t.id}
             onClick={() => setActiveTab(t.id)}
-            className={`px-3.5 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-2 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-lg whitespace-nowrap transition flex items-center gap-2 cursor-pointer ${
               activeTab === t.id
                 ? 'bg-emerald-800 text-white shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80'
@@ -190,7 +190,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 1. Somity Centers (/primary/somity_list) */}
       {activeTab === 'somity' && (
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
           <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
               {isBn ? 'নিবন্ধিত সমিতি / কেন্দ্র তালিকা' : 'Registered Somity / Center Groups'}
@@ -238,7 +238,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
       {activeTab === 'branch' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {BRANCHES.map((b) => (
-            <div key={b.code} className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
+            <div key={b.code} className="bg-white dark:bg-[#0f172a] p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
                 <span className="font-mono font-bold text-xs bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/60">
                   {isBn ? 'শাখা কোড:' : 'Branch Code:'} {b.code}
@@ -262,7 +262,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 3. Staff (/primary/staff_list) */}
       {activeTab === 'staff' && (
-        <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
           <div className="p-4 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <h3 className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
               {isBn ? 'কর্মকর্তা ও মাঠ কর্মী তালিকা' : 'Staff & Field Officers Directory'}
@@ -341,7 +341,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
       {/* 4. Commercial Banks (/primary/bank_list) */}
       {activeTab === 'bank' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-2">
+          <div className="bg-white dark:bg-[#0f172a] p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-2">
             <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs uppercase">
               <Landmark className="w-4 h-4" />
               <span>{isBn ? 'বাণিজ্যিক ব্যাংক হিসাব ১' : 'Commercial Bank Account 1'}</span>
@@ -355,7 +355,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-2">
+          <div className="bg-white dark:bg-[#0f172a] p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-2">
             <div className="flex items-center gap-2 text-sky-700 dark:text-sky-400 font-bold text-xs uppercase">
               <Landmark className="w-4 h-4" />
               <span>{isBn ? 'বাণিজ্যিক ব্যাংক হিসাব ২' : 'Commercial Bank Account 2'}</span>
@@ -373,22 +373,22 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 5. Directors (/primary/director_list) */}
       {activeTab === 'director' && (
-        <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 space-y-4">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 space-y-4">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             {isBn ? 'নির্বাহী পরিচালনা পর্ষদ তালিকা' : 'Executive Board of Directors'}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800">
               <div className="font-bold text-slate-900 dark:text-white text-xs">আলহাজ মোঃ নজরুল ইসলাম</div>
               <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">{isBn ? 'সভাপতি (President)' : 'President'}</div>
               <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-mono">{isBn ? 'শেয়ার মূলধন: ৳২,০০,০০০' : 'Share Equity: ৳200,000'}</div>
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800">
               <div className="font-bold text-slate-900 dark:text-white text-xs">মোঃ কামরুল হাসান</div>
               <div className="text-[11px] text-sky-700 dark:text-sky-400 font-semibold">{isBn ? 'সাধারণ সম্পাদক (Secretary)' : 'General Secretary'}</div>
               <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-mono">{isBn ? 'শেয়ার মূলধন: ৳১,৫০,০০০' : 'Share Equity: ৳150,000'}</div>
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800">
               <div className="font-bold text-slate-900 dark:text-white text-xs">মোঃ শহিদুল ইসলাম</div>
               <div className="text-[11px] text-amber-700 dark:text-amber-400 font-semibold">{isBn ? 'কোষাধ্যক্ষ (Treasurer)' : 'Treasurer'}</div>
               <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-mono">{isBn ? 'শেয়ার মূলধন: ৳১,০০,০০০' : 'Share Equity: ৳100,000'}</div>
@@ -399,13 +399,13 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 6. Loan Categories */}
       {activeTab === 'loan_category' && (
-        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             {isBn ? 'অনুমোদিত ঋণ ক্যাটাগরি কনফিগারেশন' : 'Authorized Loan Categories Configuration'}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {LOAN_CATEGORIES.map((cat, idx) => (
-              <div key={idx} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between">
+              <div key={idx} className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between">
                 <div>
                   <div className="font-bold text-slate-800 dark:text-slate-200 text-xs">{formatNum(idx + 1)}. {cat}</div>
                   <div className="text-[10px] text-slate-500 dark:text-slate-400">
@@ -423,13 +423,13 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 7. DPS Schemes */}
       {activeTab === 'dps_scheme' && (
-        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             {isBn ? 'ডিপিএস স্কিম ও মুনাফা তালিকা' : 'DPS Schemes & Maturity Matrix'}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {DPS_SCHEMES.map((scheme, idx) => (
-              <div key={idx} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between">
+              <div key={idx} className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between">
                 <div>
                   <div className="font-bold text-slate-800 dark:text-slate-200 text-xs">{scheme}</div>
                   <div className="text-[10px] text-slate-500 dark:text-slate-400">
@@ -447,13 +447,13 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 8. FDR Schemes */}
       {activeTab === 'fdr_scheme' && (
-        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             {isBn ? 'এফডিআর স্থায়ী আমানত স্কিম' : 'FDR Fixed Deposit Schemes'}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {FDR_SCHEMES.map((scheme, idx) => (
-              <div key={idx} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between">
+              <div key={idx} className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between">
                 <div>
                   <div className="font-bold text-slate-800 dark:text-slate-200 text-xs">{scheme}</div>
                   <div className="text-[10px] text-slate-500 dark:text-slate-400">
@@ -471,13 +471,13 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 9. Voucher Categories */}
       {activeTab === 'voucher_category' && (
-        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             {isBn ? 'ভাউচার ও খতিয়ান ক্যাটাগরি' : 'Voucher & General Ledger Heads'}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {VOUCHER_CATEGORIES.map((vc, idx) => (
-              <div key={idx} className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center justify-between">
+              <div key={idx} className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center justify-between">
                 <span>{vc}</span>
                 <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500">#GL-{100 + idx}</span>
               </div>
@@ -488,12 +488,12 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 10. Out Loans */}
       {activeTab === 'out_loan' && (
-        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-3">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             {isBn ? 'বহিঃঋণ ব্যাংক ও প্রাতিষ্ঠানিক ফান্ডিং সেটআপ' : 'External Credit Facility & Refinance Lines'}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+            <div className="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-900 dark:text-white text-xs">PKSF (Palli Karma-Sahayak Foundation)</span>
                 <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-400 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800/60">
@@ -503,7 +503,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
               <p className="text-xs text-slate-600 dark:text-slate-400">{isBn ? 'রেভলভিং রিফাইন্যান্স লাইন • সার্ভিস চার্জ: ৪.৫%' : 'Revolving Refinance Line • Service charge: 4.5%'}</p>
               <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">{isBn ? 'স্বাক্ষরিত সীমা: ৫০,০০,০০০ টাকা' : 'Sanctioned Limit: ৳5,000,000'}</div>
             </div>
-            <div className="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+            <div className="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-slate-900 dark:text-white text-xs">Sonali Bank PLC (SME Credit Line)</span>
                 <span className="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-400 text-[10px] font-bold border border-sky-200 dark:border-sky-800/60">
@@ -519,7 +519,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 11. Holiday List */}
       {activeTab === 'holidays' && (
-        <div className="bg-white dark:bg-[#0f172a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
           <div className="p-4 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <h3 className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
               {isBn ? 'সরকারী ও সমবায় ছুটির বার্ষিক ক্যালেন্ডার' : 'Annual Government & Co-operative Holidays'}
@@ -585,12 +585,12 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 12. User Types & Permissions */}
       {activeTab === 'user_type' && (
-        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-4">
+        <div className="bg-white dark:bg-[#0f172a] p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-4">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm border-b border-slate-100 dark:border-slate-800 pb-2">
             {isBn ? 'ব্যবহারকারী পদবি ও পারমিশন ম্যাট্রিক্স' : 'User Roles & Access Permissions Matrix'}
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1.5">
               <div className="font-bold text-slate-900 dark:text-white text-xs">Super Admin</div>
               <div className="text-[10px] text-slate-500 dark:text-slate-400">
                 {isBn ? 'পূর্ণাঙ্গ সফটওয়্যার নিয়ন্ত্রণ, অডিট ও ব্যাকআপ সুবিধা' : 'Full system administration, audit logs & backups'}
@@ -599,7 +599,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
                 {isBn ? 'সম্পূর্ণ অ্যাক্সেস' : 'Full Access'}
               </span>
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1.5">
               <div className="font-bold text-slate-900 dark:text-white text-xs">Manager / Secretary</div>
               <div className="text-[10px] text-slate-500 dark:text-slate-400">
                 {isBn ? 'ঋণ অনুমোদন, ভাউচার যাচাই ও লাভ বণ্টন এক্সেস' : 'Loan approval, voucher verification & profit distribution'}
@@ -608,7 +608,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
                 {isBn ? 'ম্যানেজারিয়াল' : 'Managerial'}
               </span>
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1.5">
               <div className="font-bold text-slate-900 dark:text-white text-xs">Accountant / Cashier</div>
               <div className="text-[10px] text-slate-500 dark:text-slate-400">
                 {isBn ? 'দৈনিক কালেকশন, উত্তোলন ও ক্যাশ বই এন্ট্রি' : 'Daily collection, withdrawal & cash book entry'}
@@ -617,7 +617,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
                 {isBn ? 'লেনদেন এন্ট্রি' : 'Counter Operations'}
               </span>
             </div>
-            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1.5">
               <div className="font-bold text-slate-900 dark:text-white text-xs">Field Officer</div>
               <div className="text-[10px] text-slate-500 dark:text-slate-400">
                 {isBn ? 'মাঠ কালেকশন শীট, কিস্তি আদায় ও নোটিশ দেখা' : 'Field collection sheet, collection entry & notices'}
@@ -632,7 +632,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 13. SMS Settings */}
       {activeTab === 'sms_settings' && (
-        <div className="bg-white dark:bg-[#0f172a] p-6 sm:p-7 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-5">
+        <div className="bg-white dark:bg-[#0f172a] p-6 sm:p-7 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-5">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
             <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg flex items-center gap-2">
               <MessageSquare className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -648,7 +648,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
               <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                 {isBn ? 'এসএমএস গেটওয়ে প্রোভাইডার' : 'SMS Gateway Provider'}
               </label>
-              <select className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs">
+              <select className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs">
                 <option value="mimsms">MiMSMS Bangladesh (Masking & Non-masking)</option>
                 <option value="greenweb">Greenweb SMS Gateway</option>
                 <option value="onnorokom">Onnorokom SMS Gateway</option>
@@ -662,7 +662,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
               <input
                 type="text"
                 defaultValue="SMSOMOBAY"
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
               />
             </div>
 
@@ -671,7 +671,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
               <input
                 type="password"
                 defaultValue="sms_live_key_98234823498234"
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
               />
             </div>
 
@@ -679,7 +679,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
               <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                 {isBn ? 'বর্তমান এসএমএস ব্যালেন্স' : 'Current SMS Credit Balance'}
               </label>
-              <div className="h-10 px-3.5 flex items-center bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl font-bold font-mono text-emerald-800 dark:text-emerald-400 text-xs sm:text-sm shadow-2xs">
+              <div className="h-10 px-3.5 flex items-center bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-lg font-bold font-mono text-emerald-800 dark:text-emerald-400 text-xs sm:text-sm shadow-2xs">
                 {isBn ? '২,৪৫০ টি অবশিষ্ট (ট্যারিফ: ৳০.৩৫ / এসএমএস)' : '2,450 Remaining (Rate: ৳0.35 / SMS)'}
               </div>
             </div>
@@ -689,7 +689,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
             <Button
               size="sm"
               onClick={() => showToast(isBn ? 'এসএমএস গেটওয়ে সেটিংস সফলভাবে আপডেট হয়েছে!' : 'SMS Gateway settings updated successfully!', 'success')}
-              className="h-10 px-6 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl text-xs sm:text-[13px] shadow-md"
+              className="h-10 px-6 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-lg text-xs sm:text-[13px] shadow-md"
             >
               {isBn ? '✓ সেটিংস সংরক্ষণ করুন' : '✓ Save SMS Settings'}
             </Button>
@@ -699,7 +699,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
 
       {/* 14. Organization Settings */}
       {activeTab === 'org' && (
-        <div className="bg-white dark:bg-[#0f172a] p-6 sm:p-7 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-5">
+        <div className="bg-white dark:bg-[#0f172a] p-6 sm:p-7 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs space-y-5">
           <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg border-b border-slate-100 dark:border-slate-800 pb-3">
             {isBn ? 'সমিতির প্রাতিষ্ঠানিক তথ্য ও লাইসেন্স প্রোফাইল' : 'Cooperative Legal Profile & Registration Data'}
           </h3>

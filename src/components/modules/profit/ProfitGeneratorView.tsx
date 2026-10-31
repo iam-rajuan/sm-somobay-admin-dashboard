@@ -144,7 +144,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Header */}
-      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+      <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs sm:text-[13px] font-bold uppercase tracking-wider">
           <TrendingUp className="w-4 h-4" />
           <span>{isBn ? ORGANIZATION_PROFILE.nameBn : ORGANIZATION_PROFILE.nameEn}</span>
@@ -163,7 +163,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
 
       {/* Generator Form Box */}
       {!isHistoryRoute && (
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
           <h3 className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 border-b border-slate-100 dark:border-slate-800 pb-3">
             {isBn ? 'মুনাফা প্রসেসিং প্যারামিটার (Profit Generation Parameters)' : 'Profit Generation Parameters'}
           </h3>
@@ -178,7 +178,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono shadow-2xs font-semibold"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono shadow-2xs font-semibold"
                 required
               />
             </div>
@@ -191,7 +191,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
               <select
                 value={startMonth}
                 onChange={(e) => setStartMonth(e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
               >
                 {MONTHS.map((m) => (
                   <option key={m.en} value={m.en}>
@@ -209,7 +209,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
               <select
                 value={endMonth}
                 onChange={(e) => setEndMonth(e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
               >
                 {MONTHS.map((m) => (
                   <option key={m.en} value={m.en}>
@@ -227,7 +227,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
               <select
                 value={year}
                 onChange={(e) => setYear(e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono shadow-2xs"
               >
                 {YEARS.map((y) => (
                   <option key={y} value={y}>
@@ -247,7 +247,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
                 inputMode="numeric"
                 value={profitPctStr}
                 onChange={(e) => setProfitPctStr(normalizeNumericInput(e.target.value))}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-financial tabular-nums font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-financial tabular-nums font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
                 required
               />
             </div>
@@ -260,7 +260,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
               <select
                 value={accountType}
                 onChange={(e) => setAccountType(e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
               >
                 {ACCOUNT_TYPES.map((t) => (
                   <option key={t.en} value={t.en}>
@@ -278,7 +278,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
               <select
                 value={roundingOption}
                 onChange={(e) => setRoundingOption(e.target.value as any)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
               >
                 <option value="WITH">{isBn ? 'পয়সা সহ (With Poisa)' : 'With Decimals'}</option>
                 <option value="WITHOUT">{isBn ? 'পয়সা ছাড়া পূর্ণ সংখ্যা (Without Poisa)' : 'Round to Whole Integer'}</option>
@@ -290,7 +290,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
               <button
                 type="submit"
                 disabled={running}
-                className="w-full h-10 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer"
+                className="w-full h-10 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition disabled:opacity-50 cursor-pointer"
               >
                 <RefreshCw className={`w-4 h-4 ${running ? 'animate-spin' : ''}`} />
                 <span>{running ? (isBn ? 'প্রসেসিং...' : 'Processing...') : (isBn ? '⚡ মুনাফা বণ্টন সম্পন্ন করুন' : '⚡ Generate & Credit')}</span>
@@ -301,7 +301,7 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
       )}
 
       {/* Distribution Summary / Logs */}
-      <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
+      <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg flex items-center gap-2">
@@ -322,14 +322,14 @@ export const ProfitGeneratorView: React.FC<ProfitGeneratorViewProps> = ({
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="h-10 px-4 gap-2 text-xs sm:text-[13px] font-bold rounded-xl"
+            className="h-10 px-4 gap-2 text-xs sm:text-[13px] font-bold rounded-lg"
           >
             <Printer className="w-4 h-4" />
             <span>{isBn ? 'শীট প্রিন্ট করুন' : 'Print Sheet'}</span>
           </Button>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
           <table className="w-full text-left text-xs sm:text-[13.5px] border-collapse">
             <thead>
               <tr className="bg-slate-900 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-white font-bold text-xs sm:text-[13px]">

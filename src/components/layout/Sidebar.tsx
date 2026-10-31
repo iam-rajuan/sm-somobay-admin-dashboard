@@ -98,11 +98,11 @@ export const Sidebar: React.FC = () => {
         {/* 1. Header & Organization Title */}
         <div className="h-16 shrink-0 flex items-center justify-between px-4 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1324]">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-emerald-800 dark:bg-emerald-700 text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-2xs shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-emerald-800 dark:bg-emerald-700 text-white flex items-center justify-center font-semibold text-sm tracking-tight shrink-0">
               {language === 'bn' ? 'সমিতি' : 'SMS'}
             </div>
             <div className="min-w-0">
-              <span className="block text-sm font-bold text-slate-900 dark:text-slate-100 truncate leading-tight">
+              <span className="block text-sm font-semibold text-slate-900 dark:text-slate-100 truncate leading-tight">
                 {language === 'bn' ? ORGANIZATION_PROFILE.nameBn : ORGANIZATION_PROFILE.nameEn}
               </span>
               <span className="block text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
@@ -129,7 +129,7 @@ export const Sidebar: React.FC = () => {
               placeholder={language === 'bn' ? 'মেনু খুঁজুন...' : 'Filter routes...'}
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
-              className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-7 py-2 text-[13px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
+              className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md pl-9 pr-7 py-2 text-[13px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600"
             />
             {filterText && (
               <button
@@ -188,11 +188,11 @@ export const Sidebar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => toggleModule(mod.id)}
-                  className="group w-full flex items-center justify-between px-3 py-2 rounded-lg text-left font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                  className="group w-full flex items-center justify-between px-3 py-2 rounded-md text-left font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <span className="shrink-0">{MODULE_ICONS[mod.id] || <LayoutDashboard className="w-4.5 h-4.5" />}</span>
-                    <span className="truncate text-[13.5px] font-bold">
+                    <span className="truncate text-[13.5px] font-semibold">
                       {language === 'bn' ? mod.bn : mod.module}
                     </span>
                   </span>
@@ -224,9 +224,9 @@ export const Sidebar: React.FC = () => {
                             if (window.innerWidth < 1024) closeSidebar();
                           }}
                           className={cn(
-                            'w-full text-left px-2.5 py-2 rounded-md text-[13px] flex items-center justify-between transition-colors cursor-pointer relative leading-normal',
+                            'w-full text-left px-2.5 py-2 rounded text-[13px] flex items-center justify-between transition-colors cursor-pointer relative leading-normal',
                             isActive
-                              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold border-l-2 border-emerald-600 dark:border-emerald-500 pl-2.5 shadow-2xs'
+                              ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-semibold border-l-2 border-emerald-600 dark:border-emerald-500 pl-2.5'
                               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-200 font-medium'
                           )}
                         >
@@ -252,7 +252,7 @@ export const Sidebar: React.FC = () => {
         <div className="h-11 shrink-0 px-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-xs text-slate-500 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse" />
-            <span className="text-slate-700 dark:text-slate-300 font-bold text-xs">
+            <span className="text-slate-700 dark:text-slate-300 font-semibold text-xs">
               {language === 'bn' ? 'সিস্টেম সক্রিয়' : 'System Online'}
             </span>
           </div>

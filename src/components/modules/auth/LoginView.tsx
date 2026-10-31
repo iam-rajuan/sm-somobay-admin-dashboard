@@ -23,7 +23,7 @@ export const LoginView: React.FC = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-900 dark:bg-slate-950 p-4">
-      <div className="bg-white dark:bg-[#0b1324] rounded-2xl shadow-dropdown border border-slate-200 dark:border-slate-800 max-w-md w-full overflow-hidden">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg shadow-dropdown border border-slate-200 dark:border-slate-800 max-w-md w-full overflow-hidden">
         {/* Top Brand Banner */}
         <div className="bg-emerald-800 dark:bg-emerald-900 px-7 py-8 text-center text-white relative">
           <div className="absolute top-4 right-4 flex items-center gap-1 bg-white/10 rounded-full px-2.5 py-1 text-xs">
@@ -42,10 +42,10 @@ export const LoginView: React.FC = () => {
             </button>
           </div>
 
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 mb-3 font-black text-xl shadow-inner border border-white/20">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-white/15 mb-3 font-semibold text-xl shadow-inner border border-white/20">
             {isBn ? 'এস,এম' : 'SM'}
           </div>
-          <h1 className="text-lg sm:text-xl font-black tracking-tight">
+          <h1 className="text-lg sm:text-xl font-semibold tracking-tight">
             {isBn ? ORGANIZATION_PROFILE.nameBn : ORGANIZATION_PROFILE.nameEn}
           </h1>
           <p className="text-xs sm:text-[13px] text-emerald-200 mt-1 font-medium">
@@ -69,7 +69,7 @@ export const LoginView: React.FC = () => {
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Username"
                 required
-                className="w-full h-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 pl-11 pr-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 font-semibold shadow-2xs"
+                className="w-full h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 pl-11 pr-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 font-semibold shadow-2xs"
               />
               <User className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
             </div>
@@ -86,7 +86,7 @@ export const LoginView: React.FC = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
                 required
-                className="w-full h-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 pl-11 pr-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 font-semibold shadow-2xs"
+                className="w-full h-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 pl-11 pr-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 font-semibold shadow-2xs"
               />
               <Lock className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
             </div>
@@ -95,7 +95,7 @@ export const LoginView: React.FC = () => {
           <Button
             type="submit"
             size="md"
-            className="w-full h-11 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl text-xs sm:text-sm transition shadow-md cursor-pointer"
+            className="w-full h-11 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-lg text-xs sm:text-sm transition shadow-md cursor-pointer"
           >
             {isBn ? 'লগইন করুন (ERP Login)' : 'Sign In to ERP Portal'}
           </Button>

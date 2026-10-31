@@ -248,7 +248,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
       <GatekeeperLookup />
 
       {/* 2. Structured Financial Collection Ledger Form */}
-      <form onSubmit={handlePostCollection} className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card overflow-hidden transition-colors">
+      <form onSubmit={handlePostCollection} className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
         {/* Table Header Bar */}
         <div className="px-5 py-3 sm:px-6 sm:py-3.5 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs sm:text-[13px]">
           <div className="flex items-center gap-2.5">
@@ -471,7 +471,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
               placeholder={language === 'bn' ? 'আদায়ের মন্তব্য / ভাউচার রেফারেন্স...' : 'Collection notes / remarks...'}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full h-10 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-[13px] text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs font-medium"
+              className="w-full h-10 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-3.5 py-2 text-xs sm:text-[13px] text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs font-medium"
             />
           </div>
 
@@ -479,7 +479,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
           <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
             <div className="text-right">
               <span className="text-xs text-slate-500 block font-bold uppercase">{t('collections.total_receipt_label')}</span>
-              <span className="text-xl sm:text-2xl font-financial tabular-nums font-black text-emerald-800 dark:text-emerald-400">
+              <span className="text-xl sm:text-2xl font-financial tabular-nums font-semibold text-emerald-800 dark:text-emerald-400">
                 {formatMoney(totalSlip)}
               </span>
             </div>
@@ -488,7 +488,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
               <button
                 type="button"
                 onClick={handlePrintSlip}
-                className="h-10 px-4 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold flex items-center gap-2 text-xs sm:text-[13px] transition cursor-pointer shadow-2xs"
+                className="h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold flex items-center gap-2 text-xs sm:text-[13px] transition cursor-pointer shadow-2xs"
                 title={language === 'bn' ? 'রিসিট প্রিন্ট করুন' : 'Print Receipt'}
               >
                 <Printer className="w-4 h-4 text-slate-500" />
@@ -498,7 +498,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
               <Button
                 type="submit"
                 size="md"
-                className="gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold h-10 px-5 text-xs sm:text-[13px] rounded-xl shadow-xs"
+                className="gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold h-10 px-5 text-xs sm:text-[13px] rounded-lg shadow-xs"
               >
                 <Save className="w-4 h-4" />
                 <span>{t('collections.btn_confirm_deposit')}</span>

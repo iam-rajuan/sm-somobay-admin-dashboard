@@ -94,19 +94,19 @@ export const StaffSalaryView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Integrated Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs flex items-center justify-between gap-3 text-xs sm:text-sm">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs flex items-center justify-between gap-3 text-xs sm:text-sm">
         <div>
           <span className="text-slate-500 text-xs uppercase font-bold block mb-0.5">
             {isBn ? 'মোট প্রদেয় বেতন তহবিল:' : 'Total Payable Payroll Fund:'}
           </span>
-          <span className="text-base sm:text-lg font-financial tabular-nums font-black text-slate-900 dark:text-white">{formatMoney(totalPayable)}</span>
+          <span className="text-base sm:text-lg font-financial tabular-nums font-semibold text-slate-900 dark:text-white">{formatMoney(totalPayable)}</span>
         </div>
 
         <Button
           variant="outline"
           size="sm"
           onClick={() => window.print()}
-          className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl gap-2 cursor-pointer"
+          className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-lg gap-2 cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           <span>{isBn ? 'প্রিন্ট পেরোল শীট' : 'Print Payroll Sheet'}</span>

@@ -92,7 +92,7 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
 
       {/* 2. Installment Form */}
       {memberLoan ? (
-        <form onSubmit={handleCollect} className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4 sm:space-y-5 text-xs sm:text-sm">
+        <form onSubmit={handleCollect} className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4 sm:space-y-5 text-xs sm:text-sm">
           <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
               <Receipt className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
@@ -104,7 +104,7 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
           </div>
 
           {/* Loan KPI Overview Tape */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-900/60 p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 dark:bg-slate-900/60 p-3.5 sm:p-4 rounded-lg border border-slate-200 dark:border-slate-800 text-center">
             <div>
               <span className="text-xs text-slate-500 font-bold block mb-1">{isBn ? 'মোট ঋণ স্থিতি' : 'Total Loan'}</span>
               <span className="text-sm sm:text-base font-bold font-financial tabular-nums text-slate-900 dark:text-white">{formatMoney(memberLoan.totalLoan)}</span>
@@ -133,7 +133,7 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 font-mono shadow-2xs"
                 required
               />
             </div>
@@ -147,7 +147,7 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
                 inputMode="numeric"
                 value={collectAmountStr}
                 onChange={(e) => setCollectAmountStr(normalizeNumericInput(e.target.value))}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:border-emerald-600 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:outline-none focus:border-emerald-600 shadow-2xs"
                 required
               />
             </div>
@@ -161,7 +161,7 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
                 inputMode="numeric"
                 value={penaltyStr}
                 onChange={(e) => setPenaltyStr(normalizeNumericInput(e.target.value))}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-financial tabular-nums bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-financial tabular-nums bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
                 placeholder="0"
               />
             </div>
@@ -175,13 +175,13 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder={isBn ? 'নিয়মিত সাপ্তাহিক কিস্তি আদায়...' : 'Weekly installment collection...'}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
               />
             </div>
           </div>
 
           {/* Real-time Proportional Split */}
-          <div className="bg-slate-50 dark:bg-slate-900/80 rounded-xl p-4 grid grid-cols-2 gap-4 text-center border border-slate-200 dark:border-slate-800">
+          <div className="bg-slate-50 dark:bg-slate-900/80 rounded-lg p-4 grid grid-cols-2 gap-4 text-center border border-slate-200 dark:border-slate-800">
             <div>
               <span className="text-xs text-slate-500 block uppercase font-bold mb-1">{isBn ? 'আসল খাতে সমন্বয়' : 'Principal Amortization'}</span>
               <span className="text-base sm:text-lg font-bold font-financial tabular-nums text-emerald-700 dark:text-emerald-400">{formatMoney(splits.principalSplit)}</span>
@@ -193,17 +193,17 @@ export const InstallmentCollectionView: React.FC<InstallmentCollectionViewProps>
           </div>
 
           <div className="flex justify-end gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <Button variant="outline" size="sm" onClick={() => navigateTo('/accounts/loan_ac_list')} className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl">
+            <Button variant="outline" size="sm" onClick={() => navigateTo('/accounts/loan_ac_list')} className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-lg">
               {isBn ? 'বাতিল' : 'Cancel'}
             </Button>
-            <Button type="submit" size="sm" className="h-10 px-6 bg-emerald-800 hover:bg-emerald-900 text-white font-bold gap-2 shadow-xs rounded-xl text-xs sm:text-[13px] cursor-pointer">
+            <Button type="submit" size="sm" className="h-10 px-6 bg-emerald-800 hover:bg-emerald-900 text-white font-bold gap-2 shadow-xs rounded-lg text-xs sm:text-[13px] cursor-pointer">
               <Save className="w-4 h-4" />
               <span>{isBn ? '✓ কিস্তি জমা গ্রহণ নিশ্চিত করুন' : '✓ Confirm Installment Receipt'}</span>
             </Button>
           </div>
         </form>
       ) : (
-        <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 text-xs sm:text-sm">
+        <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 text-xs sm:text-sm">
           {isBn
             ? 'এই সদস্যের কোনো সক্রিয় ঋণ অ্যাকাউন্ট নেই। অনুগ্রহ করে গেটকিপার হতে অন্য কোনো সদস্য নির্বাচন করুন।'
             : 'This member has no active loan accounts. Please select another member using the Gatekeeper.'}

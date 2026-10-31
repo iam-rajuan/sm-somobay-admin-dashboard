@@ -141,7 +141,7 @@ export const AddMemberForm: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Top Header Card */}
-      <div className="flex items-center justify-between bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+      <div className="flex items-center justify-between bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
             <UserPlus className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-700 dark:text-emerald-400" />
@@ -158,7 +158,7 @@ export const AddMemberForm: React.FC = () => {
           variant="outline"
           size="sm"
           onClick={() => navigateTo('/accounts/members')}
-          className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl gap-2 text-slate-700 dark:text-slate-200 cursor-pointer"
+          className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-lg gap-2 text-slate-700 dark:text-slate-200 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{isBn ? 'সদস্য তালিকায় ফিরুন' : 'Back to Member List'}</span>
@@ -167,7 +167,7 @@ export const AddMemberForm: React.FC = () => {
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Section 1: Membership Information */}
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4 sm:space-y-5">
           <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2.5 flex items-center gap-2.5">
             <span className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs sm:text-[13px] flex items-center justify-center font-bold">
               {formatNum(1)}
@@ -183,7 +183,7 @@ export const AddMemberForm: React.FC = () => {
               <select
                 value={formData.somity}
                 onChange={(e) => setFormData({ ...formData, somity: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-2xs"
                 required
               >
                 {SOMITY_LIST.map((s) => (
@@ -199,7 +199,7 @@ export const AddMemberForm: React.FC = () => {
               <select
                 value={formData.type}
                 onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-2xs"
                 required
               >
                 {CUSTOMER_TYPES.map((t) => (
@@ -216,7 +216,7 @@ export const AddMemberForm: React.FC = () => {
                 type="date"
                 value={formData.joiningDate}
                 onChange={(e) => setFormData({ ...formData, joiningDate: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
                 required
               />
             </div>
@@ -229,7 +229,7 @@ export const AddMemberForm: React.FC = () => {
                 type="text"
                 value={formData.accountNo}
                 onChange={(e) => setFormData({ ...formData, accountNo: e.target.value })}
-                className="w-full h-10 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/40 px-3.5 py-2 text-xs sm:text-sm font-mono font-bold text-emerald-800 dark:text-emerald-300 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/40 px-3.5 py-2 text-xs sm:text-sm font-mono font-bold text-emerald-800 dark:text-emerald-300 shadow-2xs"
                 required
               />
             </div>
@@ -243,7 +243,7 @@ export const AddMemberForm: React.FC = () => {
                 inputMode="numeric"
                 value={formData.admFee}
                 onChange={(e) => handleNumericFieldChange('admFee', e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
               />
             </div>
 
@@ -256,7 +256,7 @@ export const AddMemberForm: React.FC = () => {
                 inputMode="numeric"
                 value={formData.formFee}
                 onChange={(e) => handleNumericFieldChange('formFee', e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
               />
             </div>
 
@@ -269,7 +269,7 @@ export const AddMemberForm: React.FC = () => {
                 inputMode="numeric"
                 value={formData.passbookFee}
                 onChange={(e) => handleNumericFieldChange('passbookFee', e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
               />
             </div>
 
@@ -282,7 +282,7 @@ export const AddMemberForm: React.FC = () => {
                 inputMode="numeric"
                 value={formData.generalTarget}
                 onChange={(e) => handleNumericFieldChange('generalTarget', e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
               />
             </div>
 
@@ -295,7 +295,7 @@ export const AddMemberForm: React.FC = () => {
                 inputMode="numeric"
                 value={formData.specialTarget}
                 onChange={(e) => handleNumericFieldChange('specialTarget', e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
               />
             </div>
 
@@ -308,14 +308,14 @@ export const AddMemberForm: React.FC = () => {
                 value={formData.memberPassword}
                 onChange={(e) => setFormData({ ...formData, memberPassword: e.target.value })}
                 placeholder="123456"
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
               />
             </div>
           </div>
         </div>
 
         {/* Section 2: Share Account */}
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4 sm:space-y-5">
           <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2.5 flex items-center gap-2.5">
             <span className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs sm:text-[13px] flex items-center justify-center font-bold">
               {formatNum(2)}
@@ -331,7 +331,7 @@ export const AddMemberForm: React.FC = () => {
               <select
                 value={formData.openShare}
                 onChange={(e) => setFormData({ ...formData, openShare: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-2xs"
               >
                 <option value="No">{isBn ? 'না (No)' : 'No'}</option>
                 <option value="Yes">{isBn ? 'হ্যাঁ (Yes)' : 'Yes'}</option>
@@ -347,7 +347,7 @@ export const AddMemberForm: React.FC = () => {
                 inputMode="numeric"
                 value={formData.shareBalance}
                 onChange={(e) => handleNumericFieldChange('shareBalance', e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs disabled:opacity-50"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs disabled:opacity-50"
                 disabled={formData.openShare !== 'Yes'}
               />
             </div>
@@ -361,7 +361,7 @@ export const AddMemberForm: React.FC = () => {
                 placeholder={isBn ? 'নমিনির নাম লিখুন' : 'Nominee for Share'}
                 value={formData.shareNominee}
                 onChange={(e) => setFormData({ ...formData, shareNominee: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs disabled:opacity-50"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs disabled:opacity-50"
                 disabled={formData.openShare !== 'Yes'}
               />
             </div>
@@ -369,7 +369,7 @@ export const AddMemberForm: React.FC = () => {
         </div>
 
         {/* Section 3: Basic Information */}
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4 sm:space-y-5">
           <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2.5 flex items-center gap-2.5">
             <span className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs sm:text-[13px] flex items-center justify-center font-bold">
               {formatNum(3)}
@@ -387,7 +387,7 @@ export const AddMemberForm: React.FC = () => {
                 placeholder={isBn ? 'সদস্যের নাম লিখুন' : 'Full Name'}
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white font-bold shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white font-bold shadow-2xs"
                 required
               />
             </div>
@@ -401,7 +401,7 @@ export const AddMemberForm: React.FC = () => {
                 placeholder="01XXXXXXXXX"
                 value={formData.mobile}
                 onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono font-semibold shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono font-semibold shadow-2xs"
                 required
               />
             </div>
@@ -415,7 +415,7 @@ export const AddMemberForm: React.FC = () => {
                 placeholder={isBn ? 'পিতার নাম' : 'Father Name'}
                 value={formData.fatherName}
                 onChange={(e) => setFormData({ ...formData, fatherName: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
               />
             </div>
 
@@ -428,7 +428,7 @@ export const AddMemberForm: React.FC = () => {
                 placeholder={isBn ? 'মাতার নাম' : 'Mother Name'}
                 value={formData.motherName}
                 onChange={(e) => setFormData({ ...formData, motherName: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
               />
             </div>
 
@@ -441,7 +441,7 @@ export const AddMemberForm: React.FC = () => {
                 placeholder={isBn ? 'স্বামী অথবা স্ত্রীর নাম' : 'Spouse Name'}
                 value={formData.spouseName}
                 onChange={(e) => setFormData({ ...formData, spouseName: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
               />
             </div>
 
@@ -454,7 +454,7 @@ export const AddMemberForm: React.FC = () => {
                 placeholder={isBn ? '১০/১৩/১৭ ডিজিটের এনআইডি' : '10/13/17 digit NID'}
                 value={formData.nid}
                 onChange={(e) => setFormData({ ...formData, nid: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
               />
             </div>
 
@@ -466,7 +466,7 @@ export const AddMemberForm: React.FC = () => {
                 type="text"
                 value={formData.profession}
                 onChange={(e) => setFormData({ ...formData, profession: e.target.value })}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
               />
             </div>
 
@@ -478,7 +478,7 @@ export const AddMemberForm: React.FC = () => {
                 <select
                   value={formData.gender}
                   onChange={(e) => setFormData({ ...formData, gender: e.target.value as any })}
-                  className="h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs sm:text-sm shadow-2xs"
+                  className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs sm:text-sm shadow-2xs"
                 >
                   <option value="Male">{isBn ? 'পুরুষ (Male)' : 'Male'}</option>
                   <option value="Female">{isBn ? 'মহিলা (Female)' : 'Female'}</option>
@@ -487,7 +487,7 @@ export const AddMemberForm: React.FC = () => {
                 <select
                   value={formData.religion}
                   onChange={(e) => setFormData({ ...formData, religion: e.target.value })}
-                  className="h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs sm:text-sm shadow-2xs"
+                  className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs sm:text-sm shadow-2xs"
                 >
                   <option value="Islam">{isBn ? 'ইসলাম' : 'Islam'}</option>
                   <option value="Hinduism">{isBn ? 'হিন্দু' : 'Hinduism'}</option>
@@ -501,7 +501,7 @@ export const AddMemberForm: React.FC = () => {
 
         {/* Section 4 & 5: Current & Permanent Address */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
+          <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
             <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2.5">
               {isBn ? '৪. বর্তমান ঠিকানা' : '4. Current Address'}
             </h3>
@@ -514,7 +514,7 @@ export const AddMemberForm: React.FC = () => {
                   type="text"
                   value={formData.currVillage}
                   onChange={(e) => setFormData({ ...formData, currVillage: e.target.value })}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
                 />
               </div>
               <div>
@@ -525,7 +525,7 @@ export const AddMemberForm: React.FC = () => {
                   type="text"
                   value={formData.currPost}
                   onChange={(e) => setFormData({ ...formData, currPost: e.target.value })}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
                 />
               </div>
               <div>
@@ -536,7 +536,7 @@ export const AddMemberForm: React.FC = () => {
                   type="text"
                   value={formData.currThana}
                   onChange={(e) => setFormData({ ...formData, currThana: e.target.value })}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
                 />
               </div>
               <div>
@@ -547,13 +547,13 @@ export const AddMemberForm: React.FC = () => {
                   type="text"
                   value={formData.currDistrict}
                   onChange={(e) => setFormData({ ...formData, currDistrict: e.target.value })}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
                 />
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
+          <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 {isBn ? '৫. স্থায়ী ঠিকানা' : '5. Permanent Address'}
@@ -588,7 +588,7 @@ export const AddMemberForm: React.FC = () => {
                   value={formData.sameAddress ? formData.currVillage : formData.permVillage}
                   onChange={(e) => setFormData({ ...formData, permVillage: e.target.value })}
                   disabled={formData.sameAddress}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs disabled:opacity-60"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs disabled:opacity-60"
                 />
               </div>
               <div>
@@ -600,7 +600,7 @@ export const AddMemberForm: React.FC = () => {
                   value={formData.sameAddress ? formData.currPost : formData.permPost}
                   onChange={(e) => setFormData({ ...formData, permPost: e.target.value })}
                   disabled={formData.sameAddress}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs disabled:opacity-60"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs disabled:opacity-60"
                 />
               </div>
               <div>
@@ -612,7 +612,7 @@ export const AddMemberForm: React.FC = () => {
                   value={formData.sameAddress ? formData.currThana : formData.permThana}
                   onChange={(e) => setFormData({ ...formData, permThana: e.target.value })}
                   disabled={formData.sameAddress}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs disabled:opacity-60"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs disabled:opacity-60"
                 />
               </div>
               <div>
@@ -624,7 +624,7 @@ export const AddMemberForm: React.FC = () => {
                   value={formData.sameAddress ? formData.currDistrict : formData.permDistrict}
                   onChange={(e) => setFormData({ ...formData, permDistrict: e.target.value })}
                   disabled={formData.sameAddress}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs disabled:opacity-60"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs disabled:opacity-60"
                 />
               </div>
             </div>
@@ -633,12 +633,12 @@ export const AddMemberForm: React.FC = () => {
 
         {/* Section 6 & 7: KYC Uploads & Nominee Details */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
+          <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
             <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2.5">
               {isBn ? '৬. ফাইল আপলোড (কেওয়াইসি ডকুমেন্টস)' : '6. File Uploads (KYC Documents)'}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div className="p-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/60 text-center flex flex-col items-center justify-center">
+              <div className="p-4 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/60 text-center flex flex-col items-center justify-center">
                 <Camera className="w-7 h-7 text-emerald-600 dark:text-emerald-400 mx-auto mb-1.5" />
                 <label className="block font-bold text-slate-800 dark:text-slate-200 text-xs mb-1">
                   {isBn ? 'প্রোফাইল ছবি' : 'Profile Photo'}
@@ -646,7 +646,7 @@ export const AddMemberForm: React.FC = () => {
                 <span className="text-[11px] text-slate-400 block mb-2">{isBn ? 'সর্বোচ্চ ১০০KB' : 'Max 100KB'}</span>
                 <input type="file" accept=".jpg,.jpeg,.png" className="w-full text-xs text-slate-500 dark:text-slate-400 cursor-pointer" />
               </div>
-              <div className="p-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/60 text-center flex flex-col items-center justify-center">
+              <div className="p-4 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/60 text-center flex flex-col items-center justify-center">
                 <FileCheck className="w-7 h-7 text-emerald-600 dark:text-emerald-400 mx-auto mb-1.5" />
                 <label className="block font-bold text-slate-800 dark:text-slate-200 text-xs mb-1">
                   {isBn ? 'স্বাক্ষর কার্ড' : 'Signature Card'}
@@ -654,7 +654,7 @@ export const AddMemberForm: React.FC = () => {
                 <span className="text-[11px] text-slate-400 block mb-2">{isBn ? 'সর্বোচ্চ ১০০KB' : 'Max 100KB'}</span>
                 <input type="file" accept=".jpg,.jpeg,.png" className="w-full text-xs text-slate-500 dark:text-slate-400 cursor-pointer" />
               </div>
-              <div className="p-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/60 text-center flex flex-col items-center justify-center">
+              <div className="p-4 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/60 text-center flex flex-col items-center justify-center">
                 <FileText className="w-7 h-7 text-emerald-600 dark:text-emerald-400 mx-auto mb-1.5" />
                 <label className="block font-bold text-slate-800 dark:text-slate-200 text-xs mb-1">
                   {isBn ? 'এনআইডি কপি' : 'NID Copy'}
@@ -665,7 +665,7 @@ export const AddMemberForm: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
+          <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
             <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2.5">
               {isBn ? '৭. মনোনীত ব্যক্তি (নমিনি)' : '7. Nominee Information'}
             </h3>
@@ -679,7 +679,7 @@ export const AddMemberForm: React.FC = () => {
                   placeholder={isBn ? 'নমিনির পুরো নাম' : 'Nominee Name'}
                   value={formData.nomineeName}
                   onChange={(e) => setFormData({ ...formData, nomineeName: e.target.value })}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
                 />
               </div>
               <div>
@@ -691,7 +691,7 @@ export const AddMemberForm: React.FC = () => {
                   placeholder={isBn ? 'যেমন: স্ত্রী / পুত্র' : 'e.g. Spouse / Son'}
                   value={formData.nomineeRelation}
                   onChange={(e) => setFormData({ ...formData, nomineeRelation: e.target.value })}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
                 />
               </div>
               <div>
@@ -703,7 +703,7 @@ export const AddMemberForm: React.FC = () => {
                   placeholder="01XXXXXXXXX"
                   value={formData.nomineeMobile}
                   onChange={(e) => setFormData({ ...formData, nomineeMobile: e.target.value })}
-                  className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
                 />
               </div>
             </div>
@@ -716,7 +716,7 @@ export const AddMemberForm: React.FC = () => {
             type="button"
             variant="outline"
             onClick={() => navigateTo('/accounts/members')}
-            className="h-11 px-5 text-xs sm:text-[13px] font-bold rounded-xl"
+            className="h-11 px-5 text-xs sm:text-[13px] font-bold rounded-lg"
           >
             {isBn ? 'বাতিল' : 'Cancel'}
           </Button>
@@ -724,7 +724,7 @@ export const AddMemberForm: React.FC = () => {
           <Button
             type="submit"
             size="lg"
-            className="h-11 px-8 bg-emerald-700 hover:bg-emerald-800 text-white gap-2 shadow-md rounded-xl text-xs sm:text-sm font-bold cursor-pointer"
+            className="h-11 px-8 bg-emerald-700 hover:bg-emerald-800 text-white gap-2 shadow-md rounded-lg text-xs sm:text-sm font-bold cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>{isBn ? '✓ সংরক্ষণ ও ভর্তি সম্পন্ন করুন' : '✓ Submit Member Admission'}</span>

@@ -55,14 +55,14 @@ export const CalculatorBar: React.FC = () => {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs sm:text-[13px]">
         {/* Left: Tab Switcher & Title */}
         <div className="flex items-center gap-3 shrink-0">
-          <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-md">
+          <div className="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-sm">
             <Calculator className="w-4.5 h-4.5" />
           </div>
 
-          <div className="flex rounded-xl bg-slate-800/90 p-1 border border-slate-700">
+          <div className="flex rounded-lg bg-slate-800/90 p-1 border border-slate-700">
             <button
               onClick={() => setActiveTab('quick')}
-              className={`px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-[13px] transition flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-md font-semibold text-xs sm:text-[13px] transition flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'quick'
                   ? 'bg-amber-500 text-slate-950 shadow-xs'
                   : 'text-slate-300 hover:text-white'
@@ -74,7 +74,7 @@ export const CalculatorBar: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('amortization')}
-              className={`px-3.5 py-1.5 rounded-lg font-bold text-xs sm:text-[13px] transition flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-md font-semibold text-xs sm:text-[13px] transition flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'amortization'
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'text-slate-300 hover:text-white'
@@ -105,12 +105,12 @@ export const CalculatorBar: React.FC = () => {
             <button
               type="button"
               onClick={() => handleEvaluate()}
-              className="h-10 px-4 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold flex items-center gap-1.5 shrink-0 cursor-pointer text-xs sm:text-[13px] shadow-xs"
+              className="h-10 px-4 rounded-md bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer text-xs sm:text-[13px] shadow-xs"
             >
               <Equal className="w-4 h-4" />
               <span>{language === 'bn' ? 'হিসাব করুন' : 'Calculate'}</span>
             </button>
-            <span className="h-10 flex items-center text-xs sm:text-[13px] font-financial tabular-nums font-bold text-emerald-400 bg-slate-800/95 px-3.5 rounded-lg border border-slate-700 shrink-0">
+            <span className="h-10 flex items-center text-xs sm:text-[13px] font-financial tabular-nums font-semibold text-emerald-400 bg-slate-800/95 px-3.5 rounded-md border border-slate-700 shrink-0">
               {evalResult}
             </span>
           </div>
@@ -153,12 +153,12 @@ export const CalculatorBar: React.FC = () => {
             <div className="flex items-center gap-3 bg-slate-800/90 px-3.5 py-1.5 rounded-lg border border-slate-700 text-xs sm:text-[13px] shrink-0">
               <div>
                 <span className="text-[10px] text-slate-400 block font-semibold uppercase">{language === 'bn' ? 'মোট ঋণ' : 'Total'}</span>
-                <span className="font-extrabold font-financial tabular-nums text-emerald-400 text-xs sm:text-sm">{formatBDT(amortResult.totalAmount)}</span>
+                <span className="font-semibold font-financial tabular-nums text-emerald-400 text-xs sm:text-sm">{formatBDT(amortResult.totalAmount)}</span>
               </div>
               <div className="h-5 w-px bg-slate-700" />
               <div>
                 <span className="text-[10px] text-slate-400 block font-semibold uppercase">{language === 'bn' ? 'প্রতি কিস্তি' : 'Per Inst'}</span>
-                <span className="font-extrabold font-financial tabular-nums text-sky-400 text-xs sm:text-sm">{formatBDT(amortResult.installmentAmount)}</span>
+                <span className="font-semibold font-financial tabular-nums text-sky-400 text-xs sm:text-sm">{formatBDT(amortResult.installmentAmount)}</span>
               </div>
             </div>
 

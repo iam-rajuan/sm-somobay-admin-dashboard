@@ -72,7 +72,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
   if (!selectedMember) return null;
 
   return (
-    <div className="bg-white dark:bg-[#0b1324] rounded-xl border border-slate-200 dark:border-slate-800 shadow-card divide-y divide-slate-100 dark:divide-slate-800 transition-colors">
+    <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm divide-y divide-slate-100 dark:divide-slate-800 transition-colors">
       {/* 1. Member Lookup & Search Bar */}
       <div className="p-3.5 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <form onSubmit={handleSearch} className="flex-1 flex items-center gap-2.5">
@@ -83,13 +83,13 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
               placeholder={language === 'bn' ? 'হিসাব নম্বর বা মোবাইল দিয়ে খুঁজুন (যেমন: SM-2840-001)...' : 'Enter Account No or Mobile (e.g. SM-2840-001)...'}
               value={inputAccNo}
               onChange={(e) => setInputAccNo(e.target.value)}
-              className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-[13.5px] font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
+              className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md pl-9 pr-3 text-[13.5px] font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600"
             />
           </div>
           <Button
             type="submit"
             size="sm"
-            className="gap-1.5 shrink-0 bg-emerald-800 hover:bg-emerald-900 text-white px-4 h-10 text-xs sm:text-[13px] font-bold rounded-lg shadow-2xs"
+            className="gap-1.5 shrink-0 bg-emerald-800 hover:bg-emerald-900 text-white px-4 h-10 text-xs sm:text-[13px] font-semibold rounded-md"
           >
             <UserCheck className="w-4 h-4" />
             <span>{t('gatekeeper.verify_button')}</span>
@@ -108,7 +108,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
               setGatekeeperAccount(e.target.value);
               if (onMemberSelected) onMemberSelected(e.target.value);
             }}
-            className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer max-w-[230px] truncate shadow-2xs"
+            className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-1 font-medium text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer max-w-[230px] truncate"
           >
             {members.map((m) => (
               <option key={m.accountNo} value={m.accountNo} className="dark:bg-slate-900 dark:text-slate-200">
@@ -123,12 +123,12 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
       <div className="px-4 py-3 sm:px-5 sm:py-3.5 bg-slate-50/70 dark:bg-slate-900/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs sm:text-[13px]">
         {/* Left: Name, Account No, Badges */}
         <div className="flex items-center gap-3 flex-wrap">
-          <div className="w-8 h-8 rounded-lg bg-emerald-800 dark:bg-emerald-700 text-white flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 shadow-2xs">
+          <div className="w-8 h-8 rounded-md bg-emerald-800 dark:bg-emerald-700 text-white flex items-center justify-center font-semibold text-xs sm:text-sm shrink-0">
             {selectedMember.name.slice(0, 1)}
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base">
+            <span className="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">
               {selectedMember.name}
             </span>
 
@@ -142,7 +142,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5 text-emerald-600" />}
             </button>
 
-            <span className="text-[11px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            <span className="text-[11px] px-2 py-0.5 rounded font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               {selectedMember.status === 'Active'
                 ? (language === 'bn' ? 'সক্রিয়' : 'Active')
                 : (language === 'bn' ? 'স্থগিত' : 'Inactive')}
@@ -173,7 +173,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block uppercase tracking-wider">{t('gatekeeper.general_savings')}</span>
             <span className="text-xs text-slate-400 font-financial tabular-nums mt-0.5 block">{t('gatekeeper.target_prefix')} {formatMoney(selectedMember.generalTarget)}</span>
           </div>
-          <span className="font-financial tabular-nums font-extrabold text-emerald-800 dark:text-emerald-300 text-sm sm:text-base lg:text-lg">
+          <span className="font-financial tabular-nums font-semibold text-emerald-800 dark:text-emerald-300 text-sm sm:text-base lg:text-lg">
             {formatMoney(selectedMember.generalBalance)}
           </span>
         </div>
@@ -184,7 +184,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block uppercase tracking-wider">{t('gatekeeper.special_savings')}</span>
             <span className="text-xs text-slate-400 mt-0.5 block">{t('gatekeeper.special_sub')}</span>
           </div>
-          <span className="font-financial tabular-nums font-extrabold text-slate-800 dark:text-slate-200 text-sm sm:text-base lg:text-lg">
+          <span className="font-financial tabular-nums font-semibold text-slate-800 dark:text-slate-200 text-sm sm:text-base lg:text-lg">
             {formatMoney(selectedMember.specialBalance)}
           </span>
         </div>
@@ -197,7 +197,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
               {memberLoan ? `${t('gatekeeper.installment_prefix')} ${formatMoney(memberLoan.installmentAmount)}` : (language === 'bn' ? 'ঋণ মুক্ত' : 'No Active Loan')}
             </span>
           </div>
-          <span className="font-financial tabular-nums font-extrabold text-rose-700 dark:text-rose-400 text-sm sm:text-base lg:text-lg">
+          <span className="font-financial tabular-nums font-semibold text-rose-700 dark:text-rose-400 text-sm sm:text-base lg:text-lg">
             {memberLoan ? formatMoney(memberLoan.due) : formatMoney(0)}
           </span>
         </div>
@@ -210,7 +210,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
               {memberDps ? `${t('gatekeeper.dps_prefix')} ${formatMoney(memberDps.balance)}` : (language === 'bn' ? 'ডিপিএস নেই' : 'No DPS')}
             </span>
           </div>
-          <span className="font-financial tabular-nums font-extrabold text-slate-800 dark:text-slate-200 text-sm sm:text-base lg:text-lg">
+          <span className="font-financial tabular-nums font-semibold text-slate-800 dark:text-slate-200 text-sm sm:text-base lg:text-lg">
             {formatMoney((memberDps?.balance || 0) + (memberShare?.balance || 0))}
           </span>
         </div>

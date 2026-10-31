@@ -98,14 +98,14 @@ export function DataGrid<T extends { id?: string | number }>({
   const shouldRenderHeader = !hideHeader && (title || showSearch || showExport || actionButton);
 
   return (
-    <div className="bg-white dark:bg-[#0b1324] rounded-xl border border-slate-200 dark:border-slate-800 shadow-card overflow-hidden transition-colors">
+    <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
       {/* Table Header Controls */}
       {shouldRenderHeader && (
         <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-900/40">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             {title && (
-              <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base tracking-tight flex items-center gap-2">
-                <span className="w-1.5 h-4 bg-emerald-700 dark:bg-emerald-500 rounded-full inline-block" />
+              <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base tracking-tight flex items-center gap-2">
+                <span className="w-1 h-4 bg-emerald-700 dark:bg-emerald-500 rounded-sm inline-block" />
                 <span>{title}</span>
               </h3>
             )}
@@ -121,7 +121,7 @@ export function DataGrid<T extends { id?: string | number }>({
                     setSearchTerm(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-8 py-2 text-[13.5px] text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 w-full sm:w-72 transition-all shadow-2xs"
+                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md pl-9 pr-8 py-2 text-[13.5px] text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 w-full sm:w-72 transition-all"
                 />
                 {searchTerm && (
                   <button
@@ -162,7 +162,7 @@ export function DataGrid<T extends { id?: string | number }>({
       {/* Table View */}
       <div className="overflow-x-auto">
         <table className="w-full text-[13.5px] text-slate-700 dark:text-slate-300 border-collapse">
-          <thead className="bg-slate-50 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 font-bold text-xs tracking-wider border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
+          <thead className="bg-slate-50 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 font-semibold text-xs tracking-wider border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
             <tr>
               {columns.map((col, idx) => {
                 const alignClass =
@@ -175,7 +175,7 @@ export function DataGrid<T extends { id?: string | number }>({
                   <th
                     key={idx}
                     className={cn(
-                      'px-4 py-3 whitespace-nowrap font-bold select-none',
+                      'px-4 py-3 whitespace-nowrap font-semibold select-none',
                       col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left',
                       col.className
                     )}
@@ -271,13 +271,13 @@ export function DataGrid<T extends { id?: string | number }>({
           <button
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             disabled={currentPage === 1}
-            className="p-2 rounded-lg border border-slate-200/90 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-300 cursor-pointer"
+            className="p-2 rounded-md border border-slate-200 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-300 cursor-pointer"
             title={language === 'bn' ? 'আগের পৃষ্ঠা' : 'Previous page'}
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
-          <span className="px-3.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-[13px] shadow-2xs font-financial tabular-nums">
+          <span className="px-3.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-[13px] font-financial tabular-nums">
             {language === 'bn'
               ? `${toBengaliDigits(currentPage)} / ${toBengaliDigits(totalPages)}`
               : `${currentPage} / ${totalPages}`}
@@ -286,7 +286,7 @@ export function DataGrid<T extends { id?: string | number }>({
           <button
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
             disabled={currentPage === totalPages}
-            className="p-2 rounded-lg border border-slate-200/90 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-300 cursor-pointer"
+            className="p-2 rounded-md border border-slate-200 dark:border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-700 dark:text-slate-300 cursor-pointer"
             title={language === 'bn' ? 'পরের পৃষ্ঠা' : 'Next page'}
           >
             <ChevronRight className="w-4 h-4" />

@@ -35,7 +35,7 @@ export const VoiceInput: React.FC<VoiceInputProps> = ({
         value={value}
         onChange={onChange}
         className={cn(
-          'flex h-9 w-full rounded-lg border border-slate-300 bg-white pl-3 pr-9 py-1.5 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-colors',
+          'flex h-9 w-full rounded-md border border-slate-300 bg-white pl-3 pr-9 py-1.5 text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-colors',
           isListening && 'border-emerald-500 ring-2 ring-emerald-200 bg-emerald-50/20',
           className
         )}

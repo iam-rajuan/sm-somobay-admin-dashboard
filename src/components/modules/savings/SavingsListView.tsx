@@ -67,7 +67,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
     openModal(
       `${isSpecial ? 'বিশেষ' : 'সাধারণ'} সঞ্চয় জমা গ্রহণ — ${m.name}`,
       <div className="space-y-4 text-xs sm:text-sm font-sans">
-        <div className="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+        <div className="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-lg border border-slate-200 dark:border-slate-800">
           <div className="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base">{m.name} ({m.accountNo})</div>
           <div className="text-slate-500 dark:text-slate-400 mt-1 text-xs sm:text-[13px]">বর্তমান স্থিতি: {formatBDT(isSpecial ? m.specialBalance : m.generalBalance)}</div>
         </div>
@@ -78,15 +78,15 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
             type="number"
             defaultValue={depositAmt}
             id="depositAmountInput"
-            className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+            className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
           />
         </div>
 
         <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
-          <Button variant="outline" size="sm" onClick={closeModal} className="h-10 px-5 font-bold rounded-xl text-xs sm:text-[13px]">বাতিল</Button>
+          <Button variant="outline" size="sm" onClick={closeModal} className="h-10 px-5 font-bold rounded-lg text-xs sm:text-[13px]">বাতিল</Button>
           <Button
             size="sm"
-            className="h-10 px-6 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-xl text-xs sm:text-[13px] shadow-md"
+            className="h-10 px-6 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-lg text-xs sm:text-[13px] shadow-md"
             onClick={() => {
               const el = document.getElementById('depositAmountInput') as HTMLInputElement;
               const val = Number(el?.value) || 0;
@@ -109,7 +109,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
     openModal(
       `${isSpecial ? 'বিশেষ' : 'সাধারণ'} সঞ্চয় উত্তোলন — ${m.name}`,
       <div className="space-y-4 text-xs sm:text-sm font-sans">
-        <div className="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+        <div className="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-lg border border-slate-200 dark:border-slate-800">
           <div className="font-bold text-slate-800 dark:text-slate-100 text-sm sm:text-base">{m.name} ({m.accountNo})</div>
           <div className="text-slate-500 dark:text-slate-400 mt-1 text-xs sm:text-[13px]">সর্বোচ্চ উত্তোলনযোগ্য স্থিতি: {formatBDT(curBal)}</div>
           {!isSpecial && m.generalLocked && (
@@ -123,15 +123,15 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
             type="number"
             defaultValue={100}
             id="withdrawAmountInput"
-            className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+            className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
           />
         </div>
 
         <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
-          <Button variant="outline" size="sm" onClick={closeModal} className="h-10 px-5 font-bold rounded-xl text-xs sm:text-[13px]">বাতিল</Button>
+          <Button variant="outline" size="sm" onClick={closeModal} className="h-10 px-5 font-bold rounded-lg text-xs sm:text-[13px]">বাতিল</Button>
           <Button
             size="sm"
-            className="h-10 px-6 bg-rose-700 hover:bg-rose-800 text-white font-bold rounded-xl text-xs sm:text-[13px] shadow-md"
+            className="h-10 px-6 bg-rose-700 hover:bg-rose-800 text-white font-bold rounded-lg text-xs sm:text-[13px] shadow-md"
             onClick={() => {
               const el = document.getElementById('withdrawAmountInput') as HTMLInputElement;
               const val = Number(el?.value) || 0;
@@ -236,7 +236,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
       header: t('savings.col_balance'),
       align: 'right',
       render: (m) => (
-        <span className="font-financial font-black text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm">
+        <span className="font-financial font-semibold text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm">
           {formatMoney(isSpecial ? m.specialBalance : m.generalBalance)}
         </span>
       ),
@@ -263,7 +263,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
       <td className="px-4 py-3.5 text-right font-financial text-xs sm:text-sm">{formatMoney(totalTarget)}</td>
       <td className="px-4 py-3.5 text-right text-emerald-800 dark:text-emerald-400 font-financial text-xs sm:text-sm">{formatMoney(totalDeposit)}</td>
       <td className="px-4 py-3.5 text-right text-rose-600 dark:text-rose-400 font-financial text-xs sm:text-sm">{formatMoney(totalWithdraw)}</td>
-      <td className="px-4 py-3.5 text-right text-emerald-800 dark:text-emerald-300 font-financial font-black text-xs sm:text-sm">{formatMoney(totalBalance)}</td>
+      <td className="px-4 py-3.5 text-right text-emerald-800 dark:text-emerald-300 font-financial font-semibold text-xs sm:text-sm">{formatMoney(totalBalance)}</td>
       <td></td>
     </tr>
   );
@@ -271,7 +271,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
   return (
     <div className="space-y-4">
       {/* Integrated Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs space-y-3.5">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs space-y-3.5">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-sm">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
@@ -280,7 +280,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
               placeholder={t('savings.search_placeholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
+              className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
             />
           </div>
 
@@ -288,7 +288,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
             <select
               value={selectedSomity}
               onChange={(e) => setSelectedSomity(e.target.value)}
-              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer max-w-[180px] truncate shadow-2xs"
+              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer max-w-[180px] truncate shadow-2xs"
             >
               <option value="ALL">{language === 'bn' ? 'সকল কেন্দ্র (All)' : 'All Centers (All)'}</option>
               {SOMITY_LIST.map((s) => (
@@ -301,7 +301,7 @@ export const SavingsListView: React.FC<SavingsListViewProps> = ({ savingsType = 
             <Button
               size="sm"
               onClick={() => navigateTo('/credits/common_collection')}
-              className="gap-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold h-10 px-4.5 rounded-xl text-xs sm:text-[13px] shadow-xs"
+              className="gap-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold h-10 px-4.5 rounded-lg text-xs sm:text-[13px] shadow-xs"
             >
               <PlusCircle className="w-4 h-4" />
               <span>+ {t('savings.btn_deposit')}</span>

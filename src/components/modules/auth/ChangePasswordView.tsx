@@ -67,7 +67,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
 
   return (
     <div className={`space-y-5 mx-auto ${isDelete ? 'w-full max-w-4xl' : 'max-w-lg'}`}>
-      <div className="bg-white dark:bg-[#0b1324] p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+      <div className="bg-white dark:bg-[#0b1324] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs sm:text-[13px] font-bold uppercase tracking-wider">
           {isDelete ? <Trash2 className="w-4.5 h-4.5 text-rose-600 dark:text-rose-400" /> : <KeyRound className="w-4.5 h-4.5 text-emerald-600 dark:text-emerald-400" />}
           <span>{isDelete ? (isBn ? 'হিসাব বন্ধ ও অবলোপন' : 'Account Termination') : (isBn ? 'নিরাপত্তা সেটিংস' : 'Security Settings')}</span>
@@ -85,7 +85,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
       </div>
 
       {isDelete ? (
-        <form onSubmit={handleDeleteAccount} className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
+        <form onSubmit={handleDeleteAccount} className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
           <div>
             <h3 className="text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2.5">
               {isBn ? 'ধাপ ১: বন্ধের জন্য সদস্য নির্বাচন করুন' : 'Step 1: Select Member for Closure'}
@@ -93,7 +93,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
             <GatekeeperLookup />
           </div>
 
-          <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-xl p-4 text-xs sm:text-[13px] text-rose-800 dark:text-rose-300 leading-relaxed">
+          <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-lg p-4 text-xs sm:text-[13px] text-rose-800 dark:text-rose-300 leading-relaxed">
             ⚠️ <b>{isBn ? 'সতর্কতা:' : 'Warning:'}</b>{' '}
             {isBn
               ? 'হিসাব বন্ধ করার পূর্বে সদস্যের সকল ঋণ পরিশোধিত এবং সঞ্চয় উত্তোলন সম্পন্ন হয়েছে কি না যাচাই করুন।'
@@ -109,23 +109,23 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
               value={deleteConfirmText}
               onChange={(e) => setDeleteConfirmText(e.target.value)}
               placeholder="DELETE"
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
               required
             />
           </div>
 
           <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <Button variant="outline" size="sm" onClick={() => navigateTo('/accounts/members')} className="h-11 px-5 text-xs sm:text-[13px] font-bold rounded-xl">
+            <Button variant="outline" size="sm" onClick={() => navigateTo('/accounts/members')} className="h-11 px-5 text-xs sm:text-[13px] font-bold rounded-lg">
               {isBn ? 'বাতিল' : 'Cancel'}
             </Button>
-            <Button type="submit" size="sm" className="h-11 px-7 bg-rose-700 hover:bg-rose-800 text-white gap-2 font-bold rounded-xl text-xs sm:text-sm cursor-pointer shadow-md">
+            <Button type="submit" size="sm" className="h-11 px-7 bg-rose-700 hover:bg-rose-800 text-white gap-2 font-bold rounded-lg text-xs sm:text-sm cursor-pointer shadow-md">
               <Trash2 className="w-4 h-4" />
               <span>{isBn ? 'হিসাব বন্ধ নিশ্চিত করুন' : 'Confirm Account Termination'}</span>
             </Button>
           </div>
         </form>
       ) : (
-        <form onSubmit={handleChangePassword} className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
+        <form onSubmit={handleChangePassword} className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
           <div>
             <label className="block text-xs sm:text-[13px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               {isBn ? 'বর্তমান পাসওয়ার্ড' : 'Current Password'}
@@ -136,7 +136,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
               onChange={(e) => setOldPassword(e.target.value)}
               placeholder="••••••••"
               required
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
             />
           </div>
 
@@ -150,7 +150,7 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="••••••••"
               required
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
             />
           </div>
 
@@ -164,15 +164,15 @@ export const ChangePasswordView: React.FC<ChangePasswordViewProps> = ({ route })
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="••••••••"
               required
-              className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
             />
           </div>
 
           <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <Button variant="outline" size="sm" type="button" onClick={() => navigateTo('/home/dashboard')} className="h-11 px-5 text-xs sm:text-[13px] font-bold rounded-xl">
+            <Button variant="outline" size="sm" type="button" onClick={() => navigateTo('/home/dashboard')} className="h-11 px-5 text-xs sm:text-[13px] font-bold rounded-lg">
               {isBn ? 'বাতিল' : 'Cancel'}
             </Button>
-            <Button type="submit" size="sm" className="h-11 px-7 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs sm:text-sm cursor-pointer shadow-md">
+            <Button type="submit" size="sm" className="h-11 px-7 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg text-xs sm:text-sm cursor-pointer shadow-md">
               {isBn ? '✓ পাসওয়ার্ড সংরক্ষণ করুন' : '✓ Update Password'}
             </Button>
           </div>

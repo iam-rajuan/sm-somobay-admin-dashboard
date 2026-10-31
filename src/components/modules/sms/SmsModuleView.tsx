@@ -52,7 +52,7 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
   const currentSmsLabel = isBn ? (activeSmsTab?.bn || 'এসএমএস সেবা') : (activeSmsTab?.label || 'SMS Service');
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] rounded-2xl shadow-2xs border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+    <div className="bg-white dark:bg-[#0f172a] rounded-lg shadow-2xs border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-slate-800 flex-wrap gap-3">
         <div>
@@ -73,7 +73,7 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
             <button
               key={st.route}
               onClick={() => setActiveRoute(st.route)}
-              className={`px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold whitespace-nowrap transition cursor-pointer ${
+              className={`px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-bold whitespace-nowrap transition cursor-pointer ${
                 activeRoute === st.route
                   ? 'bg-emerald-800 text-white shadow-xs'
                   : 'bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
@@ -95,7 +95,7 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
               <select
                 value={targetSomity}
                 onChange={(e) => setTargetSomity(e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
               >
                 <option value="ALL">{isBn ? 'সকল সমিতি (৮৯ জন সক্রিয় সদস্য)' : 'All Centers (89 Active Members)'}</option>
                 {SOMITY_LIST.map((s) => (
@@ -113,7 +113,7 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
                 type="text"
                 value={recipient}
                 onChange={(e) => setRecipient(e.target.value)}
-                className="w-full h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
               />
             </div>
           </div>
@@ -133,13 +133,13 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
               value={smsBody}
               onChange={(e) => setSmsBody(e.target.value)}
               required
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 p-3 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-3 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
             />
           </div>
 
           <button
             type="submit"
-            className="h-11 px-6 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-2"
+            className="h-11 px-6 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-2"
           >
             <Send className="w-4 h-4" />
             <span>{isBn ? '📤 এখনই এসএমএস প্রেরণ করুন' : '📤 Send SMS Now'}</span>
@@ -156,7 +156,7 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
           {smsLogs.map((s) => (
             <li
               key={s.id}
-              className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2 text-xs sm:text-[13px]"
+              className="p-3.5 sm:p-4 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2 text-xs sm:text-[13px]"
             >
               <div>
                 <strong className="text-slate-900 dark:text-white font-mono">{s.recipient}:</strong>{' '}

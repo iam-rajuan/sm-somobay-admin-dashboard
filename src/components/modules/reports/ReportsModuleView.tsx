@@ -98,7 +98,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
       key: 'due',
       header: isBn ? 'বকেয়া পরিমাণ (Due)' : 'Outstanding Due',
       align: 'right',
-      render: (l) => <span className="font-financial font-black text-rose-600 dark:text-rose-400 text-xs sm:text-sm">{formatMoney(l.due)}</span>,
+      render: (l) => <span className="font-financial font-semibold text-rose-600 dark:text-rose-400 text-xs sm:text-sm">{formatMoney(l.due)}</span>,
     },
     {
       key: 'recoveryRate',
@@ -115,7 +115,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Filter Bar */}
-      <div className="bg-white dark:bg-[#0b1324] p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-3 no-print">
+      <div className="bg-white dark:bg-[#0b1324] p-3.5 sm:p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-3 no-print">
         <div className="flex items-center gap-3.5 flex-wrap">
           <div className="flex items-center gap-2 text-xs sm:text-[13px]">
             <span className="text-slate-500 font-bold">{isBn ? 'হতে:' : 'From:'}</span>
@@ -123,7 +123,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+              className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
             />
           </div>
 
@@ -133,7 +133,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+              className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
             />
           </div>
 
@@ -142,7 +142,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
             <select
               value={selectedSomity}
               onChange={(e) => setSelectedSomity(e.target.value)}
-              className="h-10 rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-bold focus:outline-none cursor-pointer shadow-2xs"
+              className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-bold focus:outline-none cursor-pointer shadow-2xs"
             >
               <option value="ALL">{isBn ? 'সকল কেন্দ্র (All)' : 'All Centers'}</option>
               {SOMITY_LIST.map((s) => (
@@ -157,7 +157,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-xl gap-2 cursor-pointer"
+            className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-lg gap-2 cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>{isBn ? 'প্রিন্ট স্টেটমেন্ট' : 'Print Statement'}</span>
@@ -166,12 +166,12 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
       </div>
 
       {/* Report Switcher Pills */}
-      <div className="bg-white dark:bg-[#0b1324] p-3 sm:p-3.5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap gap-2 no-print">
+      <div className="bg-white dark:bg-[#0b1324] p-3 sm:p-3.5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap gap-2 no-print">
         {reportPills.map((rp) => (
           <button
             key={rp.route}
             onClick={() => setSelectedReport(rp.route)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-bold transition cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-bold transition cursor-pointer ${
               selectedReport === rp.route
                 ? 'bg-emerald-800 text-white shadow-2xs'
                 : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
@@ -184,7 +184,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
 
       {/* RENDER 1: DOUBLE-ENTRY BALANCE SHEET & AUDIT STATEMENT */}
       {isFinancialStatement ? (
-        <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-6 sm:p-7 space-y-6">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-xs p-6 sm:p-7 space-y-6">
           <div className="text-center border-b border-slate-100 dark:border-slate-800 pb-4">
             <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
               {isBn ? ORGANIZATION_PROFILE.nameBn : ORGANIZATION_PROFILE.nameEn}
@@ -208,7 +208,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Assets / Debits */}
-            <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs">
+            <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shadow-2xs">
               <div className="bg-slate-900 dark:bg-slate-800 text-white font-bold px-4 py-3 text-xs sm:text-[13px] flex justify-between">
                 <span>{isBn ? 'সম্পদ ও ডেবিট খাতসমূহ' : 'Assets & Inflows'}</span>
                 <span>{isBn ? 'পরিমাণ (BDT)' : 'Amount (BDT)'}</span>
@@ -261,7 +261,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
                 <tfoot className="bg-slate-100 dark:bg-slate-800/80 font-bold border-t border-slate-200 dark:border-slate-700">
                   <tr>
                     <td className="px-4 py-3.5 text-slate-900 dark:text-white font-bold">{isBn ? 'সর্বমোট সম্পদ ও খরচ:' : 'Total Assets & Debits:'}</td>
-                    <td className="px-4 py-3.5 text-right font-financial text-emerald-800 dark:text-emerald-400 text-sm sm:text-base font-black">
+                    <td className="px-4 py-3.5 text-right font-financial text-emerald-800 dark:text-emerald-400 text-sm sm:text-base font-semibold">
                       {formatMoney(
                         metrics.cashInHand +
                           metrics.loanBalance +
@@ -278,7 +278,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
             </div>
 
             {/* Liabilities / Credits */}
-            <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs">
+            <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shadow-2xs">
               <div className="bg-slate-900 dark:bg-slate-800 text-white font-bold px-4 py-3 text-xs sm:text-[13px] flex justify-between">
                 <span>{isBn ? 'দায় ও ক্রেডিট খাতসমূহ' : 'Liabilities & Funds'}</span>
                 <span>{isBn ? 'পরিমাণ (BDT)' : 'Amount (BDT)'}</span>
@@ -331,7 +331,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
                 <tfoot className="bg-slate-100 dark:bg-slate-800/80 font-bold border-t border-slate-200 dark:border-slate-700">
                   <tr>
                     <td className="px-4 py-3.5 text-slate-900 dark:text-white font-bold">{isBn ? 'সর্বমোট দায় ও তহবিল:' : 'Total Liabilities & Funds:'}</td>
-                    <td className="px-4 py-3.5 text-right font-financial text-emerald-800 dark:text-emerald-400 text-sm sm:text-base font-black">
+                    <td className="px-4 py-3.5 text-right font-financial text-emerald-800 dark:text-emerald-400 text-sm sm:text-base font-semibold">
                       {formatMoney(
                         metrics.fdrDeposited +
                           metrics.generalSavings +

@@ -304,7 +304,7 @@ export const ShortcutsView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Filter Ribbon: Categories + Search */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs">
         {/* Category Pills */}
         <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto scrollbar-none py-0.5">
           {categories.map((cat) => (
@@ -312,7 +312,7 @@ export const ShortcutsView: React.FC = () => {
               key={cat.key}
               type="button"
               onClick={() => setSelectedCat(cat.key)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-[13px] font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-lg text-xs sm:text-[13px] font-bold whitespace-nowrap transition cursor-pointer flex items-center gap-2 ${
                 selectedCat === cat.key
                   ? 'bg-emerald-800 text-white shadow-xs'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -334,7 +334,7 @@ export const ShortcutsView: React.FC = () => {
             placeholder={language === 'bn' ? 'অ্যাকশন বা শর্টকাট খুঁজুন...' : 'Search shortcuts or modules...'}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
+            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
           />
         </div>
       </div>
@@ -345,10 +345,10 @@ export const ShortcutsView: React.FC = () => {
           <div
             key={sc.route}
             onClick={() => navigateTo(sc.route)}
-            className="group relative bg-white dark:bg-[#0b1324] hover:bg-slate-50 dark:hover:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 p-4 sm:p-5 flex flex-col justify-between transition-all shadow-2xs hover:shadow-md cursor-pointer"
+            className="group relative bg-white dark:bg-[#0b1324] hover:bg-slate-50 dark:hover:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 p-4 sm:p-5 flex flex-col justify-between transition-all shadow-2xs hover:shadow-md cursor-pointer"
           >
             <div className="flex items-start justify-between gap-2 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-emerald-100 group-hover:text-emerald-800 dark:group-hover:bg-emerald-950 dark:group-hover:text-emerald-300 flex items-center justify-center transition-colors shrink-0 shadow-2xs">
+              <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-emerald-100 group-hover:text-emerald-800 dark:group-hover:bg-emerald-950 dark:group-hover:text-emerald-300 flex items-center justify-center transition-colors shrink-0 shadow-2xs">
                 {sc.icon}
               </div>
               <ArrowUpRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors" />

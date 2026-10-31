@@ -28,7 +28,7 @@ export const Toast: React.FC = () => {
     <div className="fixed bottom-5 right-5 z-50 max-w-md w-full animate-in fade-in slide-in-from-bottom-4 duration-300 pointer-events-auto">
       <div
         className={cn(
-          'flex items-center gap-3 p-4 rounded-xl border shadow-2xl backdrop-blur-md',
+          'flex items-center gap-3 p-4 rounded-lg border shadow-lg backdrop-blur-md',
           borders[toast.type]
         )}
       >
