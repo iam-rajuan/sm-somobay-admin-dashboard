@@ -136,7 +136,7 @@ export const PrimarySetupView: React.FC<PrimarySetupViewProps> = ({
   ];
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto">
+    <div className="space-y-5">
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
         <div>

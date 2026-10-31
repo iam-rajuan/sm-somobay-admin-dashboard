@@ -33,7 +33,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
         <Topbar />
         <CalculatorBar />
 
-        <main className="flex-1 min-w-0 w-full p-4 sm:p-6 lg:p-7 max-w-[1700px] mx-auto space-y-4 sm:space-y-5">
+        <main className="flex-1 min-w-0 w-full p-4 sm:p-5 lg:p-6 space-y-4 sm:space-y-5">
           <RouteHeaderBanner />
           {children}
         </main>
