@@ -51,7 +51,7 @@ export const DpsListView: React.FC = () => {
             inputMode="numeric"
             defaultValue={dps.balance}
             id="settleDpsInput"
-            className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 font-mono text-xs sm:text-sm font-bold focus:outline-none focus:border-emerald-600 shadow-2xs"
+            className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 font-mono text-xs sm:text-sm font-bold focus:outline-none focus:border-emerald-600 shadow-sm"
           />
         </div>
 
@@ -145,7 +145,7 @@ export const DpsListView: React.FC = () => {
           {d.status === 'Active' && (
             <button
               onClick={() => handleCloseModal(d)}
-              className="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 cursor-pointer transition shadow-2xs"
+              className="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 cursor-pointer transition shadow-sm"
             >
               {isBn ? 'নিষ্পত্তি' : 'Settle'}
             </button>
@@ -159,7 +159,7 @@ export const DpsListView: React.FC = () => {
     <div className="space-y-4">
       {/* KPI Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">
             {isBn ? 'মোট ডিপিএস একাউন্ট' : 'Total DPS Accounts'}
           </span>
@@ -168,7 +168,7 @@ export const DpsListView: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">
             {isBn ? 'মোট সঞ্চিত ডিপিএস স্থিতি' : 'Total DPS Deposit Balance'}
           </span>
@@ -177,7 +177,7 @@ export const DpsListView: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">
             {isBn ? 'মেয়াদান্তে মোট প্রদেয়' : 'Total Maturity Expected'}
           </span>
@@ -186,7 +186,7 @@ export const DpsListView: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">
             {isBn ? 'মাসিক সম্ভাব্য কিস্তি লক্ষ্য' : 'Monthly Target Installments'}
           </span>
@@ -197,7 +197,7 @@ export const DpsListView: React.FC = () => {
       </div>
 
       {/* Integrated Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-sm">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
           <input
@@ -209,7 +209,7 @@ export const DpsListView: React.FC = () => {
             }
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs font-medium"
+            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm font-medium"
           />
         </div>
 

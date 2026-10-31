@@ -89,7 +89,7 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
             id="assetName"
             required
             placeholder={isBn ? 'যেমন: ডেল ডেস্কটপ কম্পিউটার বা অফিস আসবাবপত্র' : 'e.g. Dell Workstation or Office Furniture'}
-            className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+            className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
           />
         </div>
 
@@ -107,7 +107,7 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
             id="assetPurchase"
             defaultValue={type === 'damage' ? 2000 : 35000}
             required
-            className="w-full h-11 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-lg font-mono font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+            className="w-full h-11 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-lg font-mono font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
           />
         </div>
 
@@ -119,7 +119,7 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
             id="assetDesc"
             rows={2}
             placeholder={isBn ? 'মডেল নম্বর, সিরিয়াল ও অফিস রুমের অবস্থান...' : 'Serial number, model & location...'}
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
           />
         </div>
 
@@ -190,25 +190,25 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
     <div className="space-y-4">
       {/* Valuation Metrics Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 text-xs sm:text-sm">
-        <div className="p-3.5 sm:p-4 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+        <div className="p-3.5 sm:p-4 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm">
           <div className="text-xs uppercase font-bold text-slate-500 mb-1">
             {isBn ? 'মোট ক্রয়মূল্য' : 'Total Acquisition Cost'}
           </div>
           <div className="text-base sm:text-lg font-financial font-semibold text-slate-900 dark:text-white">{formatMoney(totalPurchase)}</div>
         </div>
-        <div className="p-3.5 sm:p-4 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+        <div className="p-3.5 sm:p-4 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm">
           <div className="text-xs uppercase font-bold text-emerald-700 dark:text-emerald-400 mb-1">
             {isBn ? 'বিক্রয় আদায়' : 'Total Disposal Value'}
           </div>
           <div className="text-base sm:text-lg font-financial font-semibold text-emerald-700 dark:text-emerald-400">{formatMoney(totalSale)}</div>
         </div>
-        <div className="p-3.5 sm:p-4 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+        <div className="p-3.5 sm:p-4 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm">
           <div className="text-xs uppercase font-bold text-rose-700 dark:text-rose-400 mb-1">
             {isBn ? 'অবচয় ও ক্ষতি' : 'Total Depreciation'}
           </div>
           <div className="text-base sm:text-lg font-financial font-semibold text-rose-600 dark:text-rose-400">{formatMoney(totalDamage)}</div>
         </div>
-        <div className="p-3.5 sm:p-4 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+        <div className="p-3.5 sm:p-4 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm">
           <div className="text-xs uppercase font-bold text-teal-800 dark:text-teal-300 mb-1">
             {isBn ? 'নিট সম্পদ মূল্যায়ন' : 'Net Book Value'}
           </div>
@@ -217,23 +217,23 @@ export const FixedAssetsView: React.FC<FixedAssetsViewProps> = ({
       </div>
 
       {/* Action Shortcut Pills & Add Button */}
-      <div className="bg-white dark:bg-[#0b1324] p-3 sm:p-3.5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs flex items-center justify-between gap-3 overflow-x-auto text-xs sm:text-[13px]">
+      <div className="bg-white dark:bg-[#0b1324] p-3 sm:p-3.5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center justify-between gap-3 overflow-x-auto text-xs sm:text-[13px]">
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => handleOpenAssetModal('purchase')}
-            className="h-9 px-3.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-bold transition cursor-pointer"
+            className="h-9 px-3.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium transition cursor-pointer"
           >
             + {isBn ? 'ক্রয় এন্ট্রি' : 'Purchase'}
           </button>
           <button
             onClick={() => handleOpenAssetModal('sale')}
-            className="h-9 px-3.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-bold transition cursor-pointer"
+            className="h-9 px-3.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium transition cursor-pointer"
           >
             + {isBn ? 'বিক্রয় এন্ট্রি' : 'Disposal'}
           </button>
           <button
             onClick={() => handleOpenAssetModal('damage')}
-            className="h-9 px-3.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-bold transition cursor-pointer"
+            className="h-9 px-3.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium transition cursor-pointer"
           >
             + {isBn ? 'অবচয় এন্ট্রি' : 'Depreciation'}
           </button>

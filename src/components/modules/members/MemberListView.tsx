@@ -87,7 +87,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editName = e.target.value;
               }}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-sm"
             />
           </div>
 
@@ -102,7 +102,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editMobile = e.target.value;
               }}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-sm"
             />
           </div>
 
@@ -115,7 +115,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editFather = e.target.value;
               }}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs font-medium"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-sm font-medium"
             />
           </div>
 
@@ -127,7 +127,7 @@ export const MemberListView: React.FC = () => {
               onChange={(e) => {
                 editSomity = e.target.value;
               }}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs font-semibold"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-sm font-semibold"
             >
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>
@@ -361,7 +361,7 @@ export const MemberListView: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Integrated Banking Ledger Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs space-y-3.5">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Quick Search */}
           <div className="relative flex-1 max-w-sm">
@@ -371,7 +371,7 @@ export const MemberListView: React.FC = () => {
               placeholder={t('members.search_placeholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
+              className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-sm"
             />
           </div>
 
@@ -381,7 +381,7 @@ export const MemberListView: React.FC = () => {
             <select
               value={somityFilter}
               onChange={(e) => setSomityFilter(e.target.value)}
-              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer max-w-[170px] truncate shadow-2xs"
+              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer max-w-[170px] truncate shadow-sm"
             >
               <option value="ALL">{t('common.all_centers')}</option>
               {SOMITY_LIST.map((s) => (
@@ -395,7 +395,7 @@ export const MemberListView: React.FC = () => {
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer shadow-2xs"
+              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer shadow-sm"
             >
               <option value="ALL">{t('common.all_types')}</option>
               {CUSTOMER_TYPES.map((t) => (
@@ -409,7 +409,7 @@ export const MemberListView: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer shadow-2xs"
+              className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer shadow-sm"
             >
               <option value="ALL">{t('common.all_statuses')}</option>
               <option value="Active">{language === 'bn' ? 'সক্রিয় (Active)' : 'Active'}</option>

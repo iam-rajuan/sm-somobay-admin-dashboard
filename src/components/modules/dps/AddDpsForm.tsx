@@ -66,7 +66,7 @@ export const AddDpsForm: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+      <div className="flex items-center justify-between bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm">
         <div>
           <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs sm:text-[13px] font-bold uppercase tracking-wider">
             <ShieldCheck className="w-4.5 h-4.5" />
@@ -100,7 +100,7 @@ export const AddDpsForm: React.FC = () => {
         <GatekeeperLookup />
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
         <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center justify-between">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
             <BadgePercent className="w-4.5 h-4.5 text-emerald-600 dark:text-emerald-400" />
@@ -116,7 +116,7 @@ export const AddDpsForm: React.FC = () => {
             <select
               value={scheme}
               onChange={(e) => setScheme(e.target.value)}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm"
             >
               {DPS_SCHEMES.map((d) => (
                 <option key={d} value={d}>
@@ -135,7 +135,7 @@ export const AddDpsForm: React.FC = () => {
               placeholder={isBn ? 'নমিনীর নাম' : 'Nominee Name'}
               value={nomineeName}
               onChange={(e) => setNomineeName(e.target.value)}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-sm"
             />
           </div>
 
@@ -148,7 +148,7 @@ export const AddDpsForm: React.FC = () => {
               inputMode="numeric"
               value={perInstallmentStr}
               onChange={(e) => setPerInstallmentStr(normalizeNumericInput(e.target.value))}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono font-bold shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono font-bold shadow-sm"
               required
             />
           </div>
@@ -162,7 +162,7 @@ export const AddDpsForm: React.FC = () => {
               inputMode="numeric"
               value={installmentCountStr}
               onChange={(e) => setInstallmentCountStr(normalizeNumericInput(e.target.value))}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-sm"
               required
             />
           </div>
@@ -176,7 +176,7 @@ export const AddDpsForm: React.FC = () => {
               inputMode="numeric"
               value={profitPercentStr}
               onChange={(e) => setProfitPercentStr(normalizeNumericInput(e.target.value))}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-sm"
               required
             />
           </div>

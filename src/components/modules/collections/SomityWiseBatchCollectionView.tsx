@@ -99,16 +99,16 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
   return (
     <div className="space-y-4">
       {/* Integrated Somity & Date Selector Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3.5 flex-1 flex-wrap">
           <div className="flex-1 min-w-[220px]">
-            <label className="block text-xs uppercase font-bold text-slate-500 dark:text-slate-400 mb-1">
+            <label className="block text-xs uppercase font-medium text-slate-500 dark:text-slate-400 mb-1">
               {isBn ? 'সমিতি / কেন্দ্র' : 'Center / Group'}
             </label>
             <select
               value={selectedSomity}
               onChange={(e) => setSelectedSomity(e.target.value)}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-[13px] font-bold text-slate-900 dark:text-slate-100 bg-slate-50/80 dark:bg-slate-900 focus:outline-none focus:border-emerald-600 shadow-2xs"
+              className="w-full h-10 rounded-md border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-[13px] font-medium text-slate-900 dark:text-slate-100 bg-slate-50/80 dark:bg-slate-900 focus:outline-none focus:border-emerald-600"
             >
               {SOMITY_LIST.map((s) => (
                 <option key={s} value={s}>{s}</option>
@@ -117,14 +117,14 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
           </div>
 
           <div className="w-full sm:w-44">
-            <label className="block text-xs uppercase font-bold text-slate-500 dark:text-slate-400 mb-1">
+            <label className="block text-xs uppercase font-medium text-slate-500 dark:text-slate-400 mb-1">
               {isBn ? 'আদায়ের তারিখ' : 'Collection Date'}
             </label>
             <input
               type="date"
               value={collectionDate}
               onChange={(e) => setCollectionDate(e.target.value)}
-              className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+              className="w-full h-10 rounded-md border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             />
           </div>
         </div>
@@ -135,7 +135,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-lg gap-2 cursor-pointer"
+            className="h-10 px-4 text-xs sm:text-[13px] font-medium rounded-md gap-2 cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>{isBn ? 'প্রিন্ট শীট' : 'Print Sheet'}</span>
@@ -145,7 +145,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
 
       {/* Batch Collection Spreadsheet Table */}
       <form onSubmit={handleBatchSubmit} className="space-y-4">
-        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs overflow-hidden">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-[13.5px]">
               <thead className="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-700">
@@ -185,7 +185,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
                             inputMode="numeric"
                             value={row.loanInst}
                             onChange={(e) => handleRowChange(idx, 'loanInst', e.target.value)}
-                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-2xs"
+                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-sm"
                             disabled={row.loanDue <= 0}
                           />
                         </td>
@@ -196,7 +196,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
                             inputMode="numeric"
                             value={row.savingsAmt}
                             onChange={(e) => handleRowChange(idx, 'savingsAmt', e.target.value)}
-                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-2xs"
+                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-sm"
                           />
                         </td>
 
@@ -206,7 +206,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
                             inputMode="numeric"
                             value={row.specialSavingsAmt}
                             onChange={(e) => handleRowChange(idx, 'specialSavingsAmt', e.target.value)}
-                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-2xs"
+                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-sm"
                           />
                         </td>
 
@@ -216,7 +216,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
                             inputMode="numeric"
                             value={row.dpsAmt}
                             onChange={(e) => handleRowChange(idx, 'dpsAmt', e.target.value)}
-                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-2xs"
+                            className="w-full h-10 bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-financial tabular-nums font-bold text-slate-800 dark:text-slate-100 text-right focus:bg-white dark:focus:bg-slate-800 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-500/20 shadow-sm"
                           />
                         </td>
 
@@ -253,7 +253,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
         </div>
 
         {/* Submit Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-between bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs gap-3.5">
+        <div className="flex flex-col sm:flex-row items-center justify-between bg-white dark:bg-[#0f172a] p-4 sm:p-5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm gap-3.5">
           <div className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400">
             {isBn ? 'মোট সদস্য:' : 'Total Members:'}{' '}
             <span className="font-bold text-slate-900 dark:text-white">{formatNum(batchRows.length)} {isBn ? 'জন' : 'Members'}</span> • {isBn ? 'সর্বমোট আদায়:' : 'Grand Total:'}{' '}

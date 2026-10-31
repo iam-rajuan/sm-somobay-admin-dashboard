@@ -52,11 +52,11 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
   const currentSmsLabel = isBn ? (activeSmsTab?.bn || 'এসএমএস সেবা') : (activeSmsTab?.label || 'SMS Service');
 
   return (
-    <div className="bg-white dark:bg-[#0f172a] rounded-lg shadow-2xs border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 space-y-5">
+    <div className="bg-white dark:bg-[#0f172a] rounded-lg shadow-sm border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-slate-800 flex-wrap gap-3">
         <div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
             <MessageSquare className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             <span>
               {isBn ? 'মোবাইল এসএমএস সম্প্রচার ও গেটওয়ে লগ' : 'Mobile SMS Broadcast & Gateway Log'} — {currentSmsLabel}
@@ -73,9 +73,9 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
             <button
               key={st.route}
               onClick={() => setActiveRoute(st.route)}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-bold whitespace-nowrap transition cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs sm:text-[13px] font-medium whitespace-nowrap transition cursor-pointer ${
                 activeRoute === st.route
-                  ? 'bg-emerald-800 text-white shadow-xs'
+                  ? 'bg-emerald-700 text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
               }`}
             >
@@ -95,7 +95,7 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
               <select
                 value={targetSomity}
                 onChange={(e) => setTargetSomity(e.target.value)}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
               >
                 <option value="ALL">{isBn ? 'সকল সমিতি (৮৯ জন সক্রিয় সদস্য)' : 'All Centers (89 Active Members)'}</option>
                 {SOMITY_LIST.map((s) => (
@@ -113,7 +113,7 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
                 type="text"
                 value={recipient}
                 onChange={(e) => setRecipient(e.target.value)}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
               />
             </div>
           </div>
@@ -133,7 +133,7 @@ export const SmsModuleView: React.FC<SmsModuleViewProps> = ({
               value={smsBody}
               onChange={(e) => setSmsBody(e.target.value)}
               required
-              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-3 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs"
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 p-3 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
             />
           </div>
 

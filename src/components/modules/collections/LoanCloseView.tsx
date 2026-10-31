@@ -83,7 +83,7 @@ export const LoanCloseView: React.FC = () => {
       <GatekeeperLookup />
 
       {memberLoan ? (
-        <form onSubmit={handleClose} className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
+        <form onSubmit={handleClose} className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
           <div className="border-b border-slate-100 dark:border-slate-800 pb-3.5 flex items-center justify-between">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
               {isBn ? 'ধাপ ২: ক্লোজিং অংক ও মওকুফ বিবরণ' : 'Step 2: Settlement & Rebate Details'}
@@ -110,7 +110,7 @@ export const LoanCloseView: React.FC = () => {
                 inputMode="numeric"
                 value={rebateStr}
                 onChange={(e) => setRebateStr(normalizeNumericInput(e.target.value))}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-financial tabular-nums font-bold text-amber-700 dark:text-amber-400 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-financial tabular-nums font-bold text-amber-700 dark:text-amber-400 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-sm"
               />
             </div>
 

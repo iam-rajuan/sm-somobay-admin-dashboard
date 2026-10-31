@@ -127,14 +127,14 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
   return (
     <div className="space-y-3.5">
       {/* Tab Switcher & Integrated Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-lg self-start text-xs sm:text-[13px]">
           <button
             type="button"
             onClick={() => setActiveTab('list')}
             className={`px-3.5 py-1.5 rounded-lg font-bold transition cursor-pointer ${
               activeTab === 'list'
-                ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-400 shadow-2xs'
+                ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-400 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
             }`}
           >
@@ -145,7 +145,7 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
             onClick={() => setActiveTab('add')}
             className={`px-3.5 py-1.5 rounded-lg font-bold transition cursor-pointer ${
               activeTab === 'add'
-                ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-400 shadow-2xs'
+                ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-400 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
             }`}
           >
@@ -162,7 +162,7 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
                 placeholder={isBn ? 'শেয়ার আইডি বা নাম খুঁজুন...' : 'Search share ID or member...'}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
+                className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-sm"
               />
             </div>
             <span className="text-xs sm:text-[13px] font-financial tabular-nums font-bold text-slate-700 dark:text-slate-300 hidden md:inline">
@@ -176,7 +176,7 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
         <div className="space-y-4">
           <GatekeeperLookup />
 
-          <form onSubmit={handleInlineSubmit} className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
+          <form onSubmit={handleInlineSubmit} className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
             <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base sm:text-lg pb-2 border-b border-slate-100 dark:border-slate-800">
               {isBn ? 'শেয়ার মূলধন সার্টিফিকেট এন্ট্রি' : 'Share Capital Certificate Entry'}
             </h3>
@@ -192,7 +192,7 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
                   value={inlineDepositStr}
                   onChange={(e) => setInlineDepositStr(normalizeNumericInput(e.target.value))}
                   required
-                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 font-financial tabular-nums font-bold text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+                  className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 font-financial tabular-nums font-bold text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-sm"
                 />
               </div>
 

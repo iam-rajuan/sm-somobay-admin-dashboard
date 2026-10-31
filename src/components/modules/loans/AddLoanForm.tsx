@@ -135,7 +135,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex items-center justify-between bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+      <div className="flex items-center justify-between bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm">
         <div>
           <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 text-xs sm:text-[13px] font-bold uppercase tracking-wider">
             <ShieldCheck className="w-4.5 h-4.5" />
@@ -172,7 +172,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
 
       {/* Step 2: Loan Disbursement Configuration Form */}
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-5">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
           <div className="border-b border-slate-100 dark:border-slate-800 pb-3.5 flex items-center justify-between flex-wrap gap-2">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base flex items-center gap-2">
               <TrendingUp className="w-4.5 h-4.5 text-emerald-600 dark:text-emerald-400" />
@@ -193,7 +193,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-sm"
                 required
               />
             </div>
@@ -213,7 +213,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                   if (s === 'Half Month') setInstallmentCountStr('24');
                   if (s === 'Monthly') setInstallmentCountStr('12');
                 }}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm"
               >
                 {LOAN_SCHEMES.map((sc) => (
                   <option key={sc} value={sc}>
@@ -231,7 +231,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm"
               >
                 {LOAN_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -251,7 +251,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                 inputMode="numeric"
                 value={principalStr}
                 onChange={(e) => handlePrincipalChange(e.target.value)}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-mono font-bold text-slate-900 dark:text-white shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-mono font-bold text-slate-900 dark:text-white shadow-sm"
                 required
               />
             </div>
@@ -268,7 +268,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                   value={profitPercentStr}
                   onChange={(e) => handleProfitPercentChange(e.target.value)}
                   placeholder="%"
-                  className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                  className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs sm:text-sm font-mono shadow-sm"
                   required
                 />
                 <input
@@ -277,7 +277,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                   value={profitTakaStr}
                   onChange={(e) => handleProfitTakaChange(e.target.value)}
                   placeholder={isBn ? 'টাকা' : 'Amount'}
-                  className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm font-mono font-bold text-amber-700 dark:text-amber-400 shadow-2xs"
+                  className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm font-mono font-bold text-amber-700 dark:text-amber-400 shadow-sm"
                   required
                 />
               </div>
@@ -293,7 +293,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                 inputMode="numeric"
                 value={installmentCountStr}
                 onChange={(e) => handleInstallmentCountChange(e.target.value)}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono font-semibold shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono font-semibold shadow-sm"
                 required
               />
             </div>
@@ -307,7 +307,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                 type="text"
                 readOnly
                 value={formatMoney(installmentAmount)}
-                className="w-full h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3.5 py-2 text-xs sm:text-sm font-bold text-sky-800 dark:text-sky-300 font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3.5 py-2 text-xs sm:text-sm font-bold text-sky-800 dark:text-sky-300 font-mono shadow-sm"
               />
             </div>
 
@@ -320,7 +320,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                 type="text"
                 readOnly
                 value={formatMoney(totalLoan)}
-                className="w-full h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3.5 py-2 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3.5 py-2 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 font-mono shadow-sm"
               />
             </div>
 
@@ -334,7 +334,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                 inputMode="numeric"
                 value={finePerMissedStr}
                 onChange={(e) => setFinePerMissedStr(normalizeNumericInput(e.target.value))}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-sm"
                 placeholder="0"
               />
             </div>
@@ -351,7 +351,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                   value={formFeeStr}
                   onChange={(e) => setFormFeeStr(normalizeNumericInput(e.target.value))}
                   placeholder={isBn ? 'ফরম ফি' : 'Form Fee'}
-                  className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                  className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs sm:text-sm font-mono shadow-sm"
                   title={isBn ? 'ঋণ ফরম ফি' : 'Loan Form Fee'}
                 />
                 <input
@@ -360,7 +360,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                   value={insuranceFeeStr}
                   onChange={(e) => setInsuranceFeeStr(normalizeNumericInput(e.target.value))}
                   placeholder={isBn ? 'বীমা ফি' : 'Insurance'}
-                  className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                  className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs sm:text-sm font-mono shadow-sm"
                   title={isBn ? 'ঋণ ঝুঁকি বীমা ফি' : 'Loan Risk Insurance Fee'}
                 />
               </div>
@@ -375,7 +375,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                 type="text"
                 readOnly
                 value={sequenceText}
-                className="w-full h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3.5 py-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-slate-200 shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-3.5 py-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-slate-200 shadow-sm"
               />
             </div>
           </div>
@@ -396,7 +396,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                     ? 'নন-জুডিশিয়াল স্ট্যাম্প নম্বর, দলিল বা জামানত বিবরণ...'
                     : 'Non-judicial stamp number, deed or security details...'
                 }
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2.5 text-xs sm:text-sm shadow-2xs"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2.5 text-xs sm:text-sm shadow-sm"
               />
             </div>
 
@@ -414,7 +414,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                     ? 'ব্যাংকের নাম, অ্যাকাউন্ট নং ও সিকিউরিটি চেক নম্বর...'
                     : 'Bank name, account no. & security cheque numbers...'
                 }
-                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2.5 text-xs sm:text-sm shadow-2xs"
+                className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2.5 text-xs sm:text-sm shadow-sm"
               />
             </div>
           </div>
@@ -453,7 +453,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
         </div>
 
         {/* Guarantor Details */}
-        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs p-5 sm:p-6 space-y-4">
+        <div className="bg-white dark:bg-[#0f172a] rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
           <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
             {isBn ? 'জামিনদার বা জামানতকারীর তথ্য' : 'Guarantor / Surety Information'}
           </h3>
@@ -468,7 +468,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                 placeholder={isBn ? 'জামিনদারের পুরো নাম' : 'Guarantor Full Name'}
                 value={guarantor1Name}
                 onChange={(e) => setGuarantor1Name(e.target.value)}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm shadow-sm"
               />
             </div>
 
@@ -481,7 +481,7 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
                 placeholder="01XXXXXXXXX"
                 value={guarantor1Mobile}
                 onChange={(e) => setGuarantor1Mobile(e.target.value)}
-                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-2xs"
+                className="w-full h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3.5 py-2 text-xs sm:text-sm font-mono shadow-sm"
               />
             </div>
           </div>

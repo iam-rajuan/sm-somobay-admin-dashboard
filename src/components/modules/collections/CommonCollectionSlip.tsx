@@ -295,7 +295,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
                     const raw = normalizeNumericInput(e.target.value);
                     setGenSavingsAmt(raw === '' ? 0 : Number(raw));
                   }}
-                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-2xs"
+                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-sm"
                 />
               </div>
               <div className="hidden sm:block sm:col-span-2 text-right font-financial tabular-nums font-bold text-emerald-800 dark:text-emerald-400 text-sm sm:text-base">
@@ -326,7 +326,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
                     const raw = normalizeNumericInput(e.target.value);
                     setSpecSavingsAmt(raw === '' ? 0 : Number(raw));
                   }}
-                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-2xs"
+                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-sm"
                 />
               </div>
               <div className="hidden sm:block sm:col-span-2 text-right font-financial tabular-nums font-bold text-slate-800 dark:text-slate-200 text-sm sm:text-base">
@@ -360,7 +360,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
                     setLoanInstAmt(raw === '' ? 0 : Number(raw));
                   }}
                   disabled={!memberLoan}
-                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-2xs"
+                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-sm"
                 />
               </div>
               <div className="hidden sm:block sm:col-span-2 text-right font-financial tabular-nums font-bold text-rose-600 dark:text-rose-400 text-sm sm:text-base">
@@ -394,7 +394,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
                     setDpsAmt(raw === '' ? 0 : Number(raw));
                   }}
                   disabled={!memberDps}
-                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-2xs"
+                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-sm"
                 />
               </div>
               <div className="hidden sm:block sm:col-span-2 text-right font-financial tabular-nums font-bold text-slate-800 dark:text-slate-200 text-sm sm:text-base">
@@ -423,7 +423,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
                     const raw = normalizeNumericInput(e.target.value);
                     setShareAmt(raw === '' ? 0 : Number(raw));
                   }}
-                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-2xs"
+                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-sm"
                 />
               </div>
               <div className="hidden sm:block sm:col-span-2 text-right font-financial tabular-nums font-bold text-slate-800 dark:text-slate-200 text-sm sm:text-base">
@@ -452,7 +452,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
                     const raw = normalizeNumericInput(e.target.value);
                     setFdrAmt(raw === '' ? 0 : Number(raw));
                   }}
-                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-2xs"
+                  className="w-full h-10 text-right rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-financial tabular-nums font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 shadow-sm"
                 />
               </div>
               <div className="hidden sm:block sm:col-span-2 text-right font-financial tabular-nums font-bold text-slate-800 dark:text-slate-200 text-sm sm:text-base">
@@ -471,14 +471,14 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
               placeholder={language === 'bn' ? 'আদায়ের মন্তব্য / ভাউচার রেফারেন্স...' : 'Collection notes / remarks...'}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full h-10 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-lg px-3.5 py-2 text-xs sm:text-[13px] text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs font-medium"
+              className="w-full h-10 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md px-3.5 py-2 text-xs sm:text-[13px] text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 font-medium"
             />
           </div>
 
           {/* Grand Total & Submit Actions */}
           <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
             <div className="text-right">
-              <span className="text-xs text-slate-500 block font-bold uppercase">{t('collections.total_receipt_label')}</span>
+              <span className="text-xs text-slate-500 block font-semibold uppercase">{t('collections.total_receipt_label')}</span>
               <span className="text-xl sm:text-2xl font-financial tabular-nums font-semibold text-emerald-800 dark:text-emerald-400">
                 {formatMoney(totalSlip)}
               </span>
@@ -488,7 +488,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
               <button
                 type="button"
                 onClick={handlePrintSlip}
-                className="h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold flex items-center gap-2 text-xs sm:text-[13px] transition cursor-pointer shadow-2xs"
+                className="h-10 px-4 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium flex items-center gap-2 text-xs sm:text-[13px] transition cursor-pointer"
                 title={language === 'bn' ? 'রিসিট প্রিন্ট করুন' : 'Print Receipt'}
               >
                 <Printer className="w-4 h-4 text-slate-500" />
@@ -498,7 +498,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
               <Button
                 type="submit"
                 size="md"
-                className="gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-bold h-10 px-5 text-xs sm:text-[13px] rounded-lg shadow-xs"
+                className="gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-medium h-10 px-5 text-xs sm:text-[13px] rounded-md shadow-sm"
               >
                 <Save className="w-4 h-4" />
                 <span>{t('collections.btn_confirm_deposit')}</span>

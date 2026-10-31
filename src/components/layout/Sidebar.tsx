@@ -41,10 +41,11 @@ const MODULE_ICONS: Record<string, React.ReactNode> = {
 export const Sidebar: React.FC = () => {
   const { language, currentRoute, navigateTo, isSidebarOpen, closeSidebar } = useErp();
   const [filterText, setFilterText] = useState('');
-  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>({
-    'mod-1': true,
-    'mod-2': true,
-    'mod-3': true,
+  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(() => {
+    const activeMod = NAVIGATION_MODULES.find((m) =>
+      m.items.some((i) => i.route === currentRoute)
+    );
+    return activeMod ? { [activeMod.id]: true } : { 'mod-1': true };
   });
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -180,7 +181,7 @@ export const Sidebar: React.FC = () => {
             if (filteredItems.length === 0) return null;
 
             const isCurrentModule = filteredItems.some((i) => i.route === currentRoute);
-            const isExpanded = q.length > 0 || expandedModules[mod.id] || isCurrentModule;
+            const isExpanded = q.length > 0 || Boolean(expandedModules[mod.id]);
 
             return (
               <div key={mod.id} className="space-y-0.5">

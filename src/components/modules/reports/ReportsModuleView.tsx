@@ -115,34 +115,34 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Filter Bar */}
-      <div className="bg-white dark:bg-[#0b1324] p-3.5 sm:p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap items-center justify-between gap-3 no-print">
+      <div className="bg-white dark:bg-[#0b1324] p-3.5 sm:p-4 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
         <div className="flex items-center gap-3.5 flex-wrap">
           <div className="flex items-center gap-2 text-xs sm:text-[13px]">
-            <span className="text-slate-500 font-bold">{isBn ? 'হতে:' : 'From:'}</span>
+            <span className="text-slate-600 dark:text-slate-400 font-medium">{isBn ? 'হতে:' : 'From:'}</span>
             <input
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+              className="h-9 rounded-md border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
           <div className="flex items-center gap-2 text-xs sm:text-[13px]">
-            <span className="text-slate-500 font-bold">{isBn ? 'পর্যন্ত:' : 'To:'}</span>
+            <span className="text-slate-600 dark:text-slate-400 font-medium">{isBn ? 'পর্যন্ত:' : 'To:'}</span>
             <input
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 shadow-2xs"
+              className="h-9 rounded-md border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-mono text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
           <div className="flex items-center gap-2 text-xs sm:text-[13px]">
-            <span className="text-slate-500 font-bold">{isBn ? 'সমিতি / কেন্দ্র:' : 'Center:'}</span>
+            <span className="text-slate-600 dark:text-slate-400 font-medium">{isBn ? 'সমিতি / কেন্দ্র:' : 'Center:'}</span>
             <select
               value={selectedSomity}
               onChange={(e) => setSelectedSomity(e.target.value)}
-              className="h-10 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-bold focus:outline-none cursor-pointer shadow-2xs"
+              className="h-9 rounded-md border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs sm:text-[13px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-medium focus:outline-none cursor-pointer"
             >
               <option value="ALL">{isBn ? 'সকল কেন্দ্র (All)' : 'All Centers'}</option>
               {SOMITY_LIST.map((s) => (
@@ -157,7 +157,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
             variant="outline"
             size="sm"
             onClick={() => window.print()}
-            className="h-10 px-4 text-xs sm:text-[13px] font-bold rounded-lg gap-2 cursor-pointer"
+            className="h-9 px-3.5 text-xs sm:text-[13px] font-medium rounded-md gap-2 cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>{isBn ? 'প্রিন্ট স্টেটমেন্ট' : 'Print Statement'}</span>
@@ -166,14 +166,14 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
       </div>
 
       {/* Report Switcher Pills */}
-      <div className="bg-white dark:bg-[#0b1324] p-3 sm:p-3.5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs flex flex-wrap gap-2 no-print">
+      <div className="bg-white dark:bg-[#0b1324] p-3 sm:p-3.5 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-wrap gap-2 no-print">
         {reportPills.map((rp) => (
           <button
             key={rp.route}
             onClick={() => setSelectedReport(rp.route)}
-            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-bold transition cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs sm:text-[13px] font-medium transition cursor-pointer ${
               selectedReport === rp.route
-                ? 'bg-emerald-800 text-white shadow-2xs'
+                ? 'bg-emerald-700 text-white shadow-sm'
                 : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
             }`}
           >
@@ -208,7 +208,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Assets / Debits */}
-            <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shadow-2xs">
+            <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shadow-sm">
               <div className="bg-slate-900 dark:bg-slate-800 text-white font-bold px-4 py-3 text-xs sm:text-[13px] flex justify-between">
                 <span>{isBn ? 'সম্পদ ও ডেবিট খাতসমূহ' : 'Assets & Inflows'}</span>
                 <span>{isBn ? 'পরিমাণ (BDT)' : 'Amount (BDT)'}</span>
@@ -278,7 +278,7 @@ export const ReportsModuleView: React.FC<ReportsModuleViewProps> = ({
             </div>
 
             {/* Liabilities / Credits */}
-            <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shadow-2xs">
+            <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden shadow-sm">
               <div className="bg-slate-900 dark:bg-slate-800 text-white font-bold px-4 py-3 text-xs sm:text-[13px] flex justify-between">
                 <span>{isBn ? 'দায় ও ক্রেডিট খাতসমূহ' : 'Liabilities & Funds'}</span>
                 <span>{isBn ? 'পরিমাণ (BDT)' : 'Amount (BDT)'}</span>

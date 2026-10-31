@@ -91,7 +91,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
         {/* Card 1: Cash in Hand & Bank */}
         <div
           onClick={() => navigateTo('/credits/common_collection')}
-          className="bg-white dark:bg-[#0b1324] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs hover:shadow-md transition cursor-pointer"
+          className="bg-white dark:bg-[#0b1324] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="font-bold uppercase tracking-wider text-xs sm:text-[13px]">{t('dashboard.cash_in_hand')}</span>
@@ -109,7 +109,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
         {/* Card 2: Loan Outstanding Portfolio */}
         <div
           onClick={() => navigateTo('/accounts/loan_ac_list')}
-          className="bg-white dark:bg-[#0b1324] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs hover:shadow-md transition cursor-pointer"
+          className="bg-white dark:bg-[#0b1324] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="font-bold uppercase tracking-wider text-xs sm:text-[13px]">{t('dashboard.loan_outstanding')}</span>
@@ -127,7 +127,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
         {/* Card 3: General Savings Deposit */}
         <div
           onClick={() => navigateTo('/accounts/general_savings_list')}
-          className="bg-white dark:bg-[#0b1324] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs hover:shadow-md transition cursor-pointer"
+          className="bg-white dark:bg-[#0b1324] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="font-bold uppercase tracking-wider text-xs sm:text-[13px]">{t('dashboard.general_savings')}</span>
@@ -145,7 +145,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
         {/* Card 4: Special Savings Reserve */}
         <div
           onClick={() => navigateTo('/accounts/special_savings_list')}
-          className="bg-white dark:bg-[#0b1324] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-2xs hover:shadow-md transition cursor-pointer"
+          className="bg-white dark:bg-[#0b1324] p-5 sm:p-6 rounded-lg border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="font-bold uppercase tracking-wider text-xs sm:text-[13px]">{t('dashboard.special_savings')}</span>
@@ -166,7 +166,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
         {/* DPS Scheme */}
         <div
           onClick={() => navigateTo('/accounts/dps_ac_list')}
-          className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs hover:shadow-md transition cursor-pointer"
+          className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
           <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">{t('dashboard.dps_fund')}</div>
           <div className="text-xl sm:text-2xl font-financial font-semibold text-slate-900 dark:text-slate-100 mt-1.5">
@@ -178,7 +178,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
         {/* FDR Scheme */}
         <div
           onClick={() => navigateTo('/accounts/fdr_ac_list')}
-          className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs hover:shadow-md transition cursor-pointer"
+          className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
           <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">{t('dashboard.fdr_fund')}</div>
           <div className="text-xl sm:text-2xl font-financial font-semibold text-slate-900 dark:text-slate-100 mt-1.5">
@@ -190,7 +190,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
         {/* Share Capital */}
         <div
           onClick={() => navigateTo('/accounts/share_ac_list')}
-          className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs hover:shadow-md transition cursor-pointer"
+          className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
           <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">{t('dashboard.share_capital')}</div>
           <div className="text-xl sm:text-2xl font-financial font-semibold text-slate-900 dark:text-slate-100 mt-1.5">
@@ -202,7 +202,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
         {/* Profit On Loan */}
         <div
           onClick={() => navigateTo('/voucher/general_income')}
-          className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs hover:shadow-md transition cursor-pointer"
+          className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
           <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">{t('dashboard.earned_profit')}</div>
           <div className="text-xl sm:text-2xl font-financial font-semibold text-amber-800 dark:text-amber-400 mt-1.5">
@@ -213,49 +213,68 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
       </div>
 
       {/* 3. Operational Quick Actions Bar */}
-      <div className="bg-slate-50/80 dark:bg-slate-900/60 p-4 sm:p-4.5 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 flex-wrap shadow-2xs">
-        <span className="font-bold text-slate-700 dark:text-slate-300 text-xs sm:text-[13px] uppercase tracking-wider px-1">
-          {t('dashboard.common_ops_title')}
-        </span>
-        <div className="flex items-center gap-2.5 flex-wrap">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-3">
+          <div className="flex items-center gap-2">
+            <span className="w-1 h-3.5 bg-emerald-700 dark:bg-emerald-500 rounded-sm inline-block" />
+            <h3 className="font-semibold text-slate-800 dark:text-slate-200 text-xs sm:text-[13px] uppercase tracking-wider">
+              {t('dashboard.common_ops_title')}
+            </h3>
+          </div>
+          <span className="text-[11.5px] text-slate-500 dark:text-slate-400 font-medium">
+            {language === 'bn' ? 'দৈনন্দিন কাউন্টার ও ফিল্ড সার্ভিস কার্যক্রম' : 'Counter & Daily Field Operations'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+          {/* Action 1: Common Slip */}
           <button
+            type="button"
             onClick={() => navigateTo('/credits/common_collection')}
-            className="h-10 px-4.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-[13px] flex items-center gap-2 shadow-xs cursor-pointer transition"
+            className="group px-3.5 py-2.5 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs sm:text-[13px] flex items-center justify-center gap-2.5 shadow-sm transition-colors cursor-pointer w-full text-center"
           >
-            <Banknote className="w-4 h-4" />
-            <span>{t('dashboard.btn_common_slip')}</span>
+            <Banknote className="w-4 h-4 shrink-0" />
+            <span className="truncate">{t('dashboard.btn_common_slip')}</span>
           </button>
 
+          {/* Action 2: Installment Slip */}
           <button
+            type="button"
             onClick={() => navigateTo('/credits/installment_collection')}
-            className="h-10 px-4.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-[13px] flex items-center gap-2 cursor-pointer transition shadow-2xs"
+            className="group px-3.5 py-2.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-xs sm:text-[13px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer w-full text-center shadow-xs"
           >
-            <Receipt className="w-4 h-4 text-slate-500" />
-            <span>{t('dashboard.btn_installment_slip')}</span>
+            <Receipt className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+            <span className="truncate">{t('dashboard.btn_installment_slip')}</span>
           </button>
 
+          {/* Action 3: New Member */}
           <button
+            type="button"
             onClick={() => navigateTo('/accounts/add_member')}
-            className="h-10 px-4.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-[13px] flex items-center gap-2 cursor-pointer transition shadow-2xs"
+            className="group px-3.5 py-2.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-xs sm:text-[13px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer w-full text-center shadow-xs"
           >
-            <UserPlus className="w-4 h-4 text-slate-500" />
-            <span>{t('dashboard.btn_new_member')}</span>
+            <UserPlus className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" />
+            <span className="truncate">{t('dashboard.btn_new_member')}</span>
           </button>
 
+          {/* Action 4: Loan Disburse */}
           <button
+            type="button"
             onClick={() => navigateTo('/accounts/add_loan_ac')}
-            className="h-10 px-4.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-[13px] flex items-center gap-2 cursor-pointer transition shadow-2xs"
+            className="group px-3.5 py-2.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-xs sm:text-[13px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer w-full text-center shadow-xs"
           >
-            <PlusCircle className="w-4 h-4 text-slate-500" />
-            <span>{t('dashboard.btn_loan_disburse')}</span>
+            <PlusCircle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
+            <span className="truncate">{t('dashboard.btn_loan_disburse')}</span>
           </button>
 
+          {/* Action 5: Collection Report */}
           <button
+            type="button"
             onClick={() => navigateTo('/reports/collection_report')}
-            className="h-10 px-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-[13px] flex items-center gap-2 cursor-pointer transition shadow-2xs"
+            className="group px-3.5 py-2.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-xs sm:text-[13px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer w-full text-center shadow-xs"
           >
-            <FileText className="w-4 h-4 text-slate-500" />
-            <span>{t('dashboard.btn_collection_report')}</span>
+            <FileText className="w-4 h-4 text-slate-600 dark:text-slate-400 shrink-0" />
+            <span className="truncate">{t('dashboard.btn_collection_report')}</span>
           </button>
         </div>
       </div>
@@ -263,29 +282,28 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
       {/* 4. Two-Column Banking Layout: Audit Trail (Left) + Branch Demographics (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
         {/* Left: Recent Vouchers & Transaction Audit Trail (8 cols) */}
-        <div className="lg:col-span-8 bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
-          <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs sm:text-[13px]">
-            <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
-              <FileText className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-              <span>{t('dashboard.audit_trail_title')}</span>
-            </div>
-            <button
-              onClick={() => navigateTo('/reports/voucher_report')}
-              className="text-xs sm:text-[13px] font-bold text-emerald-800 dark:text-emerald-400 hover:underline cursor-pointer"
-            >
-              {t('dashboard.view_all_vouchers')}
-            </button>
-          </div>
+        <div className="lg:col-span-8">
           <DataGrid
+            title={t('dashboard.audit_trail_title')}
             data={vouchers.slice(0, 5)}
             columns={voucherColumns}
+            actionButton={
+              <button
+                type="button"
+                onClick={() => navigateTo('/reports/voucher_report')}
+                className="text-xs font-semibold text-emerald-800 dark:text-emerald-400 hover:underline cursor-pointer flex items-center gap-1 shrink-0 ml-1"
+              >
+                <span>{t('dashboard.view_all_vouchers')}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            }
           />
         </div>
 
         {/* Right: Membership Breakdown & Operational Context (4 cols) */}
         <div className="lg:col-span-4 space-y-4">
           {/* Member Frequency Breakdown */}
-          <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-5 shadow-2xs space-y-3.5">
+          <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3.5">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
               <span className="font-bold text-slate-900 dark:text-slate-100 text-xs sm:text-sm">{t('dashboard.demographics_title')}</span>
               <span className="font-mono font-bold text-slate-600 dark:text-slate-400 text-xs sm:text-[13px]">

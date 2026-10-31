@@ -95,7 +95,7 @@ export const FdrListView: React.FC = () => {
                     'success'
                   );
                 }}
-                className="h-8 px-3 rounded-lg bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-800 dark:text-amber-300 text-xs font-bold border border-amber-200 dark:border-amber-800/60 cursor-pointer transition shadow-2xs"
+                className="h-8 px-3 rounded-lg bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 text-amber-800 dark:text-amber-300 text-xs font-bold border border-amber-200 dark:border-amber-800/60 cursor-pointer transition shadow-sm"
                 title={isBn ? 'মাসিক মুনাফা প্রদান করুন' : 'Disburse Monthly Profit'}
               >
                 {isBn ? 'মুনাফা দিন' : 'Pay Profit'}
@@ -108,7 +108,7 @@ export const FdrListView: React.FC = () => {
                     'success'
                   );
                 }}
-                className="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 cursor-pointer transition shadow-2xs"
+                className="h-8 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 cursor-pointer transition shadow-sm"
               >
                 {isBn ? 'ক্লোজ' : 'Close'}
               </button>
@@ -123,7 +123,7 @@ export const FdrListView: React.FC = () => {
     <div className="space-y-4">
       {/* 2-Tile Financial Summary */}
       <div className="grid grid-cols-2 gap-3.5">
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">
             {isBn ? 'মোট এফডিআর আমানত স্থিতি' : 'Total FDR Fixed Balance'}
           </span>
@@ -132,7 +132,7 @@ export const FdrListView: React.FC = () => {
           </span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">
             {isBn ? 'সর্বমোট বণ্টিত মুনাফা' : 'Total Distributed Profit'}
           </span>
@@ -143,7 +143,7 @@ export const FdrListView: React.FC = () => {
       </div>
 
       {/* Integrated Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-sm">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
           <input
@@ -155,7 +155,7 @@ export const FdrListView: React.FC = () => {
             }
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-2xs font-medium"
+            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm font-medium"
           />
         </div>
 

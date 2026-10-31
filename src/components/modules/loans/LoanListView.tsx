@@ -251,34 +251,34 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
     <div className="space-y-4">
       {/* 5 Compact Financial Summary Tiles */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">{t('loans.kpi_principal')}</span>
           <span className="text-base sm:text-lg font-financial font-semibold text-slate-900 dark:text-white mt-1.5 block">{formatMoney(sumP)}</span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">{t('loans.kpi_profit')}</span>
           <span className="text-base sm:text-lg font-financial font-semibold text-amber-800 dark:text-amber-400 mt-1.5 block">{formatMoney(sumI)}</span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">{t('loans.kpi_total')}</span>
           <span className="text-base sm:text-lg font-financial font-semibold text-slate-900 dark:text-white mt-1.5 block">{formatMoney(sumT)}</span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">{t('loans.kpi_recovered')}</span>
           <span className="text-base sm:text-lg font-financial font-semibold text-emerald-800 dark:text-emerald-400 mt-1.5 block">{formatMoney(sumPaid)}</span>
         </div>
 
-        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-2xs col-span-2 sm:col-span-1">
+        <div className="bg-white dark:bg-[#0b1324] p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm col-span-2 sm:col-span-1">
           <span className="text-slate-500 text-xs block uppercase font-bold tracking-wider">{t('loans.kpi_due')}</span>
           <span className="text-base sm:text-lg font-financial font-semibold text-rose-700 dark:text-rose-400 mt-1.5 block">{formatMoney(sumDue)}</span>
         </div>
       </div>
 
       {/* Integrated Toolbar */}
-      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-[#0b1324] rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-sm">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3 pointer-events-none" />
           <input
@@ -286,7 +286,7 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
             placeholder={t('loans.search_placeholder')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-2xs"
+            className="w-full h-10 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 text-[13.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 shadow-sm"
           />
         </div>
 
@@ -294,7 +294,7 @@ export const LoanListView: React.FC<LoanListViewProps> = ({ route }) => {
           <select
             value={selectedSomity}
             onChange={(e) => setSelectedSomity(e.target.value)}
-            className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer max-w-[180px] truncate shadow-2xs"
+            className="h-10 text-xs sm:text-[13px] bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 font-semibold text-slate-700 dark:text-slate-300 focus:outline-none cursor-pointer max-w-[180px] truncate shadow-sm"
           >
             <option value="ALL">{language === 'bn' ? 'সকল কেন্দ্র (All)' : 'All Centers (All)'}</option>
             {SOMITY_LIST.map((s) => (
