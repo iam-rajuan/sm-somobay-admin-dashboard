@@ -151,11 +151,11 @@ export const AddFdrForm: React.FC = () => {
 
         <div className="bg-slate-900 dark:bg-slate-950 text-white rounded-lg p-5 sm:p-6 grid grid-cols-3 gap-4 text-center border border-slate-800 shadow-md">
           <div className="bg-slate-800/80 p-3.5 rounded-lg border border-slate-700/50">
-            <span className="text-xs text-slate-400 block font-bold mb-1">{isBn ? 'মাসিক মুনাফা' : 'Monthly Profit'}</span>
+            <span className="text-xs text-slate-400 block font-medium mb-1">{isBn ? 'মাসিক মুনাফা' : 'Monthly Profit'}</span>
             <span className="text-base sm:text-lg font-bold font-mono text-amber-400">{formatMoney(profit.monthlyProfit)}</span>
           </div>
           <div className="bg-slate-800/80 p-3.5 rounded-lg border border-slate-700/50">
-            <span className="text-xs text-slate-400 block font-bold mb-1">{isBn ? 'মোট অর্জিত মুনাফা' : 'Total Profit'}</span>
+            <span className="text-xs text-slate-400 block font-medium mb-1">{isBn ? 'মোট অর্জিত মুনাফা' : 'Total Profit'}</span>
             <span className="text-base sm:text-lg font-bold font-mono text-sky-400">{formatMoney(profit.totalProfit)}</span>
           </div>
           <div className="bg-emerald-950/60 p-3.5 rounded-lg border border-emerald-500/40">

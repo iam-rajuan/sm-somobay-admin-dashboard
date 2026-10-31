@@ -171,7 +171,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
         <div className="p-3.5 sm:px-5 sm:py-4 flex items-center justify-between">
           <div>
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block uppercase tracking-wider">{t('gatekeeper.general_savings')}</span>
-            <span className="text-xs text-slate-400 font-financial tabular-nums mt-0.5 block">{t('gatekeeper.target_prefix')} {formatMoney(selectedMember.generalTarget)}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-financial tabular-nums mt-0.5 block">{t('gatekeeper.target_prefix')} {formatMoney(selectedMember.generalTarget)}</span>
           </div>
           <span className="font-financial tabular-nums font-semibold text-emerald-800 dark:text-emerald-300 text-sm sm:text-base lg:text-lg">
             {formatMoney(selectedMember.generalBalance)}
@@ -182,7 +182,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
         <div className="p-3.5 sm:px-5 sm:py-4 flex items-center justify-between">
           <div>
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block uppercase tracking-wider">{t('gatekeeper.special_savings')}</span>
-            <span className="text-xs text-slate-400 mt-0.5 block">{t('gatekeeper.special_sub')}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 block">{t('gatekeeper.special_sub')}</span>
           </div>
           <span className="font-financial tabular-nums font-semibold text-slate-800 dark:text-slate-200 text-sm sm:text-base lg:text-lg">
             {formatMoney(selectedMember.specialBalance)}
@@ -193,7 +193,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
         <div className="p-3.5 sm:px-5 sm:py-4 flex items-center justify-between">
           <div>
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block uppercase tracking-wider">{t('gatekeeper.loan_due')}</span>
-            <span className="text-xs text-slate-400 font-financial tabular-nums mt-0.5 block">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-financial tabular-nums mt-0.5 block">
               {memberLoan ? `${t('gatekeeper.installment_prefix')} ${formatMoney(memberLoan.installmentAmount)}` : (language === 'bn' ? 'ঋণ মুক্ত' : 'No Active Loan')}
             </span>
           </div>
@@ -206,7 +206,7 @@ export const GatekeeperLookup: React.FC<GatekeeperLookupProps> = ({
         <div className="p-3.5 sm:px-5 sm:py-4 flex items-center justify-between">
           <div>
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block uppercase tracking-wider">{t('gatekeeper.dps_share')}</span>
-            <span className="text-xs text-slate-400 font-financial tabular-nums mt-0.5 block">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-financial tabular-nums mt-0.5 block">
               {memberDps ? `${t('gatekeeper.dps_prefix')} ${formatMoney(memberDps.balance)}` : (language === 'bn' ? 'ডিপিএস নেই' : 'No DPS')}
             </span>
           </div>

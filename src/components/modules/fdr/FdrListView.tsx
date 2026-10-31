@@ -48,7 +48,7 @@ export const FdrListView: React.FC = () => {
       render: (f) => (
         <div>
           <div className="font-semibold text-slate-800 dark:text-slate-200 text-xs sm:text-[13px]">{f.scheme}</div>
-          <div className="text-[11px] text-slate-400 font-mono">
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
             {isBn ? 'মুনাফা:' : 'Profit:'} {formatNum(f.profitPercent)}%
           </div>
         </div>

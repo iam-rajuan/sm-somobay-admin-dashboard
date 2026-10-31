@@ -430,17 +430,17 @@ export const AddLoanForm: React.FC<AddLoanFormProps> = ({ loanType = 'MICRO_LOAN
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 text-center">
               <div className="bg-slate-800/80 p-3.5 rounded-lg border border-slate-700/50">
-                <span className="text-xs text-slate-400 block font-bold mb-1">{isBn ? 'আসল টাকা (P)' : 'Principal (P)'}</span>
+                <span className="text-xs text-slate-400 block font-medium mb-1">{isBn ? 'আসল টাকা (P)' : 'Principal (P)'}</span>
                 <span className="text-base sm:text-lg font-bold font-mono text-slate-100">{formatMoney(principal)}</span>
               </div>
 
               <div className="bg-slate-800/80 p-3.5 rounded-lg border border-slate-700/50">
-                <span className="text-xs text-slate-400 block font-bold mb-1">{isBn ? 'মুনাফা / লাভ (I)' : 'Profit / Interest (I)'}</span>
+                <span className="text-xs text-slate-400 block font-medium mb-1">{isBn ? 'মুনাফা / লাভ (I)' : 'Profit / Interest (I)'}</span>
                 <span className="text-base sm:text-lg font-bold font-mono text-amber-400">{formatMoney(profitTaka)}</span>
               </div>
 
               <div className="bg-slate-800/80 p-3.5 rounded-lg border border-slate-700/50">
-                <span className="text-xs text-slate-400 block font-bold mb-1">{isBn ? 'মোট পরিশোধযোগ্য (P+I)' : 'Total Repayable (P+I)'}</span>
+                <span className="text-xs text-slate-400 block font-medium mb-1">{isBn ? 'মোট পরিশোধযোগ্য (P+I)' : 'Total Repayable (P+I)'}</span>
                 <span className="text-base sm:text-lg font-bold font-mono text-emerald-400">{formatMoney(totalLoan)}</span>
               </div>
 

@@ -218,7 +218,7 @@ export function DataGrid<T extends { id?: string | number }>({
               ))
             ) : (
               <tr>
-                <td colSpan={columns.length} className="px-4 py-16 text-center text-slate-400 space-y-2.5">
+                <td colSpan={columns.length} className="px-4 py-16 text-center text-slate-500 dark:text-slate-400 space-y-2.5">
                   <FileSpreadsheet className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto stroke-1" />
                   <p className="text-sm font-medium">
                     {language === 'bn' ? 'কোনো তথ্য পাওয়া যায়নি' : 'No matching records found'}

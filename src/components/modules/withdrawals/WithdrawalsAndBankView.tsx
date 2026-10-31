@@ -329,7 +329,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
                 <span className="font-financial tabular-nums font-semibold text-emerald-700 dark:text-emerald-400 text-base sm:text-lg">{formatMoney(maxBalance)}</span>
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400 text-xs block font-bold mb-1">
+                <span className="text-slate-500 dark:text-slate-400 text-xs block font-medium mb-1">
                   {isBn ? 'উত্তোলন অনুমতি স্থিতি:' : 'Withdrawal Status:'}
                 </span>
                 {gatekeeperMember?.generalLocked && !isSpecialWithdraw ? (
@@ -370,7 +370,7 @@ export const WithdrawalsAndBankView: React.FC<WithdrawalsAndBankViewProps> = ({ 
                   required
                   className="w-full h-11 rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-base sm:text-lg font-financial tabular-nums font-semibold text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-rose-500/20 focus:border-rose-600 shadow-sm"
                 />
-                <span className="text-xs text-slate-400 dark:text-slate-500 mt-1 block font-financial tabular-nums">
+                <span className="text-xs text-slate-500 dark:text-slate-500 mt-1 block font-financial tabular-nums">
                   {isBn ? 'সর্বোচ্চ উত্তোলনযোগ্য:' : 'Max Available:'} {formatMoney(maxBalance)}
                 </span>
               </div>

@@ -95,7 +95,7 @@ export const LoanCloseView: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-lg border border-slate-200 dark:border-slate-800">
-              <span className="text-xs text-slate-500 dark:text-slate-400 block font-bold uppercase mb-1">
+              <span className="text-xs text-slate-500 dark:text-slate-400 block font-medium uppercase mb-1">
                 {isBn ? 'বর্তমান বকেয়া (Total Due)' : 'Current Total Due'}
               </span>
               <span className="text-lg sm:text-xl font-bold font-financial tabular-nums text-rose-600 dark:text-rose-400">{formatMoney(totalDue)}</span>
@@ -115,7 +115,7 @@ export const LoanCloseView: React.FC = () => {
             </div>
 
             <div className="bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 p-4 rounded-lg">
-              <span className="text-xs text-slate-600 dark:text-slate-400 block font-bold uppercase mb-1">
+              <span className="text-xs text-slate-600 dark:text-slate-400 block font-medium uppercase mb-1">
                 {isBn ? 'মোট প্রদেয় টাকা (Net Payable)' : 'Net Payable Amount'}
               </span>
               <span className="text-xl sm:text-2xl font-semibold font-financial tabular-nums text-emerald-800 dark:text-emerald-400">{formatMoney(netPayable)}</span>

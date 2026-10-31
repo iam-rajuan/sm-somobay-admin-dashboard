@@ -172,7 +172,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
 
                     return (
                       <tr key={row.accountNo} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
-                        <td className="px-4 py-3 text-center text-slate-400 dark:text-slate-500 font-mono">{formatNum(idx + 1)}</td>
+                        <td className="px-4 py-3 text-center text-slate-500 dark:text-slate-500 font-mono">{formatNum(idx + 1)}</td>
                         <td className="px-4 py-3 font-mono font-bold text-emerald-800 dark:text-emerald-400">{row.accountNo}</td>
                         <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">{row.name}</td>
                         <td className="px-4 py-3 font-financial tabular-nums text-slate-500 dark:text-slate-400">
@@ -228,7 +228,7 @@ export const SomityWiseBatchCollectionView: React.FC<SomityWiseBatchCollectionVi
                   })
                 ) : (
                   <tr>
-                    <td colSpan={9} className="p-8 text-center text-slate-400 dark:text-slate-500">
+                    <td colSpan={9} className="p-8 text-center text-slate-500 dark:text-slate-500">
                       {isBn ? 'এই কেন্দ্রে এখনো কোনো সদস্য যুক্ত করা হয়নি।' : 'No members found in this center.'}
                     </td>
                   </tr>

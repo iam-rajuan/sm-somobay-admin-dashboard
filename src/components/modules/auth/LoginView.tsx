@@ -112,7 +112,7 @@ export const LoginView: React.FC = () => {
               <span>{isBn ? 'সদস্য ডিজিটাল পাসবই লগইন' : 'Member Passbook Portal'}</span>
             </a>
 
-            <span className="text-xs text-slate-400 dark:text-slate-500 font-mono font-medium">
+            <span className="text-xs text-slate-500 dark:text-slate-500 font-mono font-medium">
               {isBn ? 'রেজিঃ ট-ক ২৮৪০/২১' : 'Reg: T-K 2840/21'}
             </span>
           </div>

@@ -52,7 +52,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
       render: (v) => (
         <div>
           <span className="font-semibold text-slate-800 dark:text-slate-200 block text-xs">{v.category}</span>
-          <span className="text-[10px] text-slate-400">{v.customer || (language === 'bn' ? 'সাধারণ খাত' : 'General Ledger')}</span>
+          <span className="text-[10px] text-slate-500">{v.customer || (language === 'bn' ? 'সাধারণ খাত' : 'General Ledger')}</span>
         </div>
       ),
     },
@@ -100,7 +100,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
           <div className="text-2xl sm:text-3xl font-financial font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
             {formatMoney(metrics.cashInHand)}
           </div>
-          <div className="text-xs sm:text-[13px] text-slate-400 mt-2 flex items-center justify-between">
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-2 flex items-center justify-between">
             <span>{t('dashboard.cash_in_hand_sub')}</span>
             <span className="text-emerald-700 dark:text-emerald-400 font-bold">{t('dashboard.reserve_active')}</span>
           </div>
@@ -118,7 +118,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
           <div className="text-2xl sm:text-3xl font-financial font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
             {formatMoney(metrics.loanBalance)}
           </div>
-          <div className="text-xs sm:text-[13px] text-slate-400 mt-2 flex items-center justify-between">
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-2 flex items-center justify-between">
             <span>{t('dashboard.loan_outstanding_sub')}: {formatNum(metrics.activeCustomers)} {language === 'bn' ? 'টি হিসাব' : 'Accounts'}</span>
             <span className="text-rose-600 dark:text-rose-400 font-bold">{t('dashboard.current_portfolio')}</span>
           </div>
@@ -136,7 +136,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
           <div className="text-2xl sm:text-3xl font-financial font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
             {formatMoney(metrics.generalSavings)}
           </div>
-          <div className="text-xs sm:text-[13px] text-slate-400 mt-2 flex items-center justify-between">
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-2 flex items-center justify-between">
             <span>{t('dashboard.general_savings_sub')}</span>
             <span className="text-slate-600 dark:text-slate-300 font-semibold">{formatNum(metrics.activeCustomers)} {language === 'bn' ? 'জন সদস্য' : 'Members'}</span>
           </div>
@@ -154,7 +154,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
           <div className="text-2xl sm:text-3xl font-financial font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
             {formatMoney(metrics.specialSavings)}
           </div>
-          <div className="text-xs sm:text-[13px] text-slate-400 mt-2 flex items-center justify-between">
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-2 flex items-center justify-between">
             <span>{t('dashboard.special_savings_sub')}</span>
             <span className="text-slate-600 dark:text-slate-300 font-semibold">{t('dashboard.voluntary_savings')}</span>
           </div>
@@ -168,11 +168,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
           onClick={() => navigateTo('/accounts/dps_ac_list')}
           className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
-          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">{t('dashboard.dps_fund')}</div>
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{t('dashboard.dps_fund')}</div>
           <div className="text-xl sm:text-2xl font-financial font-semibold text-slate-900 dark:text-slate-100 mt-1.5">
             {formatMoney(metrics.dpsBalance)}
           </div>
-          <div className="text-xs sm:text-[13px] text-slate-400 mt-1">{t('dashboard.dps_fund_sub')}: {formatMoney(metrics.distributedDpsProfit)}</div>
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-1">{t('dashboard.dps_fund_sub')}: {formatMoney(metrics.distributedDpsProfit)}</div>
         </div>
 
         {/* FDR Scheme */}
@@ -180,11 +180,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
           onClick={() => navigateTo('/accounts/fdr_ac_list')}
           className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
-          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">{t('dashboard.fdr_fund')}</div>
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{t('dashboard.fdr_fund')}</div>
           <div className="text-xl sm:text-2xl font-financial font-semibold text-slate-900 dark:text-slate-100 mt-1.5">
             {formatMoney(metrics.fdrDeposited)}
           </div>
-          <div className="text-xs sm:text-[13px] text-slate-400 mt-1">{t('dashboard.fdr_fund_sub')}: {formatMoney(metrics.distributedFdrProfit)}</div>
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-1">{t('dashboard.fdr_fund_sub')}: {formatMoney(metrics.distributedFdrProfit)}</div>
         </div>
 
         {/* Share Capital */}
@@ -192,11 +192,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
           onClick={() => navigateTo('/accounts/share_ac_list')}
           className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
-          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">{t('dashboard.share_capital')}</div>
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{t('dashboard.share_capital')}</div>
           <div className="text-xl sm:text-2xl font-financial font-semibold text-slate-900 dark:text-slate-100 mt-1.5">
             {formatMoney(metrics.shareBalance)}
           </div>
-          <div className="text-xs sm:text-[13px] text-slate-400 mt-1">{t('dashboard.share_capital_sub')}</div>
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-1">{t('dashboard.share_capital_sub')}</div>
         </div>
 
         {/* Profit On Loan */}
@@ -204,11 +204,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
           onClick={() => navigateTo('/voucher/general_income')}
           className="bg-white dark:bg-[#0b1324] p-4.5 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition cursor-pointer"
         >
-          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">{t('dashboard.earned_profit')}</div>
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 uppercase font-semibold tracking-wider">{t('dashboard.earned_profit')}</div>
           <div className="text-xl sm:text-2xl font-financial font-semibold text-amber-800 dark:text-amber-400 mt-1.5">
             {formatMoney(metrics.profitOnLoan)}
           </div>
-          <div className="text-xs sm:text-[13px] text-slate-400 mt-1">{t('dashboard.earned_profit_sub')}</div>
+          <div className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 mt-1">{t('dashboard.earned_profit_sub')}</div>
         </div>
       </div>
 
@@ -354,7 +354,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ mode = 'master' })
             <p className="text-xs sm:text-[13px] text-slate-500 leading-relaxed">
               {t('dashboard.branch_control_desc')}
             </p>
-            <div className="pt-2 flex items-center justify-between text-xs text-slate-400 border-t border-slate-200/60 dark:border-slate-800">
+            <div className="pt-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/60 dark:border-slate-800">
               <span>{t('dashboard.session_badge')}</span>
               <span className="text-emerald-700 dark:text-emerald-400 font-bold">{t('dashboard.server_synced')}</span>
             </div>

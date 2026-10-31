@@ -131,7 +131,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
               <Bell className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
               <span>{isBn ? 'নতুন নোটিশ প্রকাশ ফরম' : 'Publish New Notice Form'}</span>
             </h3>
-            <span className="text-xs font-mono font-bold text-slate-400 dark:text-slate-500">STATUS: DRAFT</span>
+            <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-500">STATUS: DRAFT</span>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -188,7 +188,7 @@ export const NoticeModuleView: React.FC<NoticeModuleViewProps> = ({
 
       {/* Notice Cards feed */}
       <div className="space-y-3">
-        <h3 className="text-xs sm:text-[13px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-1">
+        <h3 className="text-xs sm:text-[13px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-1">
           {isBn ? 'সদ্য প্রকাশিত নোটিশসমূহ' : 'Recent Published Notices'}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">

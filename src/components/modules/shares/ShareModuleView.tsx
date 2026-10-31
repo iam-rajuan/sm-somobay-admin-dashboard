@@ -96,7 +96,7 @@ export const ShareModuleView: React.FC<ShareModuleViewProps> = ({
       render: (s) => (
         <div>
           <div className="font-bold text-slate-900 dark:text-white text-xs sm:text-[13.5px]">{s.customerName}</div>
-          <div className="text-[11px] text-slate-400">{s.somity}</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">{s.somity}</div>
         </div>
       ),
     },

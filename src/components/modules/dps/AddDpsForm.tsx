@@ -185,11 +185,11 @@ export const AddDpsForm: React.FC = () => {
         {/* Maturity preview */}
         <div className="bg-slate-900 dark:bg-slate-950 text-white rounded-lg p-5 sm:p-6 grid grid-cols-3 gap-4 text-center border border-slate-800 shadow-md">
           <div className="bg-slate-800/80 p-3.5 rounded-lg border border-slate-700/50">
-            <span className="text-xs text-slate-400 block font-bold mb-1">{isBn ? 'মোট জমা হবে' : 'Total Deposit'}</span>
+            <span className="text-xs text-slate-400 block font-medium mb-1">{isBn ? 'মোট জমা হবে' : 'Total Deposit'}</span>
             <span className="text-base sm:text-lg font-bold font-mono text-slate-100">{formatMoney(maturity.totalDeposit)}</span>
           </div>
           <div className="bg-slate-800/80 p-3.5 rounded-lg border border-slate-700/50">
-            <span className="text-xs text-slate-400 block font-bold mb-1">{isBn ? 'প্রত্যাশিত মুনাফা' : 'Expected Profit'}</span>
+            <span className="text-xs text-slate-400 block font-medium mb-1">{isBn ? 'প্রত্যাশিত মুনাফা' : 'Expected Profit'}</span>
             <span className="text-base sm:text-lg font-bold font-mono text-amber-400">{formatMoney(maturity.profitAmount)}</span>
           </div>
           <div className="bg-emerald-950/60 p-3.5 rounded-lg border border-emerald-500/40">

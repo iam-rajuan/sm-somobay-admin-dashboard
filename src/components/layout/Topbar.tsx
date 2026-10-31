@@ -73,7 +73,7 @@ export const Topbar: React.FC = () => {
             <div className="text-sm sm:text-[15px] font-semibold text-slate-900 dark:text-slate-100 leading-tight">
               {language === 'bn' ? ORGANIZATION_PROFILE.nameBn : ORGANIZATION_PROFILE.nameEn}
             </div>
-            <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono mt-0.5">
+            <div className="text-[11px] text-slate-500 dark:text-slate-500 font-mono mt-0.5">
               {language === 'bn' ? `রেজিঃ ${ORGANIZATION_PROFILE.regNumber}` : `Reg: ${ORGANIZATION_PROFILE.regNumber}`}
             </div>
           </div>
@@ -207,7 +207,7 @@ export const Topbar: React.FC = () => {
             >
               <div className="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800">
                 <p className="font-semibold text-slate-900 dark:text-slate-100">System Administrator</p>
-                <p className="text-[10px] text-slate-400 font-mono">admin@sm-somobay.com</p>
+                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">admin@sm-somobay.com</p>
                 <span className="inline-block mt-1 text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-semibold">
                   Super Admin
                 </span>

@@ -173,7 +173,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
           <span className="font-financial tabular-nums">{formatMoney(totalSlip)}</span>
         </div>
 
-        <div className="text-[10px] text-slate-400 text-center pt-2">
+        <div className="text-[10px] text-slate-500 dark:text-slate-400 text-center pt-2">
           {language === 'bn'
             ? 'সফটওয়্যার স্বয়ংক্রিয় জেনারেটেড ডিজিটাল ব্যাংকিং ভাউচার'
             : 'Software-generated digital core banking receipt'}
@@ -278,7 +278,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
             <div className="px-5 py-3.5 grid grid-cols-12 gap-2.5 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
               <div className="col-span-4 sm:col-span-3">
                 <span className="font-bold text-slate-900 dark:text-slate-100 block text-[13.5px] sm:text-sm">{t('collections.head_general_savings')}</span>
-                <span className="text-xs text-slate-400">{t('collections.head_general_sub')}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">{t('collections.head_general_sub')}</span>
               </div>
               <div className="col-span-2 text-right font-financial tabular-nums font-semibold text-slate-700 dark:text-slate-300 text-sm sm:text-base">
                 {formatMoney(gatekeeperMember?.generalBalance || 0)}
@@ -309,7 +309,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
             <div className="px-5 py-3.5 grid grid-cols-12 gap-2.5 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
               <div className="col-span-4 sm:col-span-3">
                 <span className="font-bold text-slate-900 dark:text-slate-100 block text-[13.5px] sm:text-sm">{t('collections.head_special_savings')}</span>
-                <span className="text-xs text-slate-400">{t('collections.head_special_sub')}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">{t('collections.head_special_sub')}</span>
               </div>
               <div className="col-span-2 text-right font-financial tabular-nums font-semibold text-slate-700 dark:text-slate-300 text-sm sm:text-base">
                 {formatMoney(gatekeeperMember?.specialBalance || 0)}
@@ -340,7 +340,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
             <div className="px-5 py-3.5 grid grid-cols-12 gap-2.5 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
               <div className="col-span-4 sm:col-span-3">
                 <span className="font-bold text-slate-900 dark:text-slate-100 block text-[13.5px] sm:text-sm">{t('collections.head_loan_installment')}</span>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-slate-500 dark:text-slate-400">
                   {memberLoan ? <>{t('collections.head_loan_sub')} <span className="font-mono font-semibold">{memberLoan.id}</span></> : (language === 'bn' ? 'সক্রিয় ঋণ নেই' : 'No active loan')}
                 </span>
               </div>
@@ -374,7 +374,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
             <div className="px-5 py-3.5 grid grid-cols-12 gap-2.5 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
               <div className="col-span-4 sm:col-span-3">
                 <span className="font-bold text-slate-900 dark:text-slate-100 block text-[13.5px] sm:text-sm">{t('collections.head_dps_installment')}</span>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-slate-500 dark:text-slate-400">
                   {memberDps ? <>{t('collections.head_dps_sub')} <span className="font-mono font-semibold">{memberDps.id}</span></> : (language === 'bn' ? 'ডিপিএস নেই' : 'No DPS')}
                 </span>
               </div>
@@ -408,7 +408,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
             <div className="px-5 py-3.5 grid grid-cols-12 gap-2.5 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
               <div className="col-span-4 sm:col-span-3">
                 <span className="font-bold text-slate-900 dark:text-slate-100 block text-[13.5px] sm:text-sm">{language === 'bn' ? 'শেয়ার মূলধন' : 'Share Capital'}</span>
-                <span className="text-xs text-slate-400">{language === 'bn' ? 'সমিতি মালিকানা শেয়ার' : 'Member Equity Share'}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">{language === 'bn' ? 'সমিতি মালিকানা শেয়ার' : 'Member Equity Share'}</span>
               </div>
               <div className="col-span-2 text-right font-financial tabular-nums font-semibold text-slate-700 dark:text-slate-300 text-sm sm:text-base">
                 {formatMoney(memberShare?.balance || 500)}
@@ -437,7 +437,7 @@ export const CommonCollectionSlip: React.FC<CommonCollectionSlipProps> = ({
             <div className="px-5 py-3.5 grid grid-cols-12 gap-2.5 items-center hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
               <div className="col-span-4 sm:col-span-3">
                 <span className="font-bold text-slate-900 dark:text-slate-100 block text-[13.5px] sm:text-sm">{language === 'bn' ? 'স্থায়ী আমানত (FDR)' : 'Fixed Deposit (FDR)'}</span>
-                <span className="text-xs text-slate-400">{language === 'bn' ? 'মেয়াদী ফিক্সড ডিপোজিট' : 'Term Fixed Deposit'}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">{language === 'bn' ? 'মেয়াদী ফিক্সড ডিপোজিট' : 'Term Fixed Deposit'}</span>
               </div>
               <div className="col-span-2 text-right font-financial tabular-nums font-semibold text-slate-700 dark:text-slate-300 text-sm sm:text-base">
                 {formatMoney(memberFdr?.balance || 0)}
